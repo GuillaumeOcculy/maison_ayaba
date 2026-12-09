@@ -40,7 +40,7 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
     <meta name="theme-color" content="#BE4A2F" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -117,13 +117,19 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
       </div>
     </footer>
 
-    {/* Outbound Airbnb clicks → Meta Lead (pixel + CAPI, dédupliqués) + GA4 */}
+    {/* Clics Airbnb → Meta Lead, clics WhatsApp → Meta Contact (pixel + CAPI, dédupliqués) + GA4 */}
     <script>
       import { trackStandard } from '../scripts/analytics';
       document.addEventListener('click', (e) => {
         const link = (e.target as HTMLElement | null)?.closest('[data-airbnb-cta]');
-        if (!link) return;
-        trackStandard('Lead', 'airbnb_click', { page: window.location.pathname });
+        if (link) {
+          trackStandard('Lead', 'airbnb_click', { page: window.location.pathname });
+          return;
+        }
+        // Clics WhatsApp → événement standard Meta « Contact ».
+        if ((e.target as HTMLElement | null)?.closest('a[href^="https://wa.me/"]')) {
+          trackStandard('Contact', 'whatsapp_click', { page: window.location.pathname });
+        }
       });
     </script>
   </body>

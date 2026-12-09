@@ -1,30 +1,28 @@
 ---
-import { Image } from 'astro:assets';
 import LineIcon from '../ui/LineIcon.astro';
-import SuperhostBadge from '../ui/SuperhostBadge.astro';
+import PhotoLightbox from '../ui/PhotoLightbox.astro';
+import HomeTrustBar from '../home/HomeTrustBar.astro';
+import HomeGallery from '../home/HomeGallery.astro';
+import HomeKwabo from '../home/HomeKwabo.astro';
+import HomeReviews from '../home/HomeReviews.astro';
+import HomeQuartier from '../home/HomeQuartier.astro';
+import HomeFinalCta from '../home/HomeFinalCta.astro';
+import LogementCards from '../sections/LogementCards.astro';
+import Eyebrow from '../home/Eyebrow.astro';
 import type { Locale } from '../../i18n/utils';
 import { airbnbRating, ratingLabel } from '../../data/siteConfig';
-import { reviews, reviewMeta } from '../../data/reviews';
-import salon from '../../assets/images/apartments/salon1.png';
-import chambre from '../../assets/images/apartments/chambre1.png';
-import sdb from '../../assets/images/apartments/chambre1-sdb.png';
-import terrasse from '../../assets/images/apartments/terrasse1.png';
+
+type Variant = 'securite' | 'trust' | 'airport' | 'wifi';
 
 interface Props {
   locale: Locale;
+  /** Version de la pub : choisit le bloc « problème » sous le haut de page. */
+  variant: Variant;
   ctaHref: string;
-  /** Liens Airbnb par format, dans l'ordre 1 / 2 / 3 chambres. */
-  formatHrefs: string[];
 }
 
-const { locale, ctaHref, formatHrefs } = Astro.props;
+const { locale, ctaHref, variant } = Astro.props;
 
-const photos = [
-  { src: salon, altFr: "Salon de l'appartement Maison Ayaba à Fidjrossè, Cotonou", altEn: 'Living room of the Maison Ayaba apartment in Fidjrossè, Cotonou' },
-  { src: chambre, altFr: "Chambre de l'appartement Maison Ayaba à Fidjrossè, Cotonou", altEn: 'Bedroom of the Maison Ayaba apartment in Fidjrossè, Cotonou' },
-  { src: sdb, altFr: "Salle de bain de l'appartement Maison Ayaba à Fidjrossè, Cotonou", altEn: 'Bathroom of the Maison Ayaba apartment in Fidjrossè, Cotonou' },
-  { src: terrasse, altFr: "Terrasse de l'appartement Maison Ayaba à Fidjrossè, Cotonou", altEn: 'Terrace of the Maison Ayaba apartment in Fidjrossè, Cotonou' },
-];
 
 const content = {
   fr: {
@@ -35,39 +33,24 @@ const content = {
     solutionTitle: 'Tout est pensé pour que vous soyez tranquille.',
     solutions: [
       { icon: 'lock', lead: 'Un quartier résidentiel sûr', text: 'Zone résidentielle réputée, à deux pas du Lycée International Français. Serrure connectée et coffre-fort dans l’appartement.' },
-      { icon: 'chat', lead: 'Une équipe sur place, qui répond', text: 'Nous sommes à Cotonou. Olivia, votre contact, joignable sur WhatsApp avant et pendant votre séjour.' },
+      { icon: 'chat', lead: 'Une équipe qui répond', text: 'Olivia, votre contact, est joignable sur WhatsApp avant et pendant votre séjour.' },
       { icon: 'camera', lead: 'Conforme aux photos', text: 'Le logement que vous réservez est celui que vous trouvez. Photos réelles, rien de trafiqué — les avis le confirment.' },
       { icon: 'snowflake', lead: 'Un confort qui fonctionne vraiment', text: 'Climatisation dans chaque pièce, vérifiée avant chaque arrivée. Salle de bain par chambre, propre et prête.' },
       { icon: 'plane', lead: 'Une arrivée sans stress', text: 'Transfert aéroport offert, organisé avant votre venue. Quelqu’un vous accueille en personne à votre arrivée.' },
       { icon: 'shield', lead: 'Paiement protégé', text: 'Réservation via Airbnb : paiement sécurisé, avis vérifiés, assistance.' },
     ],
-    secTitle: "Vous voyagez l'esprit léger, seule ou en famille",
-    secText: "Maison Ayaba est dans l'un des quartiers les plus calmes et réputés de Cotonou, juste à côté du Lycée International Français Pierre Manoël Talon. L'appartement est équipé d'une serrure connectée et d'un coffre-fort pour vos affaires, et quelqu'un vous accueille en personne à votre arrivée. Une équipe est sur place et joignable à tout moment.",
     transpTitle: 'Tout est dit à l’avance. Vraiment tout.',
-    transpText: "Pas de frais caché, pas de surprise à la fin du séjour. Électricité incluse jusqu'à 25 kWh/jour — largement suffisant pour un usage normal, climatisation comprise. Seule une consommation excessive — la climatisation laissée en marche toute la journée en votre absence, par exemple — donne lieu à un supplément correspondant au dépassement, et c'est indiqué clairement avant votre réservation. Au Bénin, l'électricité a un coût réel : nous préférons être transparents plutôt que de gonfler le prix de la nuit.",
+    transpText: "Électricité incluse pour un usage normal (25 kWh par jour). Pas de frais caché : les détails sont dans la FAQ ci-dessous.",
     proofTitle: "Ils ont réservé sans nous connaître. Voilà ce qu'ils en disent.",
-    offerTitle: "Votre appartement à Fidjrossè, jusqu'à 6 voyageurs",
-    offerLead: 'Choisissez votre format : chacun sa chambre, chacun sa salle de bain. À plusieurs, le coût par personne devient imbattable.',
-    perNight: 'nuit',
-    offerPriceNote: 'selon les dates',
-    formats: [
-      { name: '1 chambre', capacity: '1 à 2 voyageurs', price: 'dès 60 €', use: 'En solo ou en couple — tout l’espace rien que pour vous.' },
-      { name: '2 chambres', capacity: '3 à 4 voyageurs', price: 'dès 80 €', use: 'Couple avec invités ou petite famille. Chacun sa salle de bain.' },
-      { name: '3 chambres', capacity: '5 à 6 voyageurs', price: 'dès 100 €', use: 'Famille nombreuse ou groupe d’amis. Trois chambres, trois salles de bain.' },
-    ],
-    offerCta: 'Réserver sur Airbnb',
-    offerNote: "Paiement protégé · Annulation selon les conditions de l'annonce",
-    locTitle: 'Fidjrossè — quartier sûr, bord de mer',
-    locText: "À deux pas du Lycée International Français, à 10 minutes à pied de la plage et à ~20 minutes de l'aéroport. Un quartier résidentiel calme, prisé des familles et des expatriés.",
     finalTitle: "Rentrez au pays l'esprit tranquille",
-    finalText: 'Réservez votre appartement à Cotonou — paiement protégé, avis vérifiés, équipe sur place.',
+    finalText: 'Réservez votre appartement à Cotonou : paiement protégé, avis vérifiés, une équipe joignable avant et pendant votre séjour.',
     finalCta: 'Réserver sur Airbnb',
     finalMicro: `Superhôte Airbnb · ${ratingLabel('fr')} sur ${airbnbRating.count} avis · Paiement protégé`,
     faqTitle: 'Questions fréquentes',
     faq: [
       { q: 'Comment être sûr que le logement ressemble aux photos ?', a: `${ratingLabel('fr')} sur ${airbnbRating.count} avis de voyageurs réels, statut Superhôte et photos non retouchées. Et avec le paiement protégé Airbnb, vous n'êtes jamais seul en cas de souci.` },
       { q: 'Vais-je partager le logement ?', a: "Non. L'appartement est à vous seul." },
-      { q: 'Êtes-vous joignables une fois sur place ?', a: 'Oui — nous sommes à Cotonou. Olivia, votre contact, répond sur WhatsApp avant et pendant votre séjour.' },
+      { q: 'Êtes-vous joignables une fois sur place ?', a: 'Oui. Olivia, votre contact, répond sur WhatsApp avant et pendant votre séjour.' },
       { q: 'Et si le courant saute ?', a: "Le WiFi reste actif grâce à un onduleur dédié. La lumière et la clim s'arrêtent le temps de la coupure." },
       { q: "Faut-il payer l'électricité en plus ?", a: "Non, pour un usage normal. 25 kWh par jour sont inclus dans le tarif : de quoi profiter du logement confortablement, climatisation comprise. Seule une consommation excessive — par exemple la climatisation laissée en marche toute la journée en votre absence — donnerait lieu à un supplément correspondant au dépassement." },
       { q: 'Comment réserver ?', a: "En un clic vers l'annonce Airbnb : paiement protégé, avis vérifiés." },
@@ -81,39 +64,24 @@ const content = {
     solutionTitle: 'Everything is designed to put you at ease.',
     solutions: [
       { icon: 'lock', lead: 'A safe residential area', text: 'A well-regarded residential area, steps from the Lycée International Français. Smart lock and a safe in the apartment.' },
-      { icon: 'chat', lead: 'An on-site team that answers', text: "We're in Cotonou. Olivia, your contact, reachable on WhatsApp before and during your stay." },
+      { icon: 'chat', lead: 'A team that answers', text: 'Olivia, your contact, is reachable on WhatsApp before and during your stay.' },
       { icon: 'camera', lead: 'True to the photos', text: 'The apartment you book is the one you find. Real photos, nothing doctored — the reviews confirm it.' },
       { icon: 'snowflake', lead: 'Comfort that actually works', text: 'Air conditioning in every room, checked before each arrival. A bathroom per bedroom, clean and ready.' },
       { icon: 'plane', lead: 'A stress-free arrival', text: 'Complimentary airport transfer, arranged before you come. Someone welcomes you in person when you arrive.' },
       { icon: 'shield', lead: 'Protected payment', text: 'Booking via Airbnb: secure payment, verified reviews, support.' },
     ],
-    secTitle: 'You travel with peace of mind, solo or with family',
-    secText: 'Maison Ayaba sits in one of the calmest, most well-regarded neighborhoods in Cotonou, right next to the Lycée International Français Pierre Manoël Talon. The apartment has a smart lock and a safe for your belongings, and someone welcomes you in person when you arrive. A team is on site and reachable at any time.',
     transpTitle: 'Everything is stated upfront. Truly everything.',
-    transpText: "No hidden fees, no surprise at the end of your stay. Electricity included up to 25 kWh/day — more than enough for normal use, air conditioning included. Only excessive consumption — air conditioning left running all day while you're out, for example — incurs a supplement covering the excess, and it's stated clearly before you book. In Benin, electricity has a real cost: we'd rather be transparent than inflate the nightly price.",
+    transpText: "Electricity included for normal use (25 kWh per day). No hidden fees: the details are in the FAQ below.",
     proofTitle: "They booked without knowing us. Here's what they say.",
-    offerTitle: 'Your apartment in Fidjrossè, up to 6 guests',
-    offerLead: 'Choose your format: everyone gets their own bedroom, their own bathroom. The more of you, the more unbeatable the cost per person.',
-    perNight: 'night',
-    offerPriceNote: 'based on dates',
-    formats: [
-      { name: '1 bedroom', capacity: '1–2 guests', price: 'from €60', use: 'Solo or as a couple — all the space to yourself.' },
-      { name: '2 bedrooms', capacity: '3–4 guests', price: 'from €80', use: 'Couple with guests or a small family. Each their own bathroom.' },
-      { name: '3 bedrooms', capacity: '5–6 guests', price: 'from €100', use: 'Large family or group of friends. Three bedrooms, three bathrooms.' },
-    ],
-    offerCta: 'Book on Airbnb',
-    offerNote: "Protected payment · Cancellation per the listing's terms",
-    locTitle: 'Fidjrossè — safe neighborhood, by the sea',
-    locText: 'Steps from the Lycée International Français, a 10-minute walk from the beach and about 20 minutes from the airport. A calm residential area, popular with families and expats.',
     finalTitle: 'Go home with peace of mind',
-    finalText: 'Book your apartment in Cotonou — protected payment, verified reviews, on-site team.',
+    finalText: 'Book your apartment in Cotonou: protected payment, verified reviews, a team you can reach before and during your stay.',
     finalCta: 'Book on Airbnb',
     finalMicro: `Airbnb Superhost · ${ratingLabel('en')} from ${airbnbRating.count} reviews · Protected payment`,
     faqTitle: 'Frequently asked questions',
     faq: [
       { q: 'How can I be sure the place looks like the photos?', a: `${ratingLabel('en')} from ${airbnbRating.count} real traveler reviews, Superhost status and unretouched photos. And with Airbnb's protected payment, you're never on your own if something comes up.` },
       { q: 'Will I share the apartment?', a: 'No. The apartment is yours alone.' },
-      { q: "Are you reachable once I'm there?", a: 'Yes — we’re in Cotonou. Olivia, your contact, answers on WhatsApp before and during your stay.' },
+      { q: "Are you reachable once I'm there?", a: 'Yes. Olivia, your contact, answers on WhatsApp before and during your stay.' },
       { q: 'What if the power goes out?', a: 'The WiFi stays on thanks to a dedicated inverter. The lights and AC stop for the duration of the outage.' },
       { q: "Do I have to pay extra for electricity?", a: "Not for normal use. 25 kWh per day are included in the price: enough to enjoy the apartment comfortably, air conditioning included. Only excessive consumption \u2014 for example air conditioning left running all day while you're out \u2014 would incur a supplement covering the excess." },
       { q: 'How do I book?', a: 'One click to the Airbnb listing: protected payment, verified reviews.' },
@@ -122,47 +90,71 @@ const content = {
 } as const;
 
 const c = content[locale];
-const featuredReviews = reviews.filter((r) => r.featured);
-// Badge Airbnb « Coup de cœur voyageurs » : porté par l'annonce 3 chambres uniquement (index 2).
-const guestFavoriteIndex = 2;
-const guestFavoriteLabel = locale === 'fr' ? 'Coup de cœur voyageurs' : 'Guest favorite';
-const arrow = '<path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>';
+
+// Bloc « problème » propre à chaque version de la pub (securite = texte de base).
+const painByVariant: Record<Locale, Partial<Record<Variant, { title: string; p1: string; p2: string }>>> = {
+  fr: {
+    trust: {
+      title: "Réserver de loin, c'est faire confiance à des photos.",
+      p1: "Vous ne pouvez pas visiter avant de venir. Les photos sont-elles fidèles ? La clim fonctionne-t-elle vraiment ? Y aura-t-il des frais à l'arrivée ? Et s'il y a un souci, qui vous répond ?",
+      p2: 'Vous devez savoir exactement ce qui vous attend, avant de payer.',
+    },
+    airport: {
+      title: "Le moment le plus stressant, c'est l'arrivée.",
+      p1: "L'avion atterrit dans une ville que vous ne connaissez pas. Trouver un taxi fiable, négocier le prix, expliquer l'adresse, trouver la bonne porte… Ce n'est pas comme ça que vous voulez commencer votre séjour.",
+      p2: "Votre arrivée s'organise avant même que vous ne décolliez.",
+    },
+    wifi: {
+      title: 'Au Bénin, une coupure de courant peut couper votre journée de travail.',
+      p1: "Vous devez rester joignable : vos réunions en visio, un dossier à envoyer, vos proches à appeler. Dans beaucoup de logements, la connexion tombe en même temps que le courant.",
+      p2: 'Votre connexion ne doit pas dépendre du réseau électrique.',
+    },
+  },
+  en: {
+    trust: {
+      title: 'Booking from afar means trusting photos.',
+      p1: "You can't visit before you come. Are the photos accurate? Does the air conditioning really work? Will there be fees on arrival? And if something goes wrong, who answers?",
+      p2: 'You should know exactly what awaits you before you pay.',
+    },
+    airport: {
+      title: 'The most stressful moment is the arrival.',
+      p1: "Your plane lands in a city you don't know. Finding a reliable taxi, negotiating the fare, explaining the address, finding the right door… That's not how you want to start your stay.",
+      p2: 'Your arrival is arranged before you even take off.',
+    },
+    wifi: {
+      title: 'In Benin, a power cut can cut your working day short.',
+      p1: 'You need to stay reachable: your video meetings, a file to send, family to call. In many places, the connection drops along with the power.',
+      p2: "Your connection shouldn't depend on the power grid.",
+    },
+  },
+};
+const pain = painByVariant[locale][variant] ?? { title: c.painTitle, p1: c.painP1, p2: c.painP2 };
+const faqHeading = { fr: { eyebrow: 'Avant de réserver' }, en: { eyebrow: 'Before you book' } }[locale];
 ---
-{/* Bandeau réassurance */}
-<section class="bg-ayaba-dark text-white">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8 py-3.5">
-    <ul class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] lg:text-sm">
-      {c.reassurance.map((item, i) => (
-        <li class="flex items-center gap-3">
-          {i > 0 && <span class="text-ayaba-gold/60" aria-hidden="true">·</span>}
-          <span class="flex items-center gap-1.5"><LineIcon name="check" class="w-3.5 h-3.5 text-ayaba-gold shrink-0" />{item}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+{/* Atouts (icônes appliqués d'Abomey) */}
+<HomeTrustBar locale={locale} />
 
 {/* La douleur */}
-<section class="bg-white py-16 lg:py-20">
-  <div class="max-w-3xl mx-auto px-5 lg:px-8">
-    <h2 class="font-heading text-ayaba-dark text-[26px] lg:text-[34px] font-bold mb-6 leading-tight">{c.painTitle}</h2>
-    <p class="text-ayaba-muted text-base lg:text-lg leading-relaxed mb-4">{c.painP1}</p>
-    <p class="text-ayaba-dark text-base lg:text-lg leading-relaxed font-semibold">{c.painP2}</p>
+<section class="bg-white py-16 lg:py-24">
+  <div class="max-w-3xl mx-auto px-6 lg:px-8">
+    <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mb-6 leading-tight">{pain.title}</h2>
+    <p class="text-ayaba-muted text-base lg:text-lg leading-relaxed mb-4">{pain.p1}</p>
+    <p class="text-ayaba-dark text-base lg:text-lg leading-relaxed font-semibold">{pain.p2}</p>
   </div>
 </section>
 
 {/* La solution */}
-<section class="bg-ayaba-cream py-16 lg:py-20">
-  <div class="max-w-5xl mx-auto px-5 lg:px-8">
-    <h2 class="font-heading text-ayaba-dark text-[26px] lg:text-[34px] font-bold mb-10 lg:mb-12 text-center max-w-2xl mx-auto leading-tight">{c.solutionTitle}</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7">
+<section class="bg-ayaba-cream py-16 lg:py-24">
+  <div class="max-w-5xl mx-auto px-6 lg:px-8">
+    <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mb-10 lg:mb-14 text-center max-w-2xl mx-auto leading-tight">{c.solutionTitle}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
       {c.solutions.map((s) => (
         <div class="flex items-start gap-4">
           <span class="w-11 h-11 rounded-full bg-white border border-ayaba-terra/15 flex items-center justify-center shrink-0">
             <LineIcon name={s.icon} class="w-5 h-5 text-ayaba-terra" />
           </span>
           <div>
-            <h3 class="font-semibold text-ayaba-dark text-base lg:text-[17px] mb-1">{s.lead}</h3>
+            <h3 class="font-semibold font-body text-ayaba-dark text-base lg:text-[17px] mb-1">{s.lead}</h3>
             <p class="text-ayaba-muted text-sm lg:text-base leading-relaxed">{s.text}</p>
           </div>
         </div>
@@ -171,146 +163,56 @@ const arrow = '<path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7
   </div>
 </section>
 
-{/* Sécurité — bloc dédié */}
-<section class="bg-white py-16 lg:py-20">
-  <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
-    <span class="w-12 h-12 rounded-full bg-ayaba-cream border border-ayaba-terra/15 flex items-center justify-center mx-auto mb-5">
-      <LineIcon name="shield" class="w-5 h-5 text-ayaba-terra" />
-    </span>
-    <h2 class="font-heading text-ayaba-dark text-[24px] lg:text-[32px] font-bold mb-4 leading-tight">{c.secTitle}</h2>
-    <p class="text-ayaba-muted text-base lg:text-lg leading-relaxed">{c.secText}</p>
-  </div>
-</section>
+{/* Vraies photos */}
+<HomeGallery locale={locale} />
 
-{/* Vraies photos de l'appartement */}
-<section class="bg-ayaba-cream py-16 lg:py-20">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
-      {photos.map((p) => (
-        <div class="rounded-xl overflow-hidden aspect-[4/3] bg-ayaba-cream">
-          <Image src={p.src} alt={locale === 'fr' ? p.altFr : p.altEn} widths={[280, 480]} sizes="(min-width:1024px) 280px, 45vw" class="w-full h-full object-cover" loading="lazy" />
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+{/* L'offre : 3 formats, un lien par annonce (remontée pour le trafic payant) */}
+<LogementCards locale={locale} />
+
+{/* Accueil */}
+<HomeKwabo locale={locale} tone="white" />
 
 {/* Preuve */}
-<section class="bg-white py-16 lg:py-20">
-  <div class="max-w-6xl mx-auto px-5 lg:px-8">
-    <h2 class="font-heading text-ayaba-dark text-[24px] lg:text-[32px] font-bold mb-3 text-center leading-tight">{c.proofTitle}</h2>
-    <div class="flex justify-center mb-10">
-      <SuperhostBadge locale={locale} tone="onLight" />
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {featuredReviews.map((r) => (
-        <figure class="bg-ayaba-cream rounded-2xl p-6 lg:p-7 flex flex-col">
-          <div class="text-ayaba-gold text-lg mb-3" aria-hidden="true">★★★★★</div>
-          <blockquote class="text-ayaba-dark text-base leading-relaxed mb-4 flex-1">« {r.text[locale]} »</blockquote>
-          <figcaption class="text-ayaba-muted text-sm font-semibold">— {r.author} <span class="font-normal text-ayaba-muted/80">· {reviewMeta(r, locale)}</span></figcaption>
-        </figure>
-      ))}
-    </div>
-  </div>
-</section>
+<HomeReviews locale={locale} title={c.proofTitle} />
 
-{/* Transparence — bloc dédié */}
-<section class="bg-ayaba-cream py-16 lg:py-20">
-  <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
-    <span class="w-12 h-12 rounded-full bg-white border border-ayaba-terra/15 flex items-center justify-center mx-auto mb-5">
-      <LineIcon name="check" class="w-5 h-5 text-ayaba-terra" />
-    </span>
-    <h2 class="font-heading text-ayaba-dark text-[24px] lg:text-[32px] font-bold mb-4 leading-tight">{c.transpTitle}</h2>
+{/* Transparence */}
+<section class="bg-[#F2EBDF] py-16 lg:py-24">
+  <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+    <Eyebrow>{locale === 'fr' ? 'Électricité' : 'Electricity'}</Eyebrow>
+    <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mt-3.5 mb-5 leading-tight">{c.transpTitle}</h2>
     <p class="text-ayaba-muted text-base lg:text-lg leading-relaxed">{c.transpText}</p>
   </div>
 </section>
 
-{/* L'offre — 3 formats, un lien par annonce */}
-<section class="bg-white py-16 lg:py-20">
-  <div class="max-w-5xl mx-auto px-5 lg:px-8 text-center">
-    <h2 class="font-heading text-ayaba-dark text-[26px] lg:text-[34px] font-bold mb-3 leading-tight">{c.offerTitle}</h2>
-    <p class="text-ayaba-muted text-base lg:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">{c.offerLead}</p>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-      {c.formats.map((f, i) => (
-        <div class="bg-ayaba-cream rounded-2xl p-6 lg:p-7 border border-ayaba-terra/15 flex flex-col items-center text-center">
-          <h3 class="font-heading text-ayaba-dark text-[20px] font-bold mb-1">{f.name}</h3>
-          <p class="text-ayaba-muted text-sm mb-4">{f.capacity}</p>
-          {i === guestFavoriteIndex && (
-            <span class="inline-flex items-center gap-1.5 text-ayaba-terra text-[11px] font-semibold uppercase tracking-wide bg-white border border-ayaba-gold/50 rounded-full px-3 py-1 mb-4">
-              <LineIcon name="heart" class="w-3.5 h-3.5 text-ayaba-terra" />
-              {guestFavoriteLabel}
-            </span>
-          )}
-          <div class="mb-4">
-            <span class="font-heading text-ayaba-terra text-[28px] font-bold">{f.price}</span>
-            <span class="text-ayaba-muted text-sm"> /{c.perNight}</span>
-            <p class="text-ayaba-muted text-xs mt-0.5">{c.offerPriceNote}</p>
-          </div>
-          <p class="text-ayaba-dark text-sm mb-6 leading-relaxed flex-1">{f.use}</p>
-          <a
-            href={formatHrefs[i]}
-            target="_blank"
-            rel="noopener"
-            data-airbnb-cta
-            class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 rounded-md px-6 py-3.5 w-full font-semibold text-[15px] inline-flex items-center justify-center gap-2 min-h-[48px] transition-colors mt-auto focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
-          >
-            {c.offerCta}
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" set:html={arrow}></svg>
-          </a>
-        </div>
-      ))}
-    </div>
-    <p class="text-ayaba-muted text-xs mt-6">{c.offerNote}</p>
-  </div>
-</section>
-
-{/* Localisation */}
-<section class="bg-ayaba-cream py-16 lg:py-20">
-  <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
-    <span class="w-12 h-12 rounded-full bg-white border border-ayaba-terra/15 flex items-center justify-center mx-auto mb-5">
-      <LineIcon name="pin" class="w-5 h-5 text-ayaba-terra" />
-    </span>
-    <h2 class="font-heading text-ayaba-dark text-[24px] lg:text-[32px] font-bold mb-4 leading-tight">{c.locTitle}</h2>
-    <p class="text-ayaba-muted text-base lg:text-lg leading-relaxed">{c.locText}</p>
-  </div>
-</section>
+{/* Le quartier */}
+<HomeQuartier locale={locale} showCta={false} />
 
 {/* CTA final */}
-<section class="bg-ayaba-dark py-16 lg:py-20">
-  <div class="max-w-2xl mx-auto px-5 lg:px-8 text-center">
-    <h2 class="font-heading text-white text-[26px] lg:text-[34px] font-bold mb-4 leading-tight">{c.finalTitle}</h2>
-    <p class="text-white/70 text-base lg:text-lg mb-8 leading-relaxed">{c.finalText}</p>
-    <a
-      href={ctaHref}
-      target="_blank"
-      rel="noopener"
-      data-airbnb-cta
-      class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 rounded-md px-8 py-4 font-semibold text-base lg:text-lg transition-colors min-h-[52px] inline-flex items-center gap-2 shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-white"
-    >
-      {c.finalCta}
-      <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" set:html={arrow}></svg>
-    </a>
-    <p class="flex items-center justify-center gap-2 text-white/60 text-xs lg:text-sm mt-4">
-      <LineIcon name="shield" class="w-4 h-4 text-ayaba-gold shrink-0" />
-      {c.finalMicro}
-    </p>
-  </div>
-</section>
+<HomeFinalCta locale={locale} title={c.finalTitle} text={c.finalText} ctaText={c.finalCta} ctaHref={ctaHref} micro={c.finalMicro} />
 
 {/* FAQ courte */}
-<section class="bg-white py-16 lg:py-20">
-  <div class="max-w-2xl mx-auto px-5 lg:px-8">
-    <h2 class="font-heading text-ayaba-dark text-[24px] lg:text-[30px] font-bold mb-8 text-center">{c.faqTitle}</h2>
-    <div class="space-y-3">
+<section class="bg-ayaba-cream py-16 lg:py-24">
+  <div class="max-w-2xl mx-auto px-6 lg:px-8">
+    <div class="text-center mb-8">
+      <Eyebrow>{faqHeading.eyebrow}</Eyebrow>
+      <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mt-3.5">{c.faqTitle}</h2>
+    </div>
+    <div class="border-t border-[#E6DCCD]">
       {c.faq.map((item) => (
-        <details class="bg-ayaba-cream rounded-xl border border-gray-100 overflow-hidden group">
-          <summary class="px-5 py-4 cursor-pointer font-semibold text-ayaba-dark text-sm lg:text-base flex items-center justify-between gap-4 min-h-[44px]">
+        <details class="group border-b border-[#E6DCCD]">
+          <summary class="list-none cursor-pointer py-5 pr-10 relative font-semibold text-ayaba-dark">
             {item.q}
-            <span class="text-ayaba-terra shrink-0 transition-transform group-open:rotate-45 text-lg" aria-hidden="true">+</span>
+            <span class="absolute right-1 top-4 text-[26px] leading-none text-ayaba-terra transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
-          <div class="px-5 pb-4 text-ayaba-muted text-sm lg:text-base leading-relaxed">{item.a}</div>
+          <p class="pb-5 pr-10 text-ayaba-muted text-[15px] leading-relaxed">{item.a}</p>
         </details>
       ))}
     </div>
   </div>
 </section>
+
+<PhotoLightbox />
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+</style>

@@ -5,8 +5,8 @@ import { homeContent } from '../../data/homeContent';
 import type { Locale } from '../../i18n/utils';
 import plage from '../../assets/images/quartier/plage-fidjrosse.jpg';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; showCta?: boolean }
+const { locale, showCta = true } = Astro.props;
 const c = homeContent[locale].quartier;
 ---
 <section id="quartier" class="bg-ayaba-dark text-ayaba-cream py-16 lg:py-28">
@@ -26,7 +26,7 @@ const c = homeContent[locale].quartier;
           </li>
         ))}
       </ul>
-      <a href={c.href} class="text-ayaba-gold font-semibold border-b border-current pb-0.5">{c.cta}</a>
+      {showCta && <a href={c.href} class="text-ayaba-gold font-semibold border-b border-current pb-0.5">{c.cta}</a>}
     </div>
   </div>
 </section>

@@ -71,7 +71,7 @@ export const homeContent = {
       imageAlt: 'Cocotiers sur le sable de la plage de Fidjrossè',
       caption: 'La plage de Fidjrossè, à 10 minutes à pied. Photo : Belsun, CC BY 3.0, via Wikimedia Commons.',
       distances: [
-        { label: 'Aéroport de Cotonou', value: '≈ 10 min en voiture' },
+        { label: 'Aéroport de Cotonou', value: '10 min en voiture' },
         { label: 'Plage de Fidjrossè', value: '10 min à pied' },
         { label: 'Salle de sport', value: '5 min à pied' },
         { label: 'Cuisine locale', value: 'juste en face' },
@@ -168,7 +168,7 @@ export const homeContent = {
       imageAlt: 'Coconut palms on the sand of Fidjrossè beach',
       caption: 'Fidjrossè beach, a 10-minute walk away. Photo: Belsun, CC BY 3.0, via Wikimedia Commons.',
       distances: [
-        { label: 'Cotonou airport', value: '≈ 10 min by car' },
+        { label: 'Cotonou airport', value: '10 min by car' },
         { label: 'Fidjrossè beach', value: '10 min on foot' },
         { label: 'Gym', value: '5 min on foot' },
         { label: 'Local food', value: 'right across the street' },

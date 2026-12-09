@@ -5,11 +5,11 @@ import { homeContent } from '../../data/homeContent';
 import type { Locale } from '../../i18n/utils';
 import kwaboImage from '../../assets/images/apartments/terrasse1.png';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; tone?: 'cream' | 'white' }
+const { locale, tone = 'cream' } = Astro.props;
 const c = homeContent[locale].kwabo;
 ---
-<section class="bg-ayaba-cream py-16 lg:py-28">
+<section class:list={[tone === 'white' ? 'bg-white' : 'bg-ayaba-cream', 'py-16 lg:py-28']}>
   <div class="max-w-[1200px] mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
     <div class="relative">
       <Image src={kwaboImage} alt={c.imageAlt} widths={[600, 1000]} sizes="(min-width:1024px) 540px, 100vw" class="w-full aspect-[4/3] lg:aspect-[4/5] object-cover rounded-[10px]" loading="lazy" />
