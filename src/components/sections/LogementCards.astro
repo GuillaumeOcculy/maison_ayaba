@@ -2,6 +2,9 @@
 import { t, type Locale } from '../../i18n/utils';
 import { apartments } from '../../data/apartments';
 import LineIcon from '../ui/LineIcon.astro';
+import Eyebrow from '../home/Eyebrow.astro';
+import { homeContent } from '../../data/homeContent';
+import { whatsappNumber } from '../../data/siteConfig';
 
 interface Props {
   locale: Locale;
@@ -15,7 +18,7 @@ const cards = [
     capacity: t(locale, 'home.card1Capacity'),
     surface: t(locale, 'home.card1Surface'),
     useCase: t(locale, 'home.card1UseCase'),
-    price: '60 €',
+    price: locale === 'fr' ? '60 €' : '€60',
     airbnbUrl: apartments[0].airbnbUrl,
     configId: '1ch',
     popular: false,
@@ -27,7 +30,7 @@ const cards = [
     capacity: t(locale, 'home.card2Capacity'),
     surface: t(locale, 'home.card2Surface'),
     useCase: t(locale, 'home.card2UseCase'),
-    price: '80 €',
+    price: locale === 'fr' ? '80 €' : '€80',
     airbnbUrl: apartments[1].airbnbUrl,
     configId: '2ch',
     popular: true,
@@ -39,7 +42,7 @@ const cards = [
     capacity: t(locale, 'home.card3Capacity'),
     surface: t(locale, 'home.card3Surface'),
     useCase: t(locale, 'home.card3UseCase'),
-    price: '100 €',
+    price: locale === 'fr' ? '100 €' : '€100',
     airbnbUrl: apartments[2].airbnbUrl,
     configId: '3ch',
     popular: false,
@@ -50,75 +53,75 @@ const cards = [
 ];
 
 const bookCta = t(locale, 'home.cardBookCta');
+const h = homeContent[locale].cards;
+const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(locale, 'social.whatsappMessage'))}`;
 ---
-<section id="logements" class="bg-ayaba-cream py-20">
-  <div class="max-w-[1200px] mx-auto px-6 lg:px-16">
-    <div class="text-center mb-12">
-      <h2 class="font-heading text-ayaba-dark text-[26px] lg:text-[36px] font-bold mb-3">
-        {t(locale, 'home.cardsTitle')}
-      </h2>
+<section id="logements" class="bg-ayaba-cream py-16 lg:py-28">
+  <div class="max-w-[1200px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-10 items-end mb-12">
+      <div>
+        <Eyebrow>{h.eyebrow}</Eyebrow>
+        <h2 class="font-heading font-bold text-[30px] lg:text-[44px] leading-tight mt-3.5">{t(locale, 'home.cardsTitle')}</h2>
+      </div>
+      <p class="text-ayaba-muted text-base lg:text-[17px] max-w-[560px]">{h.lead}</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[960px] mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-6 gap-y-9">
       {cards.map((card) => (
         <div class:list={[
-          "bg-white border rounded-2xl px-7 py-8 flex flex-col items-center text-center relative transition-shadow hover:shadow-lg",
-          card.popular ? "border-ayaba-terra border-2" : "border-gray-200"
+          "relative bg-white border rounded-[10px] px-6 pt-8 pb-6 flex flex-col gap-3.5 transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(44,24,16,0.35)]",
+          card.popular ? "border-ayaba-terra ring-1 ring-ayaba-terra" : "border-[#E6DCCD]"
         ]}>
           {card.badge && (
             <span class:list={[
-              "absolute -top-3 text-white text-[11px] font-semibold uppercase tracking-wide px-4 py-1 rounded-full",
-              card.badgeColor
+              "absolute -top-3 left-6 text-[11px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1.5 rounded",
+              card.popular ? "bg-ayaba-gold text-ayaba-dark" : "bg-ayaba-success text-white"
             ]}>
               {card.badge}
             </span>
           )}
 
-          <h3 class="font-heading text-ayaba-dark text-[20px] font-bold mb-1">{card.name}</h3>
-          <p class="text-ayaba-muted text-sm mb-3">{card.capacity}</p>
+          <h3 class="font-heading text-[22px] font-bold">{card.name}</h3>
+          <p class="flex flex-wrap gap-x-4 gap-y-1.5 text-ayaba-muted text-[13px]">
+            <span>{card.capacity}</span>
+            <span>{card.surface}</span>
+          </p>
 
-          {'guestFavorite' in card && card.guestFavorite && (
-            <span class="inline-flex items-center gap-1.5 text-ayaba-terra text-[11px] font-semibold uppercase tracking-wide bg-ayaba-cream border border-ayaba-gold/50 rounded-full px-3 py-1 mb-3">
-              <LineIcon name="heart" class="w-3.5 h-3.5 text-ayaba-terra" />
-              {t(locale, 'home.cardGuestFavorite')}
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 text-ayaba-terra text-[11px] font-semibold uppercase tracking-wide border border-ayaba-terra/35 rounded-full px-2.5 py-1">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V6.5a4 4 0 018 0V9M5 9h10a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6a1 1 0 011-1z"/></svg>
+              {t(locale, 'home.cardPrivateTag')}
             </span>
-          )}
-
-          <span class="inline-flex items-center gap-1.5 text-ayaba-terra text-[11px] font-semibold uppercase tracking-wide border border-ayaba-terra/25 rounded-full px-3 py-1 mb-4">
-            <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V6.5a4 4 0 018 0V9M5 9h10a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6a1 1 0 011-1z"/></svg>
-            {t(locale, 'home.cardPrivateTag')}
-          </span>
-
-          <p class="flex items-center gap-1.5 text-ayaba-muted text-[13px] mb-4">
-            <svg class="w-4 h-4 text-ayaba-terra shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 6a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zm0 6a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2z"/></svg>
-            {card.surface}
-          </p>
-
-          <p class="text-ayaba-dark text-sm mb-6 leading-relaxed">
-            {card.useCase}
-          </p>
-
-          <div class="mt-auto mb-5">
-            <span class="text-ayaba-muted text-sm">{t(locale, 'home.cardFrom')} </span>
-            <span class="font-heading text-ayaba-terra text-[32px] font-bold">{card.price}</span>
-            <span class="text-ayaba-muted text-sm"> /{t(locale, 'home.cardPerNight')}</span>
-            <p class="text-ayaba-muted text-xs mt-0.5">{t(locale, 'home.cardPriceNote')}</p>
+            {'guestFavorite' in card && card.guestFavorite && (
+              <span class="inline-flex items-center gap-1.5 text-ayaba-terra text-[11px] font-semibold uppercase tracking-wide border border-ayaba-gold/60 rounded-full px-2.5 py-1">
+                <LineIcon name="heart" class="w-3.5 h-3.5 text-ayaba-terra" />
+                {t(locale, 'home.cardGuestFavorite')}
+              </span>
+            )}
           </div>
 
-          <a
-            href={card.airbnbUrl}
-            target="_blank"
-            rel="noopener"
-            class="bg-ayaba-terra hover:bg-ayaba-terra/90 text-white font-semibold text-[15px] rounded-md px-6 py-3.5 w-full flex items-center justify-center gap-2 min-h-[48px] transition-colors"
-            data-airbnb-cta
-            data-config-id={card.configId}
-          >
-            {bookCta}
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/></svg>
-          </a>
+          <p class="text-ayaba-muted text-[14.5px] leading-relaxed">{card.useCase}</p>
+
+          <div class="mt-auto pt-4 border-t border-[#E6DCCD] flex flex-col gap-3.5">
+            <p class="text-ayaba-muted text-[13px]">
+              {t(locale, 'home.cardFrom')} <span class="font-heading text-ayaba-terra text-[30px] font-bold">{card.price}</span> /{t(locale, 'home.cardPerNight')}, {t(locale, 'home.cardPriceNote')}
+            </p>
+            <a
+              href={card.airbnbUrl}
+              target="_blank"
+              rel="noopener"
+              class="bg-ayaba-terra hover:bg-ayaba-terra/90 text-white font-semibold text-[15px] rounded-md px-6 py-3.5 w-full flex items-center justify-center gap-2 min-h-[48px] transition-colors"
+              data-airbnb-cta
+              data-config-id={card.configId}
+            >
+              {bookCta}
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/></svg>
+            </a>
+          </div>
         </div>
       ))}
     </div>
+    <p class="text-center text-ayaba-muted text-sm mt-8">{h.note} <a href={waHref} target="_blank" rel="noopener noreferrer" class="text-ayaba-terra font-semibold border-b border-current">{h.noteLink}</a></p>
   </div>
 </section>
 

@@ -1,0 +1,8 @@
+---
+interface Props { tone?: 'terra' | 'gold'; class?: string }
+const { tone = 'terra', class: className = '' } = Astro.props;
+---
+<p class:list={['inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em]', tone === 'gold' ? 'text-ayaba-gold' : 'text-ayaba-terra', className]}>
+  <span class="w-[22px] h-[2px] bg-ayaba-gold" aria-hidden="true"></span>
+  <slot />
+</p>

@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { homeContent } from '../../data/homeContent';
+import { whatsappNumber } from '../../data/siteConfig';
+import { t, type Locale } from '../../i18n/utils';
+import terrasse from '../../assets/images/apartments/terrasse2.png';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = homeContent[locale].final;
+const wa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(locale, 'social.whatsappMessage'))}`;
+---
+<section class="relative text-white overflow-hidden">
+  <Image src={terrasse} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+  <div class="absolute inset-0 bg-[rgba(28,14,8,.66)]" aria-hidden="true"></div>
+  <div class="relative max-w-[1200px] mx-auto px-6 lg:px-12 py-20 lg:py-36 text-center">
+    <h2 class="font-heading font-bold text-[34px] lg:text-[56px] leading-tight">{c.title}</h2>
+    <p class="text-white/85 text-[17px] max-w-[520px] mx-auto mt-4 mb-8">{c.text}</p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="#logements" class="bg-ayaba-terra hover:bg-ayaba-terra/90 rounded-md px-6 py-4 font-semibold text-[15px] transition-colors min-h-[48px] inline-flex items-center">{c.cta}</a>
+      <a href={wa} target="_blank" rel="noopener noreferrer" class="border border-white/50 bg-white/10 hover:bg-white/20 rounded-md px-6 py-4 font-semibold text-[15px] transition-colors min-h-[48px] inline-flex items-center">{c.whatsapp}</a>
+    </div>
+  </div>
+</section>

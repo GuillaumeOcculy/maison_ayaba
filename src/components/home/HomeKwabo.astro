@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { homeContent } from '../../data/homeContent';
+import type { Locale } from '../../i18n/utils';
+import kwaboImage from '../../assets/images/apartments/terrasse1.png';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = homeContent[locale].kwabo;
+---
+<section class="bg-ayaba-cream py-16 lg:py-28">
+  <div class="max-w-[1200px] mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <div class="relative">
+      <Image src={kwaboImage} alt={c.imageAlt} widths={[600, 1000]} sizes="(min-width:1024px) 540px, 100vw" class="w-full aspect-[4/3] lg:aspect-[4/5] object-cover rounded-[10px]" loading="lazy" />
+      <svg class="absolute right-3 -bottom-8 lg:-right-6 lg:bottom-9 w-[92px] h-[92px] lg:w-[118px] lg:h-[118px]" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="58" fill="#BE4A2F" />
+        <circle cx="60" cy="60" r="47" fill="none" stroke="#C8A45C" stroke-width="1.5" stroke-dasharray="3 4" />
+        <path d="M60 30l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z" fill="#C8A45C" />
+        <text x="60" y="94" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-style="italic" fill="#FAF7F2">Kwabo</text>
+      </svg>
+    </div>
+    <div>
+      <Eyebrow>{c.eyebrow}</Eyebrow>
+      <h2 class="font-heading font-bold text-[30px] lg:text-[44px] leading-tight mt-3.5">
+        {c.titleStart}<em class="font-medium text-ayaba-terra">{c.titleEm}</em>{c.titleEnd}
+      </h2>
+      <p class="text-ayaba-muted text-base lg:text-[17px] mt-4 mb-8">{c.lead}</p>
+      <ol class="grid gap-6">
+        {c.steps.map((s, i) => (
+          <li class="grid grid-cols-[44px_1fr] gap-4">
+            <span class="font-heading text-[30px] leading-none text-ayaba-gold" aria-hidden="true">{i + 1}</span>
+            <div><strong class="block font-semibold mb-0.5">{s.title}</strong><span class="text-ayaba-muted text-[15px]">{s.text}</span></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

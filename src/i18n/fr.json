@@ -7,7 +7,7 @@
     "blog": "Blog"
   },
   "cta": {
-    "fromPrice": "À partir de {price}€",
+    "fromPrice": "Dès {price} €",
     "bookNow": "Réserver"
   },
   "labels": {
@@ -74,7 +74,7 @@
     "metaDescription": "3 appartements entièrement équipés à Fidjrossè, Cotonou. Dès 60€ la nuit selon le format (1 à 3 chambres) et les dates. Climatisation, onduleur, WiFi. Réservation Airbnb.",
     "heroBadge": "Appartements à Cotonou",
     "heroTitle": "Votre appartement à Cotonou, sans compromis sur le confort",
-    "heroSubtitle": "À Fidjrossè, quartier résidentiel sûr en bord de mer. Climatisation dans chaque pièce, une salle de bain par chambre, gardien la nuit, WiFi qui tient pendant les coupures. Transfert aéroport offert. Dès 60 € la nuit.",
+    "heroSubtitle": "À Fidjrossè, quartier résidentiel sûr en bord de mer. Climatisation dans chaque pièce, une salle de bain par chambre, WiFi qui tient pendant les coupures. Transfert aéroport offert et accueil en personne à votre arrivée. Dès 60 € la nuit.",
     "heroPrimaryCta": "Choisir mon appartement",
 
     "cardsTitle": "Choisissez votre appartement",
@@ -86,12 +86,12 @@
     "card1Name": "Appartement 1 chambre",
     "card1Capacity": "1 à 2 voyageurs",
     "card1Surface": "122 m² · 1 salle de bain",
-    "card1UseCase": "Parfait pour un couple, du télétravail ou un séjour d'affaires.",
+    "card1UseCase": "Parfait pour un couple, du télétravail ou un séjour d'affaires. Bureau dans la chambre, salon et cuisine rien que pour vous.",
     "card2Name": "Appartement 2 chambres",
     "card2Capacity": "3 à 4 voyageurs",
     "card2Surface": "144 m² · 2 salles de bain",
     "card2Badge": "Le plus populaire",
-    "card2UseCase": "Pour un couple avec invités ou une petite famille. Chacun sa salle de bain.",
+    "card2UseCase": "Pour un couple avec invités ou une petite famille. Chacun sa chambre et sa salle de bain, et tout l'espace de vie rien que pour vous.",
     "card3Name": "Appartement 3 chambres",
     "card3Capacity": "5 à 6 voyageurs",
     "card3Surface": "167 m² · 3 salles de bain",
@@ -130,9 +130,9 @@
     "faq18Q": "Faut-il payer l'électricité en plus ?",
     "faq18A": "Non, pour un usage normal. 25 kWh par jour sont inclus dans le tarif : de quoi profiter du logement confortablement, climatisation comprise. Seule une consommation excessive — par exemple la climatisation laissée en marche toute la journée en votre absence — donnerait lieu à un supplément correspondant au dépassement.",
     "faq6Q": "Le quartier est-il sûr ?",
-    "faq6A": "Oui. Quartier résidentiel réputé, à deux pas du Lycée International Français, avec un gardien la nuit. Serrure connectée, coffre-fort et équipe joignable à tout moment.",
+    "faq6A": "Oui. Quartier résidentiel réputé, à deux pas du Lycée International Français. Serrure connectée, coffre-fort et équipe joignable à tout moment.",
     "faq7Q": "Comment se passe le check-in ?",
-    "faq7A": "Vous recevez un code pour la serrure connectée — vous êtes autonome pour arriver à l'heure qui vous convient. Votre hôte vous contacte avant l'arrivée pour organiser les détails (transfert aéroport offert, panier de bienvenue).",
+    "faq7A": "Quelqu'un vous accueille en personne à votre arrivée et vous installe dans l'appartement. Votre hôte vous contacte avant l'arrivée pour convenir de l'heure et organiser les détails (transfert aéroport offert).",
     "faq8Q": "Comment se déplacer à Cotonou ?",
     "faq8A": "Plusieurs options : le Zem (moto-taxi, 200-500 FCFA/course), Gozem (app VTC type Uber, 500-2000 FCFA), ou un chauffeur privé via votre hôte (25 000 FCFA/jour, soit ~38€). Le transfert depuis l'aéroport est offert.",
     "faq9Q": "Y a-t-il le WiFi ?",
@@ -161,7 +161,7 @@
     "heroTitle": "Fidjrossè & Cotonou",
     "heroSubtitle": "Votre appartement au cœur d'un quartier résidentiel sûr et prisé des expatriés — à deux pas du Lycée International Français, entre plage, restaurants et commodités.",
     "introTitle": "Bienvenue à Fidjrossè",
-    "introDesc": "Fidjrossè est un quartier résidentiel calme et réputé, situé en bord de mer à Cotonou, à deux pas du Lycée International Français Pierre Manoël Talon. Prisé par les expatriés et les familles, avec un gardien la nuit, il offre un cadre de vie sûr et agréable, tous les services à proximité. Nos appartements se trouvent à Fidjrossè Jacquot, à 10 minutes à pied de la plage et à ~20 minutes de l'aéroport — voici le quartier qui vous attend.",
+    "introDesc": "Fidjrossè est un quartier résidentiel calme et réputé, situé en bord de mer à Cotonou, à deux pas du Lycée International Français Pierre Manoël Talon. Prisé par les expatriés et les familles, il offre un cadre de vie sûr et agréable, tous les services à proximité. Nos appartements se trouvent à Fidjrossè Jacquot, à 10 minutes à pied de la plage et à ~20 minutes de l'aéroport — voici le quartier qui vous attend.",
 
     "sectionRestaurantsTitle": "Restaurants à proximité",
     "sectionRestaurantsDesc": "Des maquis locaux aux restaurants plus établis, vous trouverez de quoi satisfaire toutes les envies à quelques minutes de votre appartement.",
@@ -254,7 +254,7 @@
   },
   "host": {
     "pageTitle": "Votre Hôte — Maison Ayaba",
-    "pageDescription": "Découvrez l'hôte de Maison Ayaba à Cotonou et le Protocole Kwabo : accueil anticipatoire, panier de bienvenue. Un séjour pensé pour vous.",
+    "pageDescription": "Découvrez l'hôte de Maison Ayaba à Cotonou et le Protocole Kwabo : accueil anticipatoire, accueil en personne. Un séjour pensé pour vous.",
     "heroTitle": "Votre Hôte",
     "heroSubtitle": "Derrière Maison Ayaba, un hôte qui connaît Cotonou et anticipe chacun de vos besoins.",
     "name": "Guillaume",
@@ -275,8 +275,8 @@
     "kwaboMessageDesc": "Avant votre arrivée, on prépare votre séjour ensemble — conseils transport depuis l'aéroport, recommandations restaurants, questions pratiques. Vous ne débarquez pas dans l'inconnu.",
     "kwaboClimTitle": "Appartement prêt",
     "kwaboClimDesc": "Draps frais, WiFi configuré, tout est en place. Vous arrivez dans un appartement accueillant et prêt à vivre — pas dans un chantier.",
-    "kwaboPanierTitle": "Panier de bienvenue local",
-    "kwaboPanierDesc": "Fruits frais de saison, boissons fraîches, café et petit déjeuner du lendemain matin. De quoi commencer votre séjour sans courir au supermarché.",
+    "kwaboPanierTitle": "Café à disposition",
+    "kwaboPanierDesc": "Des dosettes de café vous attendent dans la cuisine. De quoi bien commencer la journée sans courir au supermarché.",
     "kwaboMotTitle": "Accueil chaleureux",
     "kwaboMotDesc": "Un accueil personnalisé pour démarrer votre séjour du bon pied — parce que se sentir bienvenu, ça change tout.",
     "inlineCta": "Envie de voir où tout cela prend vie ?",
