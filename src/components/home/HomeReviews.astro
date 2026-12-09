@@ -1,0 +1,46 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { homeContent, featuredReviewExcerpts } from '../../data/homeContent';
+import { reviews, reviewMeta } from '../../data/reviews';
+import { airbnbRating, airbnbProfileUrl, ratingLabel } from '../../data/siteConfig';
+import type { Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale; title?: string }
+const { locale, title } = Astro.props;
+const c = homeContent[locale].reviews;
+const featured = ['Frantz', 'Ore', 'Benjamin']
+  .map((name) => reviews.find((r) => r.author === name))
+  .filter((r): r is NonNullable<typeof r> => Boolean(r));
+const score = ratingLabel(locale).replace('/5', '');
+---
+<section id="avis" class="bg-ayaba-cream py-16 lg:py-28">
+  <div class="max-w-[1200px] mx-auto px-6 lg:px-12">
+    <div class="text-center">
+      <Eyebrow>{c.eyebrow}</Eyebrow>
+      <h2 class="font-heading font-bold text-[30px] lg:text-[44px] leading-tight mt-3.5 max-w-[820px] mx-auto">{title ?? c.title}</h2>
+    </div>
+    <a href={airbnbProfileUrl} target="_blank" rel="noopener" data-airbnb-cta class="flex items-center justify-center gap-6 lg:gap-7 mt-7 mb-12 flex-wrap">
+      <span class="font-heading font-bold text-[56px] lg:text-[64px] leading-none text-ayaba-terra">{score}<small class="text-[26px] text-ayaba-muted">/5</small></span>
+      <span class="text-left text-sm text-ayaba-muted">
+        <span class="block text-ayaba-gold tracking-[2px] text-lg" aria-hidden="true">★★★★★</span>
+        <strong class="block text-ayaba-dark text-[15px]">{airbnbRating.count} {c.reviewsWord} · {c.superhost}</strong>
+        {c.origins}
+      </span>
+    </a>
+    <div class="grid md:grid-cols-3 gap-6">
+      {featured.map((r) => (
+        <figure class="review relative bg-white border border-[#E6DCCD] rounded-[10px] p-7 flex flex-col gap-4">
+          <span class="text-ayaba-gold tracking-[2px]" aria-hidden="true">★★★★★</span>
+          <blockquote class="font-heading italic text-[17px] leading-relaxed">{featuredReviewExcerpts[r.author][locale]}</blockquote>
+          <figcaption class="mt-auto text-[13px] text-ayaba-muted"><b class="text-ayaba-dark font-semibold">{r.author}</b> · {reviewMeta(r, locale)}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="text-center mt-9">
+      <a href={airbnbProfileUrl} target="_blank" rel="noopener" data-airbnb-cta class="text-ayaba-terra font-semibold border-b border-current pb-0.5">{c.all(airbnbRating.count)} ↗</a>
+    </p>
+  </div>
+</section>
+<style>
+  .review::before { content: "\201C"; position: absolute; top: 14px; right: 24px; font: 700 72px/1 var(--font-heading); color: var(--color-ayaba-gold); opacity: .5; }
+</style>

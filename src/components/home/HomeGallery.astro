@@ -1,0 +1,99 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { homeContent } from '../../data/homeContent';
+import type { Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = homeContent[locale].gallery;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/apartments/*.png', { eager: true });
+const img = (name: string) => files[`../../assets/images/apartments/${name}.png`].default;
+
+// [fichier, légende FR, légende EN]. Les 7 premières forment la mosaïque, les autres complètent le diaporama.
+const photos: [string, string, string][] = [
+  ['salon1', 'Le salon', 'Living room'],
+  ['chambre3-sdb', 'Salle de bain', 'Bathroom'],
+  ['chambre3-2', 'Chambre', 'Bedroom'],
+  ['salon4', 'Salon et salle à manger', 'Living and dining'],
+  ['cuisine3', 'La cuisine', 'Kitchen'],
+  ['chambre1-2', 'Coin bureau', 'Desk'],
+  ['salon5', 'Salle à manger', 'Dining room'],
+  ['salon2', 'Le salon', 'Living room'],
+  ['salon3', 'Le salon', 'Living room'],
+  ['terrasse1', 'La terrasse', 'Terrace'],
+  ['chambre1', 'Chambre 1', 'Bedroom 1'],
+  ['chambre1-3', 'Chambre 1', 'Bedroom 1'],
+  ['chambre1-sdb', 'Salle de bain, chambre 1', 'Bathroom, bedroom 1'],
+  ['chambre2', 'Chambre 2', 'Bedroom 2'],
+  ['chambre2-2', 'Chambre 2', 'Bedroom 2'],
+  ['chambre2-3', 'Chambre 2, coin bureau', 'Bedroom 2, desk'],
+  ['chambre2-4', 'Salle de bain, chambre 2', 'Bathroom, bedroom 2'],
+  ['chambre3', 'Chambre 3', 'Bedroom 3'],
+  ['chambre3-3', 'Chambre 3', 'Bedroom 3'],
+  ['chambre3-4', 'Chambre 3, rangements', 'Bedroom 3, storage'],
+  ['chambre3-5', 'Salle de bain, chambre 3', 'Bathroom, bedroom 3'],
+  ['chambre3-sdb2', 'Salle de bain, chambre 3', 'Bathroom, bedroom 3'],
+  ['cuisine1', 'La cuisine', 'Kitchen'],
+  ['cuisine2', 'La cuisine', 'Kitchen'],
+  ['terrasse2', 'La terrasse', 'Terrace'],
+];
+
+const items = await Promise.all(photos.map(async ([file, fr, en]) => {
+  const src = img(file);
+  const full = await getImage({ src, width: Math.min(1800, src.width), format: 'webp' });
+  return { src, full: full.src, label: locale === 'fr' ? fr : en };
+}));
+const tiles = ['big', 'tall', '', '', 'wide', '', 'last'];
+---
+<section id="photos" class="bg-[#F2EBDF] py-16 lg:py-28">
+  <div class="max-w-[1200px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-10 items-end mb-10 lg:mb-12">
+      <div>
+        <Eyebrow>{c.eyebrow}</Eyebrow>
+        <h2 class="font-heading font-bold text-[30px] lg:text-[44px] leading-tight mt-3.5">{c.title}</h2>
+      </div>
+      <p class="text-ayaba-muted text-base lg:text-[17px] max-w-[560px]">{c.lead}</p>
+    </div>
+
+    <div class="mosaic">
+      {items.map((p, i) => (
+        <figure class:list={['tile', tiles[i] && `tile--${tiles[i]}`, i >= tiles.length && 'hidden']}>
+          <Image src={p.src} alt={p.label} widths={[480, 900]} sizes={tiles[i] === 'big' || tiles[i] === 'wide' || tiles[i] === 'last' ? '(min-width:1024px) 600px, 100vw' : '(min-width:1024px) 300px, 50vw'} loading="lazy" data-lightbox-group="home" data-full={p.full} />
+          {i < tiles.length && <figcaption>{p.label}</figcaption>}
+        </figure>
+      ))}
+    </div>
+
+    <div class="flex justify-center mt-8">
+      <button type="button" data-lightbox-open="home" class="inline-flex items-center gap-2.5 border border-ayaba-dark rounded-md px-6 py-3.5 font-semibold text-[15px] hover:bg-ayaba-dark hover:text-ayaba-cream transition-colors min-h-[48px]">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7.5h3.5L9 5h6l1.5 2.5H20v11.5H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        {c.all(items.length)}
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mosaic { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 10px; grid-auto-flow: dense; }
+  @media (min-width: 1024px) { .mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 12px; } }
+  .tile { position: relative; overflow: hidden; border-radius: 8px; background: #E6DCCD; margin: 0; }
+  .tile :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; cursor: zoom-in; }
+  .tile:hover :global(img) { transform: scale(1.05); }
+  .tile figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(250,247,242,.94); color: var(--color-ayaba-dark); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 4px; pointer-events: none; }
+  .tile--big { grid-column: span 2; grid-row: span 2; }
+  .tile--wide { grid-column: span 2; }
+  .tile--last { grid-column: span 2; }
+  @media (min-width: 1024px) { .tile--last { grid-column: auto; } }
+  @media (min-width: 1024px) { .tile--tall { grid-row: span 2; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lightbox-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const first = document.querySelector<HTMLImageElement>(`[data-lightbox-group="${btn.dataset.lightboxOpen}"]`);
+      first?.click();
+    });
+  });
+</script>

@@ -41,7 +41,7 @@
     }
 
     function update() {
-      lbImg.src = photos[current].src;
+      lbImg.src = photos[current].dataset.full || photos[current].currentSrc || photos[current].src;
       lbImg.alt = photos[current].alt;
       lbCounter.textContent = `${current + 1} / ${photos.length}`;
     }

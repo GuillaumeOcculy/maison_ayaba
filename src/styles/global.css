@@ -12,3 +12,7 @@
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
+
+
+/* Playfair dessine par défaut des chiffres « elzéviriens » (100 € se lit « ıoo »). On force des chiffres alignés. */
+.font-heading, h1, h2, h3 { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }

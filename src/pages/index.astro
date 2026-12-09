@@ -1,15 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroSection from '../components/sections/HeroSection.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomeTrustBar from '../components/home/HomeTrustBar.astro';
 import LogementCards from '../components/sections/LogementCards.astro';
-import ReviewsSection from '../components/sections/ReviewsSection.astro';
-import SuperhostBadge from '../components/ui/SuperhostBadge.astro';
-import FaqSection from '../components/sections/FaqSection.astro';
-import FinalCta from '../components/sections/FinalCta.astro';
+import HomeGallery from '../components/home/HomeGallery.astro';
+import HomeKwabo from '../components/home/HomeKwabo.astro';
+import HomeQuartier from '../components/home/HomeQuartier.astro';
+import HomeReviews from '../components/home/HomeReviews.astro';
+import HomeFaq from '../components/home/HomeFaq.astro';
+import HomeFinalCta from '../components/home/HomeFinalCta.astro';
 import PhotoLightbox from '../components/ui/PhotoLightbox.astro';
 import SchemaOrg from '../components/seo/SchemaOrg.astro';
 import { t } from '../i18n/utils';
-import heroImage from '../assets/images/hero/salon.png';
 
 const locale = 'fr' as const;
 ---
@@ -24,28 +26,14 @@ const locale = 'fr' as const;
     <SchemaOrg type="WebSite" locale={locale} />
     <SchemaOrg type="SiteNavigationElement" locale={locale} />
   </Fragment>
-  <HeroSection
-    image={heroImage}
-    imageAlt="Salon lumineux de Maison Ayaba a Fidjrosse, Cotonou"
-    title={t(locale, 'home.heroTitle')}
-    subtitle={t(locale, 'home.heroSubtitle')}
-    primaryCta={{ text: t(locale, 'home.heroPrimaryCta'), href: '#logements' }}
-  >
-    <SuperhostBadge slot="badge" locale={locale} class="mb-5" />
-  </HeroSection>
-
+  <HomeHero locale={locale} />
+  <HomeTrustBar locale={locale} />
   <LogementCards locale={locale} />
-
-  <ReviewsSection locale={locale} />
-
-  <FaqSection locale={locale} />
-
-  <FinalCta
-    title={t(locale, 'home.finalCtaTitle')}
-    subtitle={t(locale, 'home.finalCtaSubtitle')}
-    ctaText={t(locale, 'home.finalCtaCta')}
-    ctaHref="#logements"
-  />
-
+  <HomeGallery locale={locale} />
+  <HomeKwabo locale={locale} />
+  <HomeQuartier locale={locale} />
+  <HomeReviews locale={locale} />
+  <HomeFaq locale={locale} />
+  <HomeFinalCta locale={locale} />
   <PhotoLightbox />
 </BaseLayout>

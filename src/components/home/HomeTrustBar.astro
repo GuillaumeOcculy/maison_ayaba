@@ -1,0 +1,24 @@
+---
+import AppliqueIcon from './AppliqueIcon.astro';
+import { homeContent } from '../../data/homeContent';
+import type { Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = homeContent[locale].trust;
+---
+<section class="bg-ayaba-dark text-ayaba-cream" aria-label={c.aria}>
+  <ul class="max-w-[1200px] mx-auto px-6 lg:px-12 grid grid-cols-2 lg:grid-cols-4">
+    {c.items.map((item, i) => (
+      <li class:list={[
+        'flex items-center gap-3.5 py-5 lg:py-7 text-sm leading-snug',
+        'border-t border-ayaba-cream/10 lg:border-t-0',
+        i < 2 && 'border-t-0',
+        i > 0 && 'lg:border-l lg:border-ayaba-cream/10 lg:pl-5',
+      ]}>
+        <AppliqueIcon name={item.icon as any} class="w-10 h-10 shrink-0" />
+        <span><strong class="block font-semibold">{item.title}</strong><span class="text-ayaba-cream/65 text-[13px]">{item.text}</span></span>
+      </li>
+    ))}
+  </ul>
+</section>

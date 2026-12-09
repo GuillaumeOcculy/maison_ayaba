@@ -33,22 +33,22 @@ const variants: Record<Locale, Record<Variant, { title: string; subtitle: string
   fr: {
     securite: {
       eyebrow: 'Appartement à Cotonou · Fidjrossè, quartier sécurisé',
-      title: 'Cotonou en toute sérénité, même pour un premier séjour.',
+      title: 'Cotonou en toute *sérénité*, même pour un premier séjour.',
       subtitle:
-        `Quartier résidentiel réputé, à deux pas du Lycée International Français. Gardien la nuit, serrure connectée, équipe sur place. Avis vérifiés et photos fidèles : aucune mauvaise surprise.`,
+        `Quartier résidentiel réputé, à deux pas du Lycée International Français. Serrure connectée, coffre-fort, une équipe joignable à tout moment. Avis vérifiés et photos fidèles : aucune mauvaise surprise.`,
     },
     trust: {
-      title: "Réserver à Cotonou depuis l'étranger, sans mauvaise surprise.",
+      title: "Réserver à Cotonou depuis l'étranger, sans *mauvaise surprise*.",
       subtitle:
         `Des avis vérifiés, une équipe qui répond, un logement conforme aux photos. Vous savez exactement ce qui vous attend — climatisation dans chaque pièce, votre salle de bain, transfert aéroport offert.`,
     },
     airport: {
-      title: 'Vous atterrissez à Cotonou. Un chauffeur vous attend.',
+      title: 'Vous atterrissez à Cotonou. Un chauffeur *vous attend*.',
       subtitle:
-        'Transfert aéroport offert et organisé avant votre arrivée, check-in autonome avec votre code, équipe sur place qui répond. Vous posez vos valises et vous êtes chez vous.',
+        'Transfert aéroport offert et organisé avant votre arrivée, accueil en personne à votre arrivée, une équipe qui répond sur WhatsApp. Vous posez vos valises et vous êtes chez vous.',
     },
     wifi: {
-      title: 'À Cotonou, le courant saute. Pas votre WiFi.',
+      title: 'À Cotonou, le courant saute. *Pas votre WiFi.*',
       subtitle:
         'Onduleur dédié : votre connexion tient pendant les coupures. Climatisation dans chaque pièce, votre salle de bain, transfert aéroport offert.',
     },
@@ -56,22 +56,22 @@ const variants: Record<Locale, Record<Variant, { title: string; subtitle: string
   en: {
     securite: {
       eyebrow: 'Apartment in Cotonou · Fidjrossè, safe neighborhood',
-      title: 'Cotonou with complete peace of mind, even on a first trip.',
+      title: 'Cotonou with complete *peace of mind*, even on a first trip.',
       subtitle:
-        `A well-regarded residential area, steps from the Lycée International Français. Night guard, smart lock, on-site team. Verified reviews and true-to-life photos: no nasty surprises.`,
+        `A well-regarded residential area, steps from the Lycée International Français. Smart lock, a safe, a team you can reach at any time. Verified reviews and true-to-life photos: no nasty surprises.`,
     },
     trust: {
-      title: 'Book in Cotonou from abroad, with no nasty surprises.',
+      title: 'Book in Cotonou from abroad, with *no nasty surprises*.',
       subtitle:
         `Verified reviews, a team that answers, an apartment true to the photos. You know exactly what awaits you — air conditioning in every room, your own bathroom, complimentary airport transfer.`,
     },
     airport: {
-      title: 'You land in Cotonou. A driver is waiting for you.',
+      title: 'You land in Cotonou. A driver is *waiting for you*.',
       subtitle:
-        "Complimentary airport transfer arranged before you arrive, self check-in with your code, an on-site team that answers. You drop your bags and you're home.",
+        "Complimentary airport transfer arranged before you arrive, an in-person welcome when you arrive, a team that answers on WhatsApp. You drop your bags and you're home.",
     },
     wifi: {
-      title: "In Cotonou, the power cuts out. Your WiFi doesn't.",
+      title: "In Cotonou, the power cuts out. *Your WiFi doesn't.*",
       subtitle:
         'A dedicated inverter: your connection holds through outages. Air conditioning in every room, your own bathroom, complimentary airport transfer.',
     },
@@ -81,6 +81,8 @@ const variants: Record<Locale, Record<Variant, { title: string; subtitle: string
 const { ctaText, microTrust } = chrome[locale];
 const { title, subtitle, eyebrow: variantEyebrow } = variants[locale][variant];
 const eyebrow = variantEyebrow ?? chrome[locale].eyebrow;
+// Les mots entre *astérisques* passent en italique doré, comme sur l'accueil.
+const titleParts = title.split(/\*(.+?)\*/);
 ---
 <section class="relative min-h-[78vh] lg:min-h-[80vh] flex overflow-hidden">
   <Image
@@ -106,7 +108,7 @@ const eyebrow = variantEyebrow ?? chrome[locale].eyebrow;
     </p>
 
     <h1 class="text-white font-heading text-[30px] lg:text-[50px] font-bold leading-[1.1] max-w-3xl mb-5">
-      {title}
+      {titleParts.map((part, i) => (i % 2 === 1 ? <em class="font-medium text-ayaba-gold">{part}</em> : part))}
     </h1>
 
     <p class="text-white/80 text-base lg:text-xl max-w-2xl mb-8 leading-relaxed">

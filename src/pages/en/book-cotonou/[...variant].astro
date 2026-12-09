@@ -65,12 +65,10 @@ const ctaApartmentByVariant: Record<'securite' | 'trust' | 'airport' | 'wifi', n
   wifi: 2,
 };
 const ctaHref = apartments[ctaApartmentByVariant[variant]].airbnbUrl;
-// Offer section: one link per format (1 / 2 / 3 bedrooms), in order.
-const formatHrefs = apartments.map((a) => a.airbnbUrl);
 
 const title = 'Apartment in Cotonou, Fidjrossè — safe neighborhood, no nasty surprises | Maison Ayaba';
 const description =
-  `Apartment in Fidjrossè, a safe residential area (night guard, next to the Lycée International Français). Airbnb Superhost, ${ratingLabel('en')} from ${airbnbRating.count} reviews, true-to-life photos, air conditioning, complimentary airport transfer. From €60/night, payment protected by Airbnb.`;
+  `Apartment in Fidjrossè, a safe residential area (next to the Lycée International Français). Airbnb Superhost, ${ratingLabel('en')} from ${airbnbRating.count} reviews, true-to-life photos, air conditioning, complimentary airport transfer. From €60/night, payment protected by Airbnb.`;
 const canonical = `${baseUrl}${Astro.url.pathname}`;
 const alternates = [
   { hreflang: 'en', href: canonical },
@@ -88,5 +86,5 @@ const alternates = [
   alternates={alternates}
 >
   <LandingHero locale="en" variant={variant} image={image} imageAlt={imageAlt} ctaHref={ctaHref} />
-  <LandingBody locale="en" ctaHref={ctaHref} formatHrefs={formatHrefs} />
+  <LandingBody locale="en" variant={variant} ctaHref={ctaHref} />
 </LandingLayout>

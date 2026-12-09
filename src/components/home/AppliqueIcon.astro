@@ -1,0 +1,29 @@
+---
+// Icônes « appliqués d'Abomey » : aplats découpés aux couleurs de la marque. Signature béninoise discrète.
+interface Props { name: 'wifi' | 'clim' | 'plane' | 'sea'; class?: string }
+const { name, class: className = 'w-10 h-10' } = Astro.props;
+---
+<svg viewBox="0 0 48 48" class={className} aria-hidden="true">
+  {name === 'wifi' && (<>
+    <path d="M5 21a27 27 0 0 1 38 0" stroke="#C8A45C" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path d="M12.5 28.5a16 16 0 0 1 23 0" stroke="#C8A45C" stroke-width="5" fill="none" stroke-linecap="round" />
+    <circle cx="24" cy="37" r="5.5" fill="#BE4A2F" />
+  </>)}
+  {name === 'clim' && (<>
+    <g fill="#FAF7F2">
+      <rect x="21.5" y="4" width="5" height="40" rx="1" />
+      <rect x="21.5" y="4" width="5" height="40" rx="1" transform="rotate(60 24 24)" />
+      <rect x="21.5" y="4" width="5" height="40" rx="1" transform="rotate(-60 24 24)" />
+    </g>
+    <circle cx="24" cy="24" r="7.5" fill="#BE4A2F" />
+  </>)}
+  {name === 'plane' && (<>
+    <path d="M4 26l40-14-10 26-8-9-9 7 1-11z" fill="#BE4A2F" />
+    <path d="M18 25l17-10-9 14z" fill="#FAF7F2" />
+  </>)}
+  {name === 'sea' && (<>
+    <circle cx="33" cy="14" r="8" fill="#C8A45C" />
+    <path d="M2 31c6-7 11-7 15 0s9 7 15 0 10-7 14 0v13H2z" fill="#BE4A2F" />
+    <path d="M2 38c6-5 11-5 15 0s9 5 15 0 10-5 14 0" stroke="#FAF7F2" stroke-width="2.5" fill="none" />
+  </>)}
+</svg>
