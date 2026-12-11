@@ -4,6 +4,7 @@ import SuperhostBadge from '../ui/SuperhostBadge.astro';
 import { homeContent } from '../../data/homeContent';
 import type { Locale } from '../../i18n/utils';
 import heroImage from '../../assets/images/hero/salon.png';
+import HeroSlides from '../motion/HeroSlides.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -11,7 +12,7 @@ const c = homeContent[locale];
 const otherLang = locale === 'fr' ? { label: 'EN', href: '/en/' } : { label: 'FR', href: '/' };
 ---
 <section class="hero relative min-h-[88vh] lg:min-h-[min(92vh,820px)] flex items-end text-white overflow-hidden">
-  <Image src={heroImage} alt={c.hero.imageAlt} class="absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high" widths={[640, 1024, 1600, 2200]} sizes="100vw" />
+  <HeroSlides first={heroImage} alt={c.hero.imageAlt} widths={[640, 1024, 1600, 2200]} />
   <div class="hero__shade absolute inset-0" aria-hidden="true"></div>
 
   <header class="absolute inset-x-0 top-0 z-20">
@@ -24,22 +25,22 @@ const otherLang = locale === 'fr' ? { label: 'EN', href: '/en/' } : { label: 'FR
         <a href="#avis" class="hidden lg:inline opacity-90 hover:opacity-100">{c.nav.reviews}</a>
         <a href="#faq" class="hidden lg:inline opacity-90 hover:opacity-100">{c.nav.faq}</a>
         <a href={otherLang.href} class="opacity-80 hover:opacity-100 text-[13px] min-h-[44px] inline-flex items-center" hreflang={locale === 'fr' ? 'en' : 'fr'}>{otherLang.label}</a>
-        <a href="#logements" class="bg-ayaba-terra hover:bg-ayaba-terra/90 rounded-md px-4 py-2.5 font-semibold transition-colors">{c.nav.book}</a>
+        <a href="#logements" class="press bg-ayaba-terra hover:bg-ayaba-terra/90 rounded-md px-4 py-2.5 font-semibold transition-colors">{c.nav.book}</a>
       </nav>
     </div>
   </header>
 
   <div class="relative z-10 w-full max-w-[1200px] mx-auto px-6 lg:px-12 pt-36 pb-14 lg:pb-24">
-    <SuperhostBadge locale={locale} />
-    <h1 class="font-heading font-bold text-[40px] leading-[1.1] lg:text-[68px] max-w-[760px] mt-5 mb-5">
+    <div class="hero-in" style="--i:0"><SuperhostBadge locale={locale} /></div>
+    <h1 style="--i:1" class="hero-in font-heading font-bold text-[40px] leading-[1.1] lg:text-[68px] max-w-[760px] mt-5 mb-5">
       {c.hero.titleStart}<em class="font-medium text-ayaba-gold">{c.hero.titleEm}</em>{c.hero.titleEnd}
     </h1>
-    <p class="text-white/85 text-[17px] lg:text-lg max-w-[560px]">{c.hero.subtitle}</p>
-    <div class="flex flex-wrap gap-3 mt-8">
-      <a href="#logements" class="bg-ayaba-terra hover:bg-ayaba-terra/90 rounded-md px-6 py-4 font-semibold text-[15px] transition-colors min-h-[48px] inline-flex items-center">{c.hero.primaryCta}</a>
-      <a href="#photos" class="border border-white/50 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-md px-6 py-4 font-semibold text-[15px] transition-colors min-h-[48px] inline-flex items-center">{c.hero.secondaryCta}</a>
+    <p style="--i:2" class="hero-in text-white/85 text-[17px] lg:text-lg max-w-[560px]">{c.hero.subtitle}</p>
+    <div style="--i:3" class="hero-in flex flex-wrap gap-3 mt-8">
+      <a href="#logements" class="press bg-ayaba-terra hover:bg-ayaba-terra/90 rounded-md px-6 py-4 font-semibold text-[15px] transition-colors min-h-[48px] inline-flex items-center">{c.hero.primaryCta}</a>
+      <a href="#photos" class="press border border-white/50 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-md px-6 py-4 font-semibold text-[15px] transition-colors min-h-[48px] inline-flex items-center">{c.hero.secondaryCta}</a>
     </div>
-    <p class="mt-5 text-sm text-white/75">{c.hero.facts}</p>
+    <p style="--i:4" class="hero-in mt-5 text-sm text-white/75">{c.hero.facts}</p>
   </div>
   <span class="hidden lg:block absolute right-12 bottom-7 z-10 text-xs tracking-[0.14em] uppercase text-white/75">{c.hero.place}</span>
 </section>

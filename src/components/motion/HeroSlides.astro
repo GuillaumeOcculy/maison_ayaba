@@ -1,0 +1,35 @@
+---
+/**
+ * Diaporama de haut de page : la photo principale d'abord, puis 3 autres pièces,
+ * en fondu enchaîné avec zoom lent (animation CSS .hero-slide, voir global.css).
+ * La photo de plage est exclue : sa licence CC BY impose une légende.
+ */
+import { Image } from 'astro:assets';
+import salonHero from '../../assets/images/hero/salon.png';
+import chambre1 from '../../assets/images/apartments/chambre1.png';
+import terrasse2 from '../../assets/images/apartments/terrasse2.png';
+import chambre2 from '../../assets/images/apartments/chambre2.png';
+
+interface Props {
+  first: ImageMetadata;
+  alt: string;
+  widths?: number[];
+}
+const { first, alt, widths = [640, 1024, 1920] } = Astro.props;
+const slides = [first, ...[salonHero, chambre1, terrasse2, chambre2].filter((s) => s.src !== first.src)].slice(0, 4);
+---
+<div class="hero-slides absolute inset-0">
+  {slides.map((src, i) => (
+    <Image
+      src={src}
+      alt={i === 0 ? alt : ''}
+      aria-hidden={i === 0 ? undefined : 'true'}
+      class="hero-slide absolute inset-0 w-full h-full object-cover"
+      style={`--slide:${i}`}
+      loading={i === 0 ? 'eager' : 'lazy'}
+      fetchpriority={i === 0 ? 'high' : 'low'}
+      widths={widths}
+      sizes="100vw"
+    />
+  ))}
+</div>

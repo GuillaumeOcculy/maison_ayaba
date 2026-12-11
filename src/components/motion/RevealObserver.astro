@@ -1,0 +1,24 @@
+---
+// À placer en fin de body : chaque élément [data-reveal] apparaît une fois quand il entre à l'écran.
+// Ceux qui entrent ensemble se suivent à 60 ms d'écart, dans l'ordre de lecture.
+---
+<script is:inline>
+  (function () {
+    if (!document.documentElement.classList.contains('js-reveal')) return;
+    var io = new IntersectionObserver(function (entries) {
+      var entering = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      entering.sort(function (a, b) {
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return (ra.top - rb.top) || (ra.left - rb.left);
+      });
+      entering.forEach(function (el, i) {
+        el.style.setProperty('--reveal-delay', Math.min(i, 5) * 60 + 'ms');
+        el.classList.add('is-in');
+        io.unobserve(el);
+        // Une fois arrivé, l'élément retrouve ses propres transitions (survol des cartes, etc.).
+        setTimeout(function () { el.removeAttribute('data-reveal'); el.classList.remove('is-in'); }, 900);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+  })();
+</script>

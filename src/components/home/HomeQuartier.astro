@@ -4,24 +4,30 @@ import Eyebrow from './Eyebrow.astro';
 import { homeContent } from '../../data/homeContent';
 import type { Locale } from '../../i18n/utils';
 import plage from '../../assets/images/quartier/plage-fidjrosse.jpg';
+import QuartierMap from '../landing/QuartierMap.astro';
 
-interface Props { locale: Locale; showCta?: boolean }
-const { locale, showCta = true } = Astro.props;
+// visual="map" : plan animé du trajet (landing) à la place de la photo de plage.
+interface Props { locale: Locale; showCta?: boolean; visual?: 'photo' | 'map' }
+const { locale, showCta = true, visual = 'photo' } = Astro.props;
 const c = homeContent[locale].quartier;
 ---
 <section id="quartier" class="bg-ayaba-dark text-ayaba-cream py-16 lg:py-28">
   <div class="max-w-[1200px] mx-auto px-6 lg:px-12 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-20 items-center">
-    <figure>
+    {visual === 'map' ? <QuartierMap locale={locale} /> : (
+    <figure data-reveal>
       <Image src={plage} alt={c.imageAlt} widths={[600, 1000, 1400]} sizes="(min-width:1024px) 600px, 100vw" class="w-full aspect-[16/11] lg:aspect-square object-cover rounded-[10px]" loading="lazy" />
       <figcaption class="text-xs text-ayaba-cream/50 mt-2.5">{c.caption}</figcaption>
     </figure>
+    )}
     <div>
+      <div data-reveal>
       <Eyebrow tone="gold">{c.eyebrow}</Eyebrow>
       <h2 class="font-heading font-bold text-[30px] lg:text-[44px] leading-tight mt-3.5 mb-4">{c.title}</h2>
       <p class="text-ayaba-cream/75 text-base lg:text-[17px]">{c.lead}</p>
+      </div>
       <ul class="my-8 border-b border-ayaba-cream/15">
         {c.distances.map((d) => (
-          <li class="flex justify-between gap-5 py-4 border-t border-ayaba-cream/15 text-[15px]">
+          <li data-reveal class="flex justify-between gap-5 py-4 border-t border-ayaba-cream/15 text-[15px]">
             {d.label}<b class="font-semibold text-ayaba-gold whitespace-nowrap">{d.value}</b>
           </li>
         ))}

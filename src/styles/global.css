@@ -16,3 +16,64 @@
 
 /* Playfair dessine par défaut des chiffres « elzéviriens » (100 € se lit « ıoo »). On force des chiffres alignés. */
 .font-heading, h1, h2, h3 { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
+
+/* ───────────── Mouvement ─────────────
+   Une seule courbe pour tout le site : départ franc, arrivée douce. */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Retour au toucher sur les boutons (surtout utile sur mobile, où il n'y a pas de survol). */
+.press { transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease; }
+.press:active { transform: scale(0.97); }
+
+/* Haut de page de la landing : les éléments montent l'un après l'autre, la photo se resserre doucement.
+   CSS seul : rien n'attend un script, le bouton est cliquable avant 400 ms. */
+@keyframes ayaba-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes ayaba-fade { from { opacity: 0; } }
+.hero-in { animation: ayaba-rise 500ms var(--ease-out) both; animation-delay: calc(80ms + var(--i, 0) * 60ms); }
+
+/* Diaporama du haut de page : 4 photos, 6 s chacune, fondu enchaîné de 1,5 s et zoom très lent.
+   La 1re photo démarre déjà affichée (délai négatif) : rien ne retarde l'affichage initial. */
+@keyframes ayaba-slide {
+  0%   { opacity: 0; transform: scale(1.1); }
+  6.25% { opacity: 1; }
+  25%  { opacity: 1; }
+  31.25% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+.hero-slide {
+  opacity: 0;
+  animation: ayaba-slide 24s linear infinite both;
+  animation-delay: calc(var(--slide, 0) * 6s - 1.5s);
+  will-change: opacity, transform;
+}
+.hero-slide:first-child { opacity: 1; }
+
+/* Apparition des sections au défilement (landing uniquement : la classe js-reveal n'est posée que par LandingLayout).
+   Sans JavaScript, tout reste visible normalement. */
+html.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* FAQ : la réponse se déplie au lieu d'apparaître d'un coup (navigateurs récents ; ailleurs, ouverture classique). */
+@supports selector(::details-content) {
+  .faq-item { interpolate-size: allow-keywords; }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 250ms var(--ease-out), content-visibility 250ms allow-discrete;
+  }
+  .faq-item[open]::details-content { block-size: auto; }
+}
+
+/* Animations réduites : des fondus courts, sans déplacement. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-in { animation-name: ayaba-fade; animation-duration: 300ms; }
+  .hero-slide { animation: none; }
+  .hero-slide:not(:first-child) { display: none; }
+  html.js-reveal [data-reveal] { transform: none; transition-duration: 250ms; }
+  .faq-item::details-content { transition: none; }
+}

@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import type { Locale } from '../i18n/utils';
+import RevealHead from '../components/motion/RevealHead.astro';
+import RevealObserver from '../components/motion/RevealObserver.astro';
 
 interface Alternate {
   hreflang: string;
@@ -42,6 +44,7 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet" />
 
+    <RevealHead />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -97,7 +100,7 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
           target="_blank"
           rel="noopener"
           data-airbnb-cta
-          class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 px-4 py-2 rounded-md font-semibold text-[13px] lg:text-sm transition-colors min-h-[40px] inline-flex items-center focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
+          class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 px-4 py-2 rounded-md font-semibold text-[13px] lg:text-sm transition-colors press min-h-[40px] inline-flex items-center focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
         >
           {ctaText}
         </a>
@@ -116,6 +119,8 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
         <p>{footerRights}</p>
       </div>
     </footer>
+
+    <RevealObserver />
 
     {/* Clics Airbnb → Meta Lead, clics WhatsApp → Meta Contact (pixel + CAPI, dédupliqués) + GA4 */}
     <script>

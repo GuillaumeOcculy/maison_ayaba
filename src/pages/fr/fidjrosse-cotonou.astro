@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+import QuartierMap from '../../components/landing/QuartierMap.astro';
 import NeighborhoodSection from '../../components/sections/NeighborhoodSection.astro';
 import TransportSection from '../../components/sections/TransportSection.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
@@ -64,6 +65,13 @@ const resolvedTransportModes = transportModes.map((mode) => ({
       <p class="text-ayaba-muted text-base leading-relaxed">
         {t(locale, 'neighborhood.introDesc')}
       </p>
+    </div>
+  </section>
+
+  {/* Plan animé : aéroport → appartement → plage */}
+  <section class="bg-ayaba-dark py-12 lg:py-16">
+    <div class="max-w-[760px] mx-auto px-6">
+      <QuartierMap locale={locale} />
     </div>
   </section>
 

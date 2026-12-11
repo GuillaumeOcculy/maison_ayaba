@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import LineIcon from '../ui/LineIcon.astro';
 import SuperhostBadge from '../ui/SuperhostBadge.astro';
 import type { Locale } from '../../i18n/utils';
+import HeroSlides from '../motion/HeroSlides.astro';
 
 type Variant = 'securite' | 'trust' | 'airport' | 'wifi';
 
@@ -85,15 +86,7 @@ const eyebrow = variantEyebrow ?? chrome[locale].eyebrow;
 const titleParts = title.split(/\*(.+?)\*/);
 ---
 <section class="relative min-h-[78vh] lg:min-h-[80vh] flex overflow-hidden">
-  <Image
-    src={image}
-    alt={imageAlt}
-    class="absolute inset-0 w-full h-full object-cover"
-    loading="eager"
-    fetchpriority="high"
-    widths={[640, 1024, 1920]}
-    sizes="100vw"
-  />
+  <HeroSlides first={image} alt={imageAlt} />
   <div
     class="absolute inset-0"
     style="background: linear-gradient(115deg, rgba(44,24,16,0.90) 0%, rgba(44,24,16,0.72) 45%, rgba(44,24,16,0.35) 80%, rgba(44,24,16,0.20) 100%)"
@@ -101,27 +94,27 @@ const titleParts = title.split(/\*(.+?)\*/);
   ></div>
 
   <div class="relative w-full max-w-6xl mx-auto px-5 lg:px-8 py-12 lg:py-16 flex flex-col justify-center">
-    <SuperhostBadge locale={locale} class="mb-6" />
+    <div class="hero-in mb-6" style="--i:0"><SuperhostBadge locale={locale} /></div>
 
-    <p class="text-ayaba-gold text-xs lg:text-sm uppercase tracking-[1.5px] font-semibold mb-5">
+    <p style="--i:1" class="hero-in text-ayaba-gold text-xs lg:text-sm uppercase tracking-[1.5px] font-semibold mb-5">
       {eyebrow}
     </p>
 
-    <h1 class="text-white font-heading text-[30px] lg:text-[50px] font-bold leading-[1.1] max-w-3xl mb-5">
+    <h1 style="--i:2" class="hero-in text-white font-heading text-[30px] lg:text-[50px] font-bold leading-[1.1] max-w-3xl mb-5">
       {titleParts.map((part, i) => (i % 2 === 1 ? <em class="font-medium text-ayaba-gold">{part}</em> : part))}
     </h1>
 
-    <p class="text-white/80 text-base lg:text-xl max-w-2xl mb-8 leading-relaxed">
+    <p style="--i:3" class="hero-in text-white/80 text-base lg:text-xl max-w-2xl mb-8 leading-relaxed">
       {subtitle}
     </p>
 
-    <div class="flex flex-col items-start gap-3">
+    <div style="--i:4" class="hero-in flex flex-col items-start gap-3">
       <a
         href={ctaHref}
         target="_blank"
         rel="noopener"
         data-airbnb-cta
-        class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 rounded-md px-7 py-4 font-semibold text-base lg:text-lg transition-colors min-h-[52px] inline-flex items-center gap-2 shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-white"
+        class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 rounded-md px-7 py-4 font-semibold text-base lg:text-lg transition-colors press min-h-[52px] inline-flex items-center gap-2 shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-white"
       >
         {ctaText}
         <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/></svg>

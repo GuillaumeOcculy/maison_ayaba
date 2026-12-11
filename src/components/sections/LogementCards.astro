@@ -58,7 +58,7 @@ const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(loca
 ---
 <section id="logements" class="bg-ayaba-cream py-16 lg:py-28">
   <div class="max-w-[1200px] mx-auto px-6 lg:px-12">
-    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-10 items-end mb-12">
+    <div data-reveal class="grid lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-10 items-end mb-12">
       <div>
         <Eyebrow>{h.eyebrow}</Eyebrow>
         <h2 class="font-heading font-bold text-[30px] lg:text-[44px] leading-tight mt-3.5">{t(locale, 'home.cardsTitle')}</h2>
@@ -68,7 +68,7 @@ const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(loca
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-6 gap-y-9">
       {cards.map((card) => (
-        <div class:list={[
+        <div data-reveal class:list={[
           "relative bg-white border rounded-[10px] px-6 pt-8 pb-6 flex flex-col gap-3.5 transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(44,24,16,0.35)]",
           card.popular ? "border-ayaba-terra ring-1 ring-ayaba-terra" : "border-[#E6DCCD]"
         ]}>
@@ -110,7 +110,7 @@ const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(loca
               href={card.airbnbUrl}
               target="_blank"
               rel="noopener"
-              class="bg-ayaba-terra hover:bg-ayaba-terra/90 text-white font-semibold text-[15px] rounded-md px-6 py-3.5 w-full flex items-center justify-center gap-2 min-h-[48px] transition-colors"
+              class="press bg-ayaba-terra hover:bg-ayaba-terra/90 text-white font-semibold text-[15px] rounded-md px-6 py-3.5 w-full flex items-center justify-center gap-2 min-h-[48px] transition-colors"
               data-airbnb-cta
               data-config-id={card.configId}
             >
