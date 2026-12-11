@@ -49,7 +49,7 @@ const tiles = ['big', 'tall', '', '', 'wide', '', 'last'];
 ---
 <section id="photos" class="bg-[#F2EBDF] py-16 lg:py-28">
   <div class="max-w-[1200px] mx-auto px-6 lg:px-12">
-    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-10 items-end mb-10 lg:mb-12">
+    <div data-reveal class="grid lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-10 items-end mb-10 lg:mb-12">
       <div>
         <Eyebrow>{c.eyebrow}</Eyebrow>
         <h2 class="font-heading font-bold text-[30px] lg:text-[44px] leading-tight mt-3.5">{c.title}</h2>
@@ -59,7 +59,7 @@ const tiles = ['big', 'tall', '', '', 'wide', '', 'last'];
 
     <div class="mosaic">
       {items.map((p, i) => (
-        <figure class:list={['tile', tiles[i] && `tile--${tiles[i]}`, i >= tiles.length && 'hidden']}>
+        <figure data-reveal={i < tiles.length ? '' : undefined} class:list={['tile', tiles[i] && `tile--${tiles[i]}`, i >= tiles.length && 'hidden']}>
           <Image src={p.src} alt={p.label} widths={[480, 900]} sizes={tiles[i] === 'big' || tiles[i] === 'wide' || tiles[i] === 'last' ? '(min-width:1024px) 600px, 100vw' : '(min-width:1024px) 300px, 50vw'} loading="lazy" data-lightbox-group="home" data-full={p.full} />
           {i < tiles.length && <figcaption>{p.label}</figcaption>}
         </figure>
@@ -67,7 +67,7 @@ const tiles = ['big', 'tall', '', '', 'wide', '', 'last'];
     </div>
 
     <div class="flex justify-center mt-8">
-      <button type="button" data-lightbox-open="home" class="inline-flex items-center gap-2.5 border border-ayaba-dark rounded-md px-6 py-3.5 font-semibold text-[15px] hover:bg-ayaba-dark hover:text-ayaba-cream transition-colors min-h-[48px]">
+      <button type="button" data-lightbox-open="home" class="press inline-flex items-center gap-2.5 border border-ayaba-dark rounded-md px-6 py-3.5 font-semibold text-[15px] hover:bg-ayaba-dark hover:text-ayaba-cream transition-colors min-h-[48px]">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7.5h3.5L9 5h6l1.5 2.5H20v11.5H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
         {c.all(items.length)}
       </button>

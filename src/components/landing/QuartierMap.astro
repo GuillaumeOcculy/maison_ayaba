@@ -1,0 +1,159 @@
+---
+/**
+ * Plan schématique de Fidjrossè : le trajet aéroport → appartement → plage se dessine
+ * au fil du défilement (ligne dorée en voiture, pointillés à pied).
+ * Sans JavaScript ou avec les animations réduites, le plan s'affiche complet.
+ */
+import type { Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+
+const t = {
+  fr: {
+    aria: "Plan schématique : l'aéroport est à 10 minutes en voiture de l'appartement, la plage à 10 minutes à pied.",
+    airport: 'Aéroport',
+    home: 'Maison Ayaba',
+    beach: 'Plage de Fidjrossè',
+    gym: 'Salle de sport',
+    food: 'Restaurants',
+    drive: '10 min en voiture',
+    walk: '10 min à pied',
+    ocean: 'Océan Atlantique',
+    caption: 'Plan schématique, distances indicatives.',
+  },
+  en: {
+    aria: 'Schematic map: the airport is a 10-minute drive from the apartment, the beach a 10-minute walk.',
+    airport: 'Airport',
+    home: 'Maison Ayaba',
+    beach: 'Fidjrossè beach',
+    gym: 'Gym',
+    food: 'Restaurants',
+    drive: '10 min by car',
+    walk: '10 min on foot',
+    ocean: 'Atlantic Ocean',
+    caption: 'Schematic map, approximate distances.',
+  },
+}[locale];
+
+// Positions validées par Guillaume : aéroport à l'est, salle de sport au nord-ouest, restaurants à l'ouest de l'appartement.
+const drivePath = 'M538 246 C 480 240, 420 262, 360 252 S 280 240, 256 254';
+const walkPath = 'M226 272 C 222 304, 212 334, 204 364';
+---
+<figure data-reveal>
+  <div class="qmap rounded-[10px] overflow-hidden bg-[#3A2219]" data-qmap>
+    <svg viewBox="0 0 600 460" class="w-full h-auto block" role="img" aria-label={t.aria}>
+      <defs>
+        <mask id="qmap-walk-mask" maskUnits="userSpaceOnUse">
+          <path d={walkPath} pathLength="1" class="qmap-walk-reveal" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" />
+        </mask>
+      </defs>
+
+      {/* Rues en fond */}
+      <g stroke="#FAF7F2" stroke-opacity="0.07" stroke-width="2" fill="none">
+        <path d="M0 120 L600 96" /><path d="M0 200 L600 170" /><path d="M0 290 L600 262" />
+        <path d="M90 0 L120 380" /><path d="M260 0 L280 380" /><path d="M400 0 L410 370" /><path d="M530 0 L540 360" />
+        <path d="M40 60 C 200 40, 380 60, 600 30" />
+      </g>
+
+      {/* Mer */}
+      <path d="M0 372 C 80 362, 160 380, 240 368 S 420 356, 600 352 L600 460 L0 460 Z" fill="#C8A45C" fill-opacity="0.14" />
+      <path d="M0 372 C 80 362, 160 380, 240 368 S 420 356, 600 352" fill="none" stroke="#C8A45C" stroke-opacity="0.45" stroke-width="1.5" />
+      <g stroke="#C8A45C" stroke-opacity="0.22" stroke-width="1.2" fill="none" stroke-linecap="round">
+        <path d="M60 404 q 10 -6 20 0 t 20 0" /><path d="M330 418 q 10 -6 20 0 t 20 0" /><path d="M480 396 q 10 -6 20 0 t 20 0" />
+      </g>
+      <text x="482" y="440" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#C8A45C" fill-opacity="0.6">{t.ocean}</text>
+
+      {/* Aéroport : piste + avion */}
+      <g transform="rotate(-10 530 284)">
+        <rect x="466" y="275" width="128" height="18" rx="3" fill="#FAF7F2" fill-opacity="0.08" />
+        <path d="M476 284 H584" stroke="#FAF7F2" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="8 7" />
+      </g>
+      <g transform="translate(556 246)">
+        <circle r="20" fill="#C8A45C" />
+        <path d="M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5 9 V 11 L 0 10 L -5 11 V 9 L -2 7 V 2 L -11 4.5 V 2 L -2 -3 V -8 C -2 -9.5 -1.4 -11 0 -11 Z" fill="#2C1810" transform="rotate(-125)" />
+      </g>
+      <text x="548" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="20" fill="#FAF7F2">{t.airport}</text>
+
+      {/* Trajet en voiture */}
+      <path d={drivePath} fill="none" stroke="#C8A45C" stroke-opacity="0.18" stroke-width="5" stroke-linecap="round" />
+      <path d={drivePath} pathLength="1" class="qmap-drive" fill="none" stroke="#C8A45C" stroke-width="5" stroke-linecap="round" />
+      <g class="qmap-label qmap-label--drive">
+        <rect x="290" y="190" width="180" height="38" rx="19" fill="#2C1810" stroke="#C8A45C" stroke-opacity="0.5" />
+        <text x="380" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="19" fill="#C8A45C">{t.drive}</text>
+      </g>
+
+      {/* Trajet à pied (pointillés révélés par un masque) */}
+      <path d={walkPath} fill="none" stroke="#FAF7F2" stroke-opacity="0.12" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" />
+      <path d={walkPath} mask="url(#qmap-walk-mask)" fill="none" stroke="#FAF7F2" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" />
+      <g class="qmap-label qmap-label--walk">
+        <rect x="244" y="304" width="160" height="38" rx="19" fill="#2C1810" stroke="#FAF7F2" stroke-opacity="0.35" />
+        <text x="324" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="19" fill="#FAF7F2">{t.walk}</text>
+      </g>
+
+      {/* Salle de sport */}
+      <circle cx="100" cy="186" r="6" fill="#FAF7F2" fill-opacity="0.6" />
+      <text x="100" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">{t.gym}</text>
+
+      {/* Restaurants */}
+      <g fill="#C8A45C" fill-opacity="0.8">
+        <circle cx="112" cy="246" r="5" /><circle cx="126" cy="268" r="5" /><circle cx="108" cy="290" r="5" /><circle cx="196" cy="292" r="5" />
+      </g>
+      <text x="114" y="320" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">{t.food}</text>
+
+      {/* Plage */}
+      <g class="qmap-pin qmap-pin--beach" style="transform-origin: 204px 368px">
+        <circle cx="204" cy="368" r="11" fill="#FAF7F2" />
+        <circle cx="204" cy="368" r="5" fill="#C8A45C" />
+      </g>
+      <text x="218" y="402" font-family="Inter, sans-serif" font-weight="600" font-size="19" fill="#FAF7F2">{t.beach}</text>
+
+      {/* L'appartement : arche de la marque */}
+      <g class="qmap-pin qmap-pin--home" style="transform-origin: 230px 258px">
+        <circle cx="230" cy="258" r="26" fill="#BE4A2F" stroke="#FAF7F2" stroke-width="2.5" />
+        <path d="M219 270 V256 a11 11 0 0 1 22 0 V270" fill="none" stroke="#FAF7F2" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+      <text x="196" y="220" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="22" fill="#FAF7F2">{t.home}</text>
+    </svg>
+  </div>
+  <figcaption class="text-xs text-ayaba-cream/50 mt-2.5">{t.caption}</figcaption>
+</figure>
+
+<style>
+  /* --drive et --walk vont de 0 à 1 (piloté au défilement). Valeur par défaut 1 : plan complet. */
+  .qmap { --drive: 1; --walk: 1; }
+  .qmap-drive { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--drive)); }
+  .qmap-walk-reveal { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--walk)); }
+  .qmap-label--drive { opacity: clamp(0, (var(--drive) - 0.45) * 3, 1); }
+  .qmap-label--walk { opacity: clamp(0, (var(--walk) - 0.35) * 3, 1); }
+  .qmap-pin { transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .qmap-pin--home { transform: scale(calc(0.75 + 0.25 * clamp(0, (var(--drive) - 0.9) * 10, 1))); }
+  .qmap-pin--beach { transform: scale(calc(0.6 + 0.4 * clamp(0, (var(--walk) - 0.9) * 10, 1))); }
+</style>
+
+<script>
+  // Le trajet suit le défilement : il commence quand le plan entre dans le bas de l'écran
+  // et finit quand son bas atteint les deux tiers de l'écran. La voiture d'abord, puis la marche.
+  const maps = document.querySelectorAll<HTMLElement>('[data-qmap]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (maps.length && !reduce) {
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      maps.forEach((m) => {
+        const r = m.getBoundingClientRect();
+        const start = vh * 0.9;            // haut du plan à 90 % de l'écran : début
+        const end = vh * 0.66 - r.height;  // bas du plan aux deux tiers : fin
+        const p = clamp((start - r.top) / (start - end));
+        m.style.setProperty('--drive', String(clamp(p / 0.62)));
+        m.style.setProperty('--walk', String(clamp((p - 0.62) / 0.38)));
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+</script>

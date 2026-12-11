@@ -137,19 +137,19 @@ const faqHeading = { fr: { eyebrow: 'Avant de réserver' }, en: { eyebrow: 'Befo
 {/* La douleur */}
 <section class="bg-white py-16 lg:py-24">
   <div class="max-w-3xl mx-auto px-6 lg:px-8">
-    <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mb-6 leading-tight">{pain.title}</h2>
-    <p class="text-ayaba-muted text-base lg:text-lg leading-relaxed mb-4">{pain.p1}</p>
-    <p class="text-ayaba-dark text-base lg:text-lg leading-relaxed font-semibold">{pain.p2}</p>
+    <h2 data-reveal class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mb-6 leading-tight">{pain.title}</h2>
+    <p data-reveal class="text-ayaba-muted text-base lg:text-lg leading-relaxed mb-4">{pain.p1}</p>
+    <p data-reveal class="text-ayaba-dark text-base lg:text-lg leading-relaxed font-semibold">{pain.p2}</p>
   </div>
 </section>
 
 {/* La solution */}
 <section class="bg-ayaba-cream py-16 lg:py-24">
   <div class="max-w-5xl mx-auto px-6 lg:px-8">
-    <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mb-10 lg:mb-14 text-center max-w-2xl mx-auto leading-tight">{c.solutionTitle}</h2>
+    <h2 data-reveal class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mb-10 lg:mb-14 text-center max-w-2xl mx-auto leading-tight">{c.solutionTitle}</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
       {c.solutions.map((s) => (
-        <div class="flex items-start gap-4">
+        <div data-reveal class="flex items-start gap-4">
           <span class="w-11 h-11 rounded-full bg-white border border-ayaba-terra/15 flex items-center justify-center shrink-0">
             <LineIcon name={s.icon} class="w-5 h-5 text-ayaba-terra" />
           </span>
@@ -170,7 +170,7 @@ const faqHeading = { fr: { eyebrow: 'Avant de réserver' }, en: { eyebrow: 'Befo
 <LogementCards locale={locale} />
 
 {/* Accueil */}
-<HomeKwabo locale={locale} tone="white" />
+<HomeKwabo locale={locale} tone="white" journey />
 
 {/* Preuve */}
 <HomeReviews locale={locale} title={c.proofTitle} />
@@ -178,14 +178,16 @@ const faqHeading = { fr: { eyebrow: 'Avant de réserver' }, en: { eyebrow: 'Befo
 {/* Transparence */}
 <section class="bg-[#F2EBDF] py-16 lg:py-24">
   <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+    <div data-reveal>
     <Eyebrow>{locale === 'fr' ? 'Électricité' : 'Electricity'}</Eyebrow>
     <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mt-3.5 mb-5 leading-tight">{c.transpTitle}</h2>
     <p class="text-ayaba-muted text-base lg:text-lg leading-relaxed">{c.transpText}</p>
+    </div>
   </div>
 </section>
 
 {/* Le quartier */}
-<HomeQuartier locale={locale} showCta={false} />
+<HomeQuartier locale={locale} showCta={false} visual="map" />
 
 {/* CTA final */}
 <HomeFinalCta locale={locale} title={c.finalTitle} text={c.finalText} ctaText={c.finalCta} ctaHref={ctaHref} micro={c.finalMicro} />
@@ -193,13 +195,13 @@ const faqHeading = { fr: { eyebrow: 'Avant de réserver' }, en: { eyebrow: 'Befo
 {/* FAQ courte */}
 <section class="bg-ayaba-cream py-16 lg:py-24">
   <div class="max-w-2xl mx-auto px-6 lg:px-8">
-    <div class="text-center mb-8">
+    <div data-reveal class="text-center mb-8">
       <Eyebrow>{faqHeading.eyebrow}</Eyebrow>
       <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mt-3.5">{c.faqTitle}</h2>
     </div>
     <div class="border-t border-[#E6DCCD]">
       {c.faq.map((item) => (
-        <details class="group border-b border-[#E6DCCD]">
+        <details class="faq-item group border-b border-[#E6DCCD]">
           <summary class="list-none cursor-pointer py-5 pr-10 relative font-semibold text-ayaba-dark">
             {item.q}
             <span class="absolute right-1 top-4 text-[26px] leading-none text-ayaba-terra transition-transform group-open:rotate-45" aria-hidden="true">+</span>

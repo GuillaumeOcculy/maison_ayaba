@@ -24,11 +24,29 @@
     let photos: HTMLImageElement[] = [];
     let current = 0;
 
+    // Mouvement de la photo : elle glisse dans le sens de la navigation (dir = 1 suivante, -1 précédente)
+    // ou grossit légèrement à l'ouverture (dir = 0). Fondu seul si l'utilisateur réduit les animations.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+    function animateImg(dir: number) {
+      if (!lbImg.animate) return;
+      lbImg.getAnimations().forEach((a) => a.cancel());
+      const from = reduceMotion.matches
+        ? 'none'
+        : dir === 0 ? 'scale(0.96)' : `translateX(${dir * 24}px)`;
+      const play = () => lbImg.animate(
+        [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }],
+        { duration: dir === 0 ? 250 : 200, easing: EASE_OUT },
+      );
+      // On attend que la nouvelle photo soit décodée pour ne pas animer l'ancienne.
+      lbImg.decode().then(play, play);
+    }
+
     function open(group: HTMLImageElement[], index: number) {
       photos = group;
       current = index;
       trackOnce('view_photos', 'ViewPhotos', 'view_photos');
-      update();
+      update(0);
       lightbox.classList.remove('opacity-0', 'pointer-events-none');
       lightbox.classList.add('opacity-100');
       document.body.style.overflow = 'hidden';
@@ -40,14 +58,15 @@
       document.body.style.overflow = '';
     }
 
-    function update() {
+    function update(dir: number) {
       lbImg.src = photos[current].dataset.full || photos[current].currentSrc || photos[current].src;
       lbImg.alt = photos[current].alt;
       lbCounter.textContent = `${current + 1} / ${photos.length}`;
+      animateImg(dir);
     }
 
-    function next() { current = (current + 1) % photos.length; update(); }
-    function prev() { current = (current - 1 + photos.length) % photos.length; update(); }
+    function next() { current = (current + 1) % photos.length; update(1); }
+    function prev() { current = (current - 1 + photos.length) % photos.length; update(-1); }
 
     // Attach click handlers to all lightbox-enabled images
     const groups = new Map<string, HTMLImageElement[]>();
