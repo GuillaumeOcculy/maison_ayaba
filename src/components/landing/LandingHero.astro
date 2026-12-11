@@ -3,10 +3,7 @@ import { Image } from 'astro:assets';
 import LineIcon from '../ui/LineIcon.astro';
 import SuperhostBadge from '../ui/SuperhostBadge.astro';
 import type { Locale } from '../../i18n/utils';
-import salonHero from '../../assets/images/hero/salon.png';
-import chambre1 from '../../assets/images/apartments/chambre1.png';
-import terrasse2 from '../../assets/images/apartments/terrasse2.png';
-import chambre2 from '../../assets/images/apartments/chambre2.png';
+import HeroSlides from '../motion/HeroSlides.astro';
 
 type Variant = 'securite' | 'trust' | 'airport' | 'wifi';
 
@@ -85,29 +82,11 @@ const variants: Record<Locale, Record<Variant, { title: string; subtitle: string
 const { ctaText, microTrust } = chrome[locale];
 const { title, subtitle, eyebrow: variantEyebrow } = variants[locale][variant];
 const eyebrow = variantEyebrow ?? chrome[locale].eyebrow;
-// Diaporama du haut de page : la photo de la variante d'abord, puis 3 autres pièces.
-// (La photo de plage est exclue : sa licence CC BY impose une légende.)
-const slides = [image, ...[salonHero, chambre1, terrasse2, chambre2].filter((s) => s.src !== image.src)].slice(0, 4);
-
 // Les mots entre *astérisques* passent en italique doré, comme sur l'accueil.
 const titleParts = title.split(/\*(.+?)\*/);
 ---
 <section class="relative min-h-[78vh] lg:min-h-[80vh] flex overflow-hidden">
-  <div class="hero-slides absolute inset-0">
-    {slides.map((src, i) => (
-      <Image
-        src={src}
-        alt={i === 0 ? imageAlt : ''}
-        aria-hidden={i === 0 ? undefined : 'true'}
-        class="hero-slide absolute inset-0 w-full h-full object-cover"
-        style={`--slide:${i}`}
-        loading={i === 0 ? 'eager' : 'lazy'}
-        fetchpriority={i === 0 ? 'high' : 'low'}
-        widths={[640, 1024, 1920]}
-        sizes="100vw"
-      />
-    ))}
-  </div>
+  <HeroSlides first={image} alt={imageAlt} />
   <div
     class="absolute inset-0"
     style="background: linear-gradient(115deg, rgba(44,24,16,0.90) 0%, rgba(44,24,16,0.72) 45%, rgba(44,24,16,0.35) 80%, rgba(44,24,16,0.20) 100%)"

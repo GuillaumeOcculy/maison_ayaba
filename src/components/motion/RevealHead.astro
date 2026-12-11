@@ -1,0 +1,7 @@
+---
+// À placer dans le head : active l'apparition des sections au défilement si le navigateur sait le faire.
+// Posé avant l'affichage pour éviter que les éléments apparaissent puis disparaissent.
+---
+<script is:inline>
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
+</script>

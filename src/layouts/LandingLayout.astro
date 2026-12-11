@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import type { Locale } from '../i18n/utils';
+import RevealHead from '../components/motion/RevealHead.astro';
+import RevealObserver from '../components/motion/RevealObserver.astro';
 
 interface Alternate {
   hreflang: string;
@@ -42,10 +44,7 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet" />
 
-    {/* Active l'apparition des sections au défilement seulement si le navigateur sait le faire. */}
-    <script is:inline>
-      if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
-    </script>
+    <RevealHead />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -121,28 +120,7 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
       </div>
     </footer>
 
-    {/* Apparition des sections : chaque élément [data-reveal] apparaît une fois quand il entre à l'écran.
-        Ceux qui entrent ensemble se suivent à 60 ms d'écart, dans l'ordre de lecture. */}
-    <script is:inline>
-      (function () {
-        if (!document.documentElement.classList.contains('js-reveal')) return;
-        var io = new IntersectionObserver(function (entries) {
-          var entering = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
-          entering.sort(function (a, b) {
-            var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-            return (ra.top - rb.top) || (ra.left - rb.left);
-          });
-          entering.forEach(function (el, i) {
-            el.style.setProperty('--reveal-delay', Math.min(i, 5) * 60 + 'ms');
-            el.classList.add('is-in');
-            io.unobserve(el);
-            // Une fois arrivé, l'élément retrouve ses propres transitions (survol des cartes, etc.).
-            setTimeout(function () { el.removeAttribute('data-reveal'); el.classList.remove('is-in'); }, 900);
-          });
-        }, { rootMargin: '0px 0px -8% 0px' });
-        document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
-      })();
-    </script>
+    <RevealObserver />
 
     {/* Clics Airbnb → Meta Lead, clics WhatsApp → Meta Contact (pixel + CAPI, dédupliqués) + GA4 */}
     <script>
