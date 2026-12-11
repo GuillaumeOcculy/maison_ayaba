@@ -29,7 +29,7 @@ const c = homeContent[locale].kwabo;
       </h2>
       <p class="text-ayaba-muted text-base lg:text-[17px] mt-4 mb-8">{c.lead}</p>
       </div>
-      <ol class="grid gap-6 relative" data-journey={journey ? '' : undefined}>
+      <ol class="grid gap-6 relative" data-journey={journey ? '' : undefined} style={journey ? `--journey-bg: ${tone === 'white' ? '#fff' : 'var(--color-ayaba-cream)'}` : undefined}>
         {journey && <span class="journey-track" aria-hidden="true"><span class="journey-fill"></span></span>}
         {c.steps.map((s, i) => (
           <li data-reveal class="grid grid-cols-[44px_1fr] gap-4">
@@ -61,7 +61,15 @@ const c = homeContent[locale].kwabo;
     transform: scaleY(var(--journey, 1));
   }
   [data-journey].is-live .journey-track { display: block; }
-  .journey-num { transition: color 300ms ease, transform 400ms cubic-bezier(0.23, 1, 0.32, 1); }
+  /* Chaque chiffre est posé sur un fond de la couleur de la section : la ligne passe derrière, sans le barrer. */
+  .journey-num {
+    position: relative;
+    z-index: 1;
+    align-self: start; /* le fond ne couvre que le chiffre, pas toute la hauteur de l'étape */
+    background: var(--journey-bg);
+    box-shadow: 0 0 0 6px var(--journey-bg);
+    transition: color 300ms ease, transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
   [data-journey].is-live .journey-num { color: color-mix(in srgb, var(--color-ayaba-gold) 35%, transparent); transform: scale(0.92); }
   [data-journey].is-live .is-lit .journey-num { color: var(--color-ayaba-gold); transform: none; }
 </style>
