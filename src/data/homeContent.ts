@@ -61,6 +61,7 @@ export const homeContent = {
         { title: 'Avant votre arrivée', text: "Un message pour tout préparer ensemble : horaire du vol, conseils, questions pratiques." },
         { title: "Le transfert et l'accueil", text: "Transfert depuis l'aéroport offert et organisé. À l'appartement, quelqu'un vous accueille en personne et vous installe." },
         { title: 'Les petites attentions', text: "Café en dosettes à disposition, batteries externes dans les chambres, parapluies, modes d'emploi des appareils." },
+        { title: 'Pendant votre séjour', text: "Ménage offert tous les 3 à 4 jours. Lave-linge à disposition, pratique pour les longs séjours, et télévision avec chaînes internationales. Le tout sans supplément." },
       ],
     },
     quartier: {
@@ -158,6 +159,7 @@ export const homeContent = {
         { title: 'Before you arrive', text: 'A message to prepare everything together: flight time, tips, practical questions.' },
         { title: 'Transfer and welcome', text: 'Complimentary airport transfer, arranged for you. At the apartment, someone welcomes you in person and settles you in.' },
         { title: 'Little touches', text: 'Coffee pods ready in the kitchen, power banks in the bedrooms, umbrellas, instructions for every appliance.' },
+        { title: 'During your stay', text: 'Complimentary cleaning every 3 to 4 days. A washing machine to use, handy for longer stays, and a TV with international channels. All at no extra cost.' },
       ],
     },
     quartier: {
