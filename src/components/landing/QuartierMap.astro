@@ -52,6 +52,7 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
 ---
 <figure data-reveal>
   <div class="qmap-stage">
+  <div class="qmap-depth" aria-hidden="true"></div>
   <div class="qmap rounded-[10px] overflow-hidden bg-[#3A2219]" data-qmap>
     <svg viewBox="0 0 600 460" class="w-full h-auto block" role="img" aria-label={t.aria}>
       <defs>
@@ -72,10 +73,6 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
           </g>
           <circle cx="3" cy="-29.5" r="2" fill="#4A321C" /><circle cx="6.5" cy="-29" r="2" fill="#4A321C" />
         </g>
-        <radialGradient id="qmap-cloud-shade">
-          <stop offset="0" stop-color="#000" stop-opacity="0.3" />
-          <stop offset="1" stop-color="#000" stop-opacity="0" />
-        </radialGradient>
       </defs>
 
       {/* Rues en fond */}
@@ -135,10 +132,6 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
       </g>
       <text x="548" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="20" fill="#FAF7F2">{t.airport}</text>
 
-      {/* Ombre d'un nuage qui traverse lentement le plan */}
-      <g class="qmap-cloud" pointer-events="none" fill="url(#qmap-cloud-shade)">
-        <ellipse cx="0" cy="0" rx="70" ry="38" /><ellipse cx="58" cy="12" rx="50" ry="30" /><ellipse cx="-56" cy="14" rx="46" ry="28" />
-      </g>
 
       {/* Pharmacie (croix verte), bien au-dessus de Maison Ayaba */}
       <g transform="translate(230 86)">
@@ -257,6 +250,7 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
         <path d={planeShape} fill="#C8A45C" stroke="#2C1810" stroke-width="0.6" />
       </g>
     </svg>
+    <div class="qmap-cloud" aria-hidden="true"></div>
   </div>
   </div>
   <figcaption class="flex items-center justify-between gap-4 text-xs text-ayaba-cream/50 mt-2.5">
@@ -272,21 +266,45 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
   /* --drive et --walk vont de 0 à 1 (pilotés par la séquence). Valeur par défaut 1 : plan complet. */
   .qmap { --drive: 1; --walk: 1; }
   .qmap:not(.is-playing) .qmap-ocean { cursor: pointer; }
-  .qmap-cloud { transform: translate(-200px, 150px); animation: qmap-cloud 34s linear infinite; }
-  @keyframes qmap-cloud { from { transform: translate(-200px, 150px); } to { transform: translate(820px, 70px); } }
+  /* Ombre d'un nuage : calque HTML (mouvement délégué à la carte graphique), en pause quand le plan n'est pas visible.
+     Mêmes forme et trajet que l'ancien nuage SVG, convertis en pourcentages du plan (viewBox 600 × 460). */
+  .qmap { position: relative; }
+  .qmap-cloud {
+    position: absolute;
+    left: -17%;
+    top: -8.26%;
+    width: 35%;
+    height: 17.83%;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 33.33% 46.34% at 48.57% 46.34%, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0)),
+      radial-gradient(ellipse 23.81% 36.59% at 76.19% 60.98%, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0)),
+      radial-gradient(ellipse 21.90% 34.15% at 21.90% 63.41%, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0));
+    transform: translate(-95.24%, 182.93%);
+    animation: qmap-cloud 34s linear infinite;
+  }
+  .qmap-cloud.is-paused { animation-play-state: paused; }
+  @keyframes qmap-cloud {
+    from { transform: translate(-95.24%, 182.93%); }
+    to   { transform: translate(390.48%, 85.37%); }
+  }
   @media (prefers-reduced-motion: reduce) { .qmap-cloud { display: none; } }
   .qmap-lounger { transition: opacity 300ms ease; }
 
   /* Maquette : le plan arrive couché sur la table et se relève à mesure qu'on défile.
-     --lift va de 0 (couché) à 1 (à plat, lisible). Valeur par défaut 1 : sans JS, plan à plat. */
-  .qmap-stage { --lift: 1; perspective: 1100px; perspective-origin: 50% 0%; }
-  .qmap-stage > .qmap {
-    transform-origin: 50% 100%;
-    transform:
-      rotateX(calc((1 - var(--lift)) * 40deg))
-      rotateZ(calc((1 - var(--lift)) * -4deg))
-      scale(calc(0.9 + var(--lift) * 0.1));
-    box-shadow: 0 calc(8px + (1 - var(--lift)) * 30px) calc(24px + (1 - var(--lift)) * 30px) -12px rgb(0 0 0 / calc(0.35 + (1 - var(--lift)) * 0.3));
+     Le script écrit l'inclinaison directement sur le plan ; l'ombre profonde s'efface à mesure
+     (seule son opacité varie : rien n'est redessiné). Sans JS : plan à plat, ombre légère. */
+  .qmap-stage { position: relative; perspective: 1100px; perspective-origin: 50% 0%; }
+  .qmap-stage > .qmap,
+  .qmap-stage > .qmap-depth { transform-origin: 50% 100%; }
+  .qmap-stage > .qmap { box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.35); }
+  .qmap-depth {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    box-shadow: 0 38px 54px -12px rgb(0 0 0 / 0.65);
+    opacity: 0;
+    pointer-events: none;
   }
   .qmap-drive { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--drive)); }
   .qmap-walk-reveal { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--walk)); }
@@ -324,6 +342,12 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
   const easeOutQuad = (t: number) => 1 - (1 - t) * (1 - t);
   const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Le nuage se met en pause quand le plan sort de l'écran.
+  document.querySelectorAll<HTMLElement>('.qmap-cloud').forEach((cloud) => {
+    const io = new IntersectionObserver(([e]) => cloud.classList.toggle('is-paused', !e.isIntersecting));
+    io.observe(cloud.closest<HTMLElement>('[data-qmap]')!);
+  });
 
   document.querySelectorAll<HTMLElement>('[data-qmap]').forEach((map) => {
     if (reduce) return; // état final affiché tel quel
@@ -418,15 +442,25 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
 
     // Le plan se relève au défilement ; la séquence démarre quand il est à plat.
     const stage = map.closest<HTMLElement>('.qmap-stage')!;
+    const depth = stage.querySelector<HTMLElement>('.qmap-depth')!;
     let played = false;
     let ticking = false;
+    let lastP = '';
     const lift = () => {
       ticking = false;
       const r = stage.getBoundingClientRect();
       const vh = window.innerHeight;
       if (r.bottom < 0 || r.top > vh) return;
       const p = clamp((vh - r.top) / (vh * 0.6));
-      stage.style.setProperty('--lift', p.toFixed(3));
+      const key = p.toFixed(3);
+      if (key !== lastP) {
+        lastP = key;
+        const k = 1 - p;
+        const tf = `rotateX(${(k * 40).toFixed(2)}deg) rotateZ(${(k * -4).toFixed(2)}deg) scale(${(0.9 + p * 0.1).toFixed(4)})`;
+        map.style.transform = tf;
+        depth.style.transform = tf;
+        depth.style.opacity = k.toFixed(3);
+      }
       if (!played && p >= 1) { played = true; play(); }
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(lift); } };

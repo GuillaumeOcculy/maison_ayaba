@@ -58,7 +58,7 @@ const c = homeContent[locale].kwabo;
     inset: 0;
     background: var(--color-ayaba-gold);
     transform-origin: top;
-    transform: scaleY(var(--journey, 1));
+    transform: scaleY(1);
   }
   [data-journey].is-live .journey-track { display: block; }
   /* Chaque chiffre est posé sur un fond de la couleur de la section : la ligne passe derrière, sans le barrer. */
@@ -94,27 +94,47 @@ const c = homeContent[locale].kwabo;
         track.style.height = `${Math.max(0, last.top - first.bottom - 16)}px`;
       });
     };
+    // Le script ne tourne que lorsque le parcours est à l'écran : on lit toutes les positions d'abord,
+    // puis on écrit (remplissage de la ligne, chiffres allumés), pour ne jamais forcer de recalcul de mise en page.
+    const visible = new Set<HTMLElement>();
+    const lastFill = new WeakMap<HTMLElement, string>();
     const update = () => {
       ticking = false;
-      layout(); // les étapes peuvent encore bouger (apparition au défilement) : on recale la ligne
       const readY = window.innerHeight * 0.65;
-      lists.forEach((ol) => {
+      const reads = [...visible].map((ol) => {
         const track = ol.querySelector<HTMLElement>('.journey-track');
-        if (!track) return;
+        const fill = ol.querySelector<HTMLElement>('.journey-fill');
+        if (!track || !fill) return null;
         const t = track.getBoundingClientRect();
-        ol.style.setProperty('--journey', String(t.height ? clamp((readY - t.top) / t.height) : 0));
-        ol.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const lit = [...ol.querySelectorAll<HTMLElement>('li')].map((li) => {
           const n = li.querySelector('.journey-num')!.getBoundingClientRect();
-          li.classList.toggle('is-lit', n.top + n.height / 2 <= readY);
+          return [li, n.top + n.height / 2 <= readY] as const;
         });
+        const p = (t.height ? clamp((readY - t.top) / t.height) : 0).toFixed(3);
+        return { fill, p, lit };
+      });
+      reads.forEach((r) => {
+        if (!r) return;
+        if (lastFill.get(r.fill) !== r.p) { r.fill.style.transform = `scaleY(${r.p})`; lastFill.set(r.fill, r.p); }
+        r.lit.forEach(([li, on]) => li.classList.toggle('is-lit', on));
       });
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    lists.forEach((ol) => ol.classList.add('is-live'));
+    const onScroll = () => { if (!ticking && visible.size) { ticking = true; requestAnimationFrame(update); } };
+    // La ligne se recale quand le parcours arrive à l'écran, puis une fois les étapes apparues (~1 s).
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const ol = e.target as HTMLElement;
+        if (e.isIntersecting) {
+          visible.add(ol);
+          layout(); onScroll();
+          setTimeout(() => { layout(); onScroll(); }, 1000);
+        } else visible.delete(ol);
+      });
+    }, { rootMargin: '200px 0px' });
+    lists.forEach((ol) => { ol.classList.add('is-live'); io.observe(ol); });
     layout();
-    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', () => { layout(); onScroll(); }, { passive: true });
-    document.fonts?.ready.then(() => { layout(); update(); });
+    document.fonts?.ready.then(() => { layout(); onScroll(); });
   }
 </script>
