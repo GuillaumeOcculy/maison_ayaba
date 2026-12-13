@@ -7,7 +7,7 @@ tags: ["fidjrossè", "cotonou", "quartier", "hébergement"]
 alternateSlug: "fidjrosse-neighborhood-cotonou"
 faqItems:
   - question: "Pourquoi Fidjrossè est-il considéré comme le meilleur quartier de Cotonou ?"
-    answer: "Fidjrossè combine un cadre résidentiel calme, la proximité de la plage (10 minutes à pied), de bons restaurants, et un accès rapide à l'aéroport (20 minutes). C'est le quartier préféré des expatriés et des familles à Cotonou."
+    answer: "Fidjrossè combine un cadre résidentiel calme, la proximité de la plage (10 minutes à pied), de bons restaurants, et un accès rapide à l'aéroport (10 minutes en voiture). C'est le quartier préféré des expatriés et des familles à Cotonou."
   - question: "Fidjrossè est-il un quartier sûr à Cotonou ?"
     answer: "Oui, Fidjrossè est l'un des quartiers les plus sûrs de Cotonou. C'est un quartier résidentiel calme, bien éclairé, avec une forte communauté d'expatriés et de familles béninoises aisées."
   - question: "Quels restaurants trouve-t-on à Fidjrossè ?"
@@ -32,9 +32,9 @@ La plage de Fidjrossè est longue, large, et moins fréquentée que celles du ce
 
 **Un conseil** : la baignade à Cotonou demande de la prudence (courants forts). Renseignez-vous sur place et privilégiez les zones surveillées.
 
-## 20 minutes de l'aéroport
+## 10 minutes de l'aéroport
 
-Fidjrossè est situé entre la plage et l'axe principal qui mène à l'aéroport international Cardinal Bernardin Gantin. Résultat : vous êtes à **20 minutes** de l'aéroport en voiture, ce qui est un vrai confort pour vos arrivées et départs.
+Fidjrossè est situé entre la plage et l'axe principal qui mène à l'aéroport international Cardinal Bernardin Gantin. Résultat : vous êtes à **10 minutes** de l'aéroport en voiture, ce qui est un vrai confort pour vos arrivées et départs.
 
 D'ailleurs, pour tous les voyageurs qui séjournent à [Maison Ayaba](/#logements), le **transfert aéroport est offert**. Vous êtes accueillis à la sortie de l'avion et déposés directement à l'appartement.
 

@@ -16,12 +16,12 @@ export const baseUrl = import.meta.env.SITE || 'https://maison-ayaba.com';
 export const whatsappNumber = '33666419693';
 
 // Note globale Airbnb (profil hôte, toutes annonces confondues). À mettre à jour à la main.
-// Updated 2026-10-08 : 4,83/5 sur 24 avis, statut Superhôte.
-export const airbnbRating = { value: 4.83, count: 24 };
+// Relevé du 2026-12-13 sur le profil hôte : 4,68/5 sur 34 avis, statut Superhôte.
+export const airbnbRating = { value: 4.68, count: 34 };
 
 /** Profil hôte public : rend la note et le statut Superhôte vérifiables. */
 export const airbnbProfileUrl = 'https://www.airbnb.fr/users/profile/1608165028400821748';
 
-/** « 4,83/5 » en FR, « 4.83/5 » en EN. */
+/** « 4,68/5 » en FR, « 4.68/5 » en EN. */
 export const ratingLabel = (locale: Locale) =>
   `${airbnbRating.value.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US', { minimumFractionDigits: 2 })}/5`;

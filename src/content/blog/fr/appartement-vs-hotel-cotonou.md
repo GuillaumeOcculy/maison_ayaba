@@ -61,7 +61,7 @@ Soyons honnêtes, l'hôtel a ses avantages :
 - **Piscine** — certains hôtels de standing en ont une
 - **Room service** — petit luxe appréciable
 
-Cela dit, à Maison Ayaba, nous compensons avec un **concierge WhatsApp disponible 7j/7**, un panier de bienvenue à l'arrivée, et un transfert aéroport gratuit. Vous avez l'autonomie d'un appartement avec l'accompagnement d'un hôte attentif.
+Cela dit, à Maison Ayaba, nous compensons avec une **équipe joignable sur WhatsApp à tout moment**, un accueil en personne à l'arrivée, et un transfert aéroport offert. Vous avez l'autonomie d'un appartement avec l'accompagnement d'un hôte attentif.
 
 ## Pour qui l'appartement est-il le meilleur choix ?
 
@@ -75,4 +75,4 @@ L'appartement meublé est clairement supérieur pour :
 
 Si vous voyagez seul pour 2-3 nuits en déplacement professionnel, l'hôtel peut avoir du sens. Pour tout le reste, l'appartement est difficilement battable.
 
-Envie de voir concrètement à quoi ressemble l'alternative ? [Découvrez Maison Ayaba →](/#logements) ou [réservez directement →](/fr/reserver/).
+Envie de voir concrètement à quoi ressemble l'alternative ? [Découvrez Maison Ayaba →](/#logements) ou [réservez directement →](/#logements).

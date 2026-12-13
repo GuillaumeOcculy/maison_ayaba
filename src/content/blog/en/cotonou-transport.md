@@ -11,7 +11,7 @@ faqItems:
   - question: "What is the best ride-hailing app in Cotonou?"
     answer: "Gozem is the most widely used app in Cotonou. It works like Uber with upfront pricing and in-app payment. Download it before you arrive."
   - question: "How do I get from Cotonou airport to Fidjrossè?"
-    answer: "Cadjehoun Airport is about 20 minutes from Fidjrossè. Expect to pay 3,000 to 5,000 FCFA via Gozem (€5 to €8). Your host can also arrange a transfer."
+    answer: "Cadjehoun Airport is about 10 minutes from Fidjrossè by car. Expect to pay 3,000 to 5,000 FCFA via Gozem (€5 to €8). Your host can also arrange a transfer."
 ---
 
 Getting around Cotonou is an adventure in itself. No metro, no structured bus system — but a transport ecosystem that works perfectly once you understand the rules. Here's everything you need to know to move around with confidence.
@@ -75,7 +75,7 @@ It's an affordable luxury that completely transforms the experience — especial
 
 ## From Cotonou Airport
 
-Cadjehoun International Airport is located **right in the city center** — a rare advantage. Fidjrossè is about **20 minutes** from the airport (outside peak hours).
+Cadjehoun International Airport is located **right in the city center** — a rare advantage. Fidjrossè is about **10 minutes** from the airport (outside peak hours).
 
 **Your options on arrival:**
 
@@ -89,6 +89,6 @@ Cadjehoun International Airport is located **right in the city center** — a ra
 
 ## Your Base in Fidjrossè
 
-The advantage of staying in [Fidjrossè](/en/fidjrosse-cotonou/) is the central location: close to the beach, restaurants, shops, and 20 minutes from the airport. Most of your daily trips will be by zem for a few hundred FCFA.
+The advantage of staying in [Fidjrossè](/en/fidjrosse-cotonou/) is the central location: close to the beach, restaurants, shops, and 10 minutes from the airport. Most of your daily trips will be by zem for a few hundred FCFA.
 
 And for longer excursions, your host at [Maison Ayaba](/en/#logements) can arrange a private driver with a single WhatsApp message. Everything you need to explore Benin with peace of mind.

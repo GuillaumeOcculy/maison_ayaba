@@ -2,7 +2,6 @@
 import LandingLayout from '../../../layouts/LandingLayout.astro';
 import LandingHero from '../../../components/landing/LandingHero.astro';
 import LandingBody from '../../../components/landing/LandingBody.astro';
-import { apartments } from '../../../data/apartments';
 import { baseUrl, airbnbRating, ratingLabel } from '../../../data/siteConfig';
 import salonHero from '../../../assets/images/hero/salon.png';
 import terrasse from '../../../assets/images/apartments/terrasse2.png';
@@ -56,16 +55,6 @@ const { variant, image, imageAlt, frPath } = Astro.props as {
   frPath: string;
 };
 
-// Generic CTAs (header, hero, final CTA) → listing matched to the variant's audience.
-// securite (solo / safety campaign) → 1-bedroom ; other variants → 3-bedroom (largest basket).
-const ctaApartmentByVariant: Record<'securite' | 'trust' | 'airport' | 'wifi', number> = {
-  securite: 0,
-  trust: 2,
-  airport: 2,
-  wifi: 2,
-};
-const ctaHref = apartments[ctaApartmentByVariant[variant]].airbnbUrl;
-
 const title = 'Apartment in Cotonou, Fidjrossè — safe neighborhood, no nasty surprises | Maison Ayaba';
 const description =
   `Apartment in Fidjrossè, a safe residential area (next to the Lycée International Français). Airbnb Superhost, ${ratingLabel('en')} from ${airbnbRating.count} reviews, true-to-life photos, air conditioning, complimentary airport transfer. From €60/night, payment protected by Airbnb.`;
@@ -81,10 +70,10 @@ const alternates = [
   title={title}
   description={description}
   canonical={canonical}
-  ctaText="Book on Airbnb"
-  ctaHref={ctaHref}
+  ctaText="See prices"
+  ctaHref="#logements"
   alternates={alternates}
 >
-  <LandingHero locale="en" variant={variant} image={image} imageAlt={imageAlt} ctaHref={ctaHref} />
-  <LandingBody locale="en" variant={variant} ctaHref={ctaHref} />
+  <LandingHero locale="en" variant={variant} image={image} imageAlt={imageAlt} />
+  <LandingBody locale="en" variant={variant} />
 </LandingLayout>

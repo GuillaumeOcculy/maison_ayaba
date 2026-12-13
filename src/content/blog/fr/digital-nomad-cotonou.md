@@ -90,4 +90,4 @@ C'est une expérience de vie, pas juste un bureau délocalisé. Le dépaysement 
 
 Le e-visa béninois est valable **30 jours** et peut être prolongé. Pour un séjour de 1 à 3 mois, c'est gérable. Pour plus de détails sur les formalités, consultez notre [guide pratique pour voyager au Bénin](/fr/blog/voyager-benin-guide/).
 
-Si vous envisagez Cotonou comme base de travail, [contactez-moi pour discuter d'un séjour long →](/fr/reserver/). Tarifs adaptés, connexion fiable, et un cadre de vie que vous n'oublierez pas.
+Si vous envisagez Cotonou comme base de travail, [contactez-moi pour discuter d'un séjour long →](/#logements). Tarifs adaptés, connexion fiable, et un cadre de vie que vous n'oublierez pas.

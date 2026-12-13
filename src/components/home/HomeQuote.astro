@@ -1,0 +1,20 @@
+---
+// Un avis court entre les prix et les photos : il confirme le titre « sans mauvaise surprise ».
+import { photosQuote } from '../../data/homeContent';
+import { reviews, reviewMeta } from '../../data/reviews';
+import type { Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const review = reviews.find((r) => r.author === photosQuote.author);
+const text = photosQuote.text[locale];
+const source = locale === 'fr' ? 'avis Airbnb' : 'Airbnb review';
+---
+{review && (
+  <section class="bg-ayaba-cream pb-16 lg:pb-24 -mt-6 lg:-mt-12">
+    <figure data-reveal class="max-w-3xl mx-auto px-6 lg:px-12 text-center">
+      <blockquote class="font-heading italic text-ayaba-dark text-xl lg:text-[26px] leading-relaxed">{locale === 'fr' ? `« ${text} »` : `“${text}”`}</blockquote>
+      <figcaption class="mt-4 text-[13px] text-ayaba-muted"><b class="text-ayaba-dark font-semibold">{review.author}</b> · {reviewMeta(review, locale)} · {source}</figcaption>
+    </figure>
+  </section>
+)}

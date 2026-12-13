@@ -12,7 +12,7 @@ const { locale } = Astro.props;
 const minPrice = Math.min(...apartments.map(a => a.pricePerNight.min));
 const fromPriceText = t(locale, 'cta.fromPrice', { price: minPrice });
 const perNightText = t(locale, 'labels.pricePerNight');
-const bookLabel = t(locale, 'nav.book');
+const bookLabel = t(locale, 'cta.seePrices');
 
 const bookUrl = locale === 'fr' ? '/#logements' : '/en/#logements';
 const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(locale, 'social.whatsappMessage'))}`;

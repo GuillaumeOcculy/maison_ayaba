@@ -16,10 +16,10 @@ export const homeContent = {
     },
     hero: {
       titleStart: 'Votre appartement à Cotonou, ',
-      titleEm: 'sans compromis',
-      titleEnd: ' sur le confort',
+      titleEm: 'sans mauvaise surprise',
+      titleEnd: '',
       subtitle:
-        "À Fidjrossè, quartier résidentiel en bord de mer. Une salle de bain par chambre, la climatisation dans chaque pièce et un WiFi qui tient pendant les coupures.",
+        "L'appartement que vous réservez est celui que vous trouvez. À Fidjrossè, à 10 minutes à pied de la plage : une salle de bain par chambre, la climatisation dans chaque pièce et un WiFi qui tient pendant les coupures.",
       primaryCta: 'Choisir mon appartement',
       secondaryCta: 'Voir les photos',
       facts: 'De 1 à 6 voyageurs · dès 60 € la nuit · transfert aéroport offert',
@@ -38,7 +38,7 @@ export const homeContent = {
     cards: {
       eyebrow: 'Wabi-Sabi — un appartement Maison Ayaba',
       lead:
-        "Un seul appartement, ouvert selon la taille de votre groupe : 1, 2 ou 3 chambres, chacune avec sa salle de bain. Les chambres non réservées restent fermées : personne d'autre ne séjourne chez vous.",
+        "Un seul appartement, un seul groupe à la fois. Quand vos dates sont réservées dans un format, elles ne sont plus disponibles dans les deux autres. Chaque chambre a sa salle de bain, et les chambres non réservées restent fermées : personne d'autre ne séjourne chez vous.",
       note: 'Réservation et paiement sécurisés sur Airbnb. Une question avant de réserver ?',
       noteLink: 'Écrivez-nous sur WhatsApp',
     },
@@ -68,7 +68,7 @@ export const homeContent = {
       eyebrow: 'Le quartier',
       title: "Fidjrossè, entre la plage et l'aéroport",
       lead:
-        "Un quartier résidentiel et calme de l'ouest de Cotonou, à deux pas du Lycée international français. Tout se fait à pied, et la mer est au bout de la rue.",
+        "Un quartier résidentiel et calme de l'ouest de Cotonou, à deux pas du Lycée international français. Tout se fait à pied, y compris la plage, à 10 minutes.",
       imageAlt: 'Cocotiers sur le sable de la plage de Fidjrossè',
       caption: 'La plage de Fidjrossè, à 10 minutes à pied. Photo : Belsun, CC BY 3.0, via Wikimedia Commons.',
       distances: [
@@ -114,10 +114,10 @@ export const homeContent = {
     },
     hero: {
       titleStart: 'Your apartment in Cotonou, ',
-      titleEm: 'no compromise',
-      titleEnd: ' on comfort',
+      titleEm: 'no nasty surprises',
+      titleEnd: '',
       subtitle:
-        'In Fidjrossè, a residential area by the sea. A bathroom for each bedroom, air conditioning in every room and WiFi that holds through power cuts.',
+        'The apartment you book is the one you find. In Fidjrossè, a 10-minute walk from the beach: a bathroom for each bedroom, air conditioning in every room and WiFi that holds through power cuts.',
       primaryCta: 'Choose my apartment',
       secondaryCta: 'See the photos',
       facts: '1 to 6 guests · from €60 a night · complimentary airport transfer',
@@ -136,7 +136,7 @@ export const homeContent = {
     cards: {
       eyebrow: 'Wabi-Sabi — a Maison Ayaba apartment',
       lead:
-        'One apartment, opened to fit your group: 1, 2 or 3 bedrooms, each with its own bathroom. Bedrooms you do not book stay closed: no one else stays in your home.',
+        'One apartment, one group at a time. Once your dates are booked in one format, they are no longer available in the other two. Each bedroom has its own bathroom, and bedrooms you do not book stay closed: no one else stays in your home.',
       note: 'Secure booking and payment on Airbnb. A question before you book?',
       noteLink: 'Message us on WhatsApp',
     },
@@ -166,7 +166,7 @@ export const homeContent = {
       eyebrow: 'The neighborhood',
       title: 'Fidjrossè, between the beach and the airport',
       lead:
-        'A calm residential area in west Cotonou, steps from the Lycée International Français. Everything is within walking distance, and the sea is at the end of the street.',
+        'A calm residential area in west Cotonou, steps from the Lycée International Français. Everything is within walking distance, including the beach, 10 minutes away.',
       imageAlt: 'Coconut palms on the sand of Fidjrossè beach',
       caption: 'Fidjrossè beach, a 10-minute walk away. Photo: Belsun, CC BY 3.0, via Wikimedia Commons.',
       distances: [
@@ -202,6 +202,15 @@ export const homeContent = {
     },
   },
 } satisfies Record<Locale, unknown>;
+
+/** Avis court placé entre les prix et les photos (accueil) et sous le bloc « problème » de la landing « sans surprise ». Extrait fidèle. */
+export const photosQuote: { author: string; text: Record<Locale, string> } = {
+  author: 'Jose-Carlos',
+  text: {
+    fr: "L'appartement était propre, confortable et bien équipé, exactement comme sur les photos.",
+    en: 'The apartment was clean, cozy, and well equipped, exactly as shown in the pictures.',
+  },
+};
 
 /** Extraits fidèles (coupés, jamais réécrits) des avis mis en avant sur l'accueil. */
 export const featuredReviewExcerpts: Record<string, Record<Locale, string>> = {

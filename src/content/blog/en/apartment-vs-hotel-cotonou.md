@@ -104,4 +104,4 @@ For most travelers to Cotonou — whether on vacation, business, visiting family
 
 The key is finding one that's professionally managed with proper infrastructure. That's exactly what we built at [Maison Ayaba](/en/#logements).
 
-[Check availability and pricing →](/en/book/)
+[Check availability and pricing →](/en/#logements)

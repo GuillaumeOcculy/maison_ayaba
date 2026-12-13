@@ -7,7 +7,7 @@ tags: ["hébergement", "cotonou", "appartement", "checklist"]
 alternateSlug: "furnished-apartment-cotonou"
 faqItems:
   - question: "Comment vérifier qu'un appartement à Cotonou a un onduleur ?"
-    answer: "Demandez explicitement à l'hôte si l'appartement dispose d'un onduleur automatique (pas un simple groupe électrogène). Les coupures d'électricité sont fréquentes à Cotonou — un onduleur garantit zéro interruption."
+    answer: "Demandez explicitement à l'hôte si l'appartement dispose d'un onduleur automatique (pas un simple groupe électrogène), et ce qu'il alimente exactement. Les coupures d'électricité sont fréquentes à Cotonou — un onduleur maintient au minimum le WiFi."
   - question: "Quel prix pour un appartement meublé de qualité à Cotonou ?"
     answer: "Le tarif d'un appartement meublé haut de gamme à Cotonou dépend de la taille (1 à 3 chambres), des prestations et de la saison. C'est plus cher qu'un hôtel basique, mais le confort et l'espace sont incomparables."
   - question: "Fidjrossè est-il un bon quartier pour loger à Cotonou ?"
@@ -79,7 +79,7 @@ Un bon hébergement, c'est aussi un bon hôte. Avant de réserver, évaluez :
 - **Disponibilité locale** — peut-il intervenir rapidement en cas de problème ?
 - **Avis des voyageurs** — lisez les commentaires récents, pas juste la note globale
 
-Un hôte qui vous prépare votre arrivée (conseils transport, recommandations, panier de bienvenue) fait une différence énorme sur votre expérience. [Découvrez notre approche de l'accueil →](/fr/votre-hote/)
+Un hôte qui vous prépare votre arrivée (conseils transport, recommandations, petites attentions) fait une différence énorme sur votre expérience. [Découvrez notre approche de l'accueil →](/fr/votre-hote/)
 
 ## 6. Le prix — ce que vous devez attendre
 
@@ -97,12 +97,12 @@ Un appartement haut de gamme coûte plus cher, mais le rapport qualité/prix est
 
 À [Maison Ayaba](/#logements), chaque point de cette checklist est couvert :
 
-- **Onduleur automatique** — zéro coupure, 100% du temps
+- **Onduleur dédié au WiFi** — votre connexion tient pendant les coupures (la clim et la lumière s'arrêtent le temps de la coupure)
 - **WiFi haut débit + Ethernet** — travail et streaming sans interruption
-- **Clim dans chaque pièce** — même la cuisine
-- **Serrure connectée + caméra Ring** — sécurité sans compromis
+- **Clim dans chaque pièce** — salon et chambres
+- **Serrure connectée + coffre-fort** — et une équipe joignable à tout moment, y compris la nuit
 - **Fidjrossè Jacquot** — quartier résidentiel, 10 min de la plage
-- **3 configurations** — 1, 2 ou 3 chambres, dès 60€/nuit selon les dates
-- **Protocole Kwabo** — panier de bienvenue, clim pré-allumée, hôte disponible
+- **Un appartement, 3 formats** — 1, 2 ou 3 chambres, dès 60 € la nuit selon les dates
+- **Protocole Kwabo** — transfert aéroport offert, accueil en personne, café à disposition
 
 Plus de 20 000€ investis en infrastructure pour garantir un séjour sans mauvaise surprise. C'est la différence entre un Airbnb improvisé et une marque hôtelière structurée.

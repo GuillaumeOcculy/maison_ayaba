@@ -7,7 +7,7 @@ tags: ["accommodation", "cotonou", "apartment", "checklist"]
 alternateSlug: "appartement-meuble-cotonou"
 faqItems:
   - question: "How do I verify an apartment in Cotonou has an inverter?"
-    answer: "Ask the host explicitly if the apartment has an automatic inverter (not just a generator). Power outages are frequent in Cotonou — an inverter guarantees zero interruption."
+    answer: "Ask the host explicitly if the apartment has an automatic inverter (not just a generator), and exactly what it powers. Power outages are frequent in Cotonou — an inverter keeps at least the WiFi on."
   - question: "What price should I expect for a quality furnished apartment in Cotonou?"
     answer: "The rate for a premium furnished apartment in Cotonou depends on size (1 to 3 bedrooms), amenities and season. It's more expensive than a basic hotel but the comfort and space are incomparable."
   - question: "Is Fidjrossè a good neighborhood to stay in Cotonou?"
@@ -79,7 +79,7 @@ Great accommodation also means a great host. Before booking, evaluate:
 - **Local availability** — can they intervene quickly if there's a problem?
 - **Guest reviews** — read recent comments, not just the overall rating
 
-A host who prepares for your arrival (transport tips, recommendations, welcome basket) makes a huge difference to your experience. [Discover our hosting approach →](/en/your-host/)
+A host who prepares for your arrival (transport tips, recommendations, thoughtful touches) makes a huge difference to your experience. [Discover our hosting approach →](/en/your-host/)
 
 ## 6. Pricing — What to Expect
 
@@ -97,12 +97,12 @@ A premium apartment costs more, but the value is unbeatable when compared to the
 
 At [Maison Ayaba](/en/#logements), every point on this checklist is covered:
 
-- **Automatic inverter** — zero outages, 100% of the time
+- **Inverter dedicated to the WiFi** — your connection holds through outages (the AC and lights stop for the duration of the outage)
 - **High-speed WiFi + Ethernet** — work and streaming without interruption
-- **AC in every room** — including the kitchen
-- **Smart lock + Ring camera** — security without compromise
+- **AC in every room** — living room and bedrooms
+- **Smart lock + safe** — and a team reachable at any time, day or night
 - **Fidjrossè Jacquot** — residential neighborhood, 10 min from the beach
-- **3 configurations** — 1, 2, or 3 bedrooms, from €60/night based on dates
-- **Kwabo Protocol** — welcome basket, pre-cooled AC, available host
+- **One apartment, 3 formats** — 1, 2, or 3 bedrooms, from €60 a night depending on dates
+- **Kwabo Protocol** — complimentary airport transfer, in-person welcome, coffee ready in the kitchen
 
 Over €20,000 invested in infrastructure to guarantee a stay without surprises. That's the difference between an improvised Airbnb and a structured hospitality brand.

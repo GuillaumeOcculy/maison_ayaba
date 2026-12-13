@@ -11,6 +11,8 @@ import LogementCards from '../sections/LogementCards.astro';
 import Eyebrow from '../home/Eyebrow.astro';
 import type { Locale } from '../../i18n/utils';
 import { airbnbRating, ratingLabel } from '../../data/siteConfig';
+import { reviews, reviewMeta } from '../../data/reviews';
+import { photosQuote } from '../../data/homeContent';
 
 type Variant = 'securite' | 'trust' | 'airport' | 'wifi';
 
@@ -18,10 +20,9 @@ interface Props {
   locale: Locale;
   /** Version de la pub : choisit le bloc « problème » sous le haut de page. */
   variant: Variant;
-  ctaHref: string;
 }
 
-const { locale, ctaHref, variant } = Astro.props;
+const { locale, variant } = Astro.props;
 
 
 const content = {
@@ -33,28 +34,27 @@ const content = {
     solutionTitle: 'Tout est pensé pour que vous soyez tranquille.',
     solutions: [
       { icon: 'lock', lead: 'Un quartier résidentiel sûr', text: 'Zone résidentielle réputée, à deux pas du Lycée International Français. Serrure connectée et coffre-fort dans l’appartement.' },
-      { icon: 'chat', lead: 'Une équipe qui répond', text: 'Olivia, votre contact, est joignable sur WhatsApp avant et pendant votre séjour.' },
+      { icon: 'chat', lead: 'Une équipe qui répond', text: 'Une équipe joignable à tout moment, y compris la nuit. Olivia, votre contact, vous répond sur WhatsApp avant et pendant votre séjour.' },
       { icon: 'camera', lead: 'Conforme aux photos', text: 'Le logement que vous réservez est celui que vous trouvez. Photos réelles, rien de trafiqué — les avis le confirment.' },
       { icon: 'snowflake', lead: 'Un confort qui fonctionne vraiment', text: 'Climatisation dans chaque pièce, vérifiée avant chaque arrivée. Salle de bain par chambre, propre et prête.' },
       { icon: 'plane', lead: 'Une arrivée sans stress', text: 'Transfert aéroport offert, organisé avant votre venue. Quelqu’un vous accueille en personne à votre arrivée.' },
       { icon: 'shield', lead: 'Paiement protégé', text: 'Réservation via Airbnb : paiement sécurisé, avis vérifiés, assistance.' },
     ],
     transpTitle: 'Tout est dit à l’avance. Vraiment tout.',
-    transpText: "Électricité incluse pour un usage normal (25 kWh par jour). Ménage offert tous les 3 à 4 jours, lave-linge et télévision avec chaînes internationales, sans supplément. Pas de frais caché : les détails sont dans la FAQ ci-dessous.",
+    transpText: "Électricité incluse pour un usage normal (20 kWh par jour). Ménage offert tous les 3 à 4 jours, lave-linge et télévision avec chaînes internationales, sans supplément. Pas de frais caché : les détails sont dans la FAQ ci-dessous.",
     proofTitle: "Ils ont réservé sans nous connaître. Voilà ce qu'ils en disent.",
-    finalTitle: "Rentrez au pays l'esprit tranquille",
     finalText: 'Réservez votre appartement à Cotonou : paiement protégé, avis vérifiés, une équipe joignable avant et pendant votre séjour.',
-    finalCta: 'Réserver sur Airbnb',
+    finalCta: 'Choisir mon appartement',
     finalMicro: `Superhôte Airbnb · ${ratingLabel('fr')} sur ${airbnbRating.count} avis · Paiement protégé`,
     faqTitle: 'Questions fréquentes',
     faq: [
       { q: 'Comment être sûr que le logement ressemble aux photos ?', a: `${ratingLabel('fr')} sur ${airbnbRating.count} avis de voyageurs réels, statut Superhôte et photos non retouchées. Et avec le paiement protégé Airbnb, vous n'êtes jamais seul en cas de souci.` },
       { q: 'Vais-je partager le logement ?', a: "Non. L'appartement est à vous seul." },
       { q: 'Êtes-vous joignables une fois sur place ?', a: 'Oui. Olivia, votre contact, répond sur WhatsApp avant et pendant votre séjour.' },
-      { q: 'Et si le courant saute ?', a: "Le WiFi reste actif grâce à un onduleur dédié. La lumière et la clim s'arrêtent le temps de la coupure." },
-      { q: "Faut-il payer l'électricité en plus ?", a: "Non, pour un usage normal. 25 kWh par jour sont inclus dans le tarif : de quoi profiter du logement confortablement, climatisation comprise. Seule une consommation excessive — par exemple la climatisation laissée en marche toute la journée en votre absence — donnerait lieu à un supplément correspondant au dépassement." },
+      { q: 'Et si le courant saute ?', a: "Le WiFi reste actif grâce à un onduleur dédié, et un relais le diffuse dans toutes les pièces. La lumière et la clim s'arrêtent le temps de la coupure." },
+      { q: "Faut-il payer l'électricité en plus ?", a: "Non, pour un usage normal. 20 kWh par jour sont inclus dans le tarif : de quoi profiter du logement confortablement, climatisation comprise. Seule une consommation excessive — par exemple la climatisation laissée en marche toute la journée en votre absence — donnerait lieu à un supplément correspondant au dépassement." },
       { q: 'Le ménage est-il compris ?', a: "Oui, il est offert : une personne passe faire le ménage tous les 3 à 4 jours. Le lave-linge est à votre disposition, pratique pour les longs séjours, et la télévision propose de nombreuses chaînes internationales. Le tout sans supplément." },
-      { q: 'Comment réserver ?', a: "En un clic vers l'annonce Airbnb : paiement protégé, avis vérifiés." },
+      { q: 'Comment réserver ?', a: "Choisissez votre format (1, 2 ou 3 chambres) : un clic vous mène à l'annonce Airbnb correspondante. Paiement protégé, avis vérifiés." },
     ],
   },
   en: {
@@ -65,28 +65,27 @@ const content = {
     solutionTitle: 'Everything is designed to put you at ease.',
     solutions: [
       { icon: 'lock', lead: 'A safe residential area', text: 'A well-regarded residential area, steps from the Lycée International Français. Smart lock and a safe in the apartment.' },
-      { icon: 'chat', lead: 'A team that answers', text: 'Olivia, your contact, is reachable on WhatsApp before and during your stay.' },
+      { icon: 'chat', lead: 'A team that answers', text: 'A team you can reach at any time, day or night. Olivia, your contact, answers on WhatsApp before and during your stay.' },
       { icon: 'camera', lead: 'True to the photos', text: 'The apartment you book is the one you find. Real photos, nothing doctored — the reviews confirm it.' },
       { icon: 'snowflake', lead: 'Comfort that actually works', text: 'Air conditioning in every room, checked before each arrival. A bathroom per bedroom, clean and ready.' },
       { icon: 'plane', lead: 'A stress-free arrival', text: 'Complimentary airport transfer, arranged before you come. Someone welcomes you in person when you arrive.' },
       { icon: 'shield', lead: 'Protected payment', text: 'Booking via Airbnb: secure payment, verified reviews, support.' },
     ],
     transpTitle: 'Everything is stated upfront. Truly everything.',
-    transpText: "Electricity included for normal use (25 kWh per day). Complimentary cleaning every 3 to 4 days, a washing machine and a TV with international channels, at no extra cost. No hidden fees: the details are in the FAQ below.",
+    transpText: "Electricity included for normal use (20 kWh per day). Complimentary cleaning every 3 to 4 days, a washing machine and a TV with international channels, at no extra cost. No hidden fees: the details are in the FAQ below.",
     proofTitle: "They booked without knowing us. Here's what they say.",
-    finalTitle: 'Go home with peace of mind',
     finalText: 'Book your apartment in Cotonou: protected payment, verified reviews, a team you can reach before and during your stay.',
-    finalCta: 'Book on Airbnb',
+    finalCta: 'Choose my apartment',
     finalMicro: `Airbnb Superhost · ${ratingLabel('en')} from ${airbnbRating.count} reviews · Protected payment`,
     faqTitle: 'Frequently asked questions',
     faq: [
       { q: 'How can I be sure the place looks like the photos?', a: `${ratingLabel('en')} from ${airbnbRating.count} real traveler reviews, Superhost status and unretouched photos. And with Airbnb's protected payment, you're never on your own if something comes up.` },
       { q: 'Will I share the apartment?', a: 'No. The apartment is yours alone.' },
       { q: "Are you reachable once I'm there?", a: 'Yes. Olivia, your contact, answers on WhatsApp before and during your stay.' },
-      { q: 'What if the power goes out?', a: 'The WiFi stays on thanks to a dedicated inverter. The lights and AC stop for the duration of the outage.' },
-      { q: "Do I have to pay extra for electricity?", a: "Not for normal use. 25 kWh per day are included in the price: enough to enjoy the apartment comfortably, air conditioning included. Only excessive consumption \u2014 for example air conditioning left running all day while you're out \u2014 would incur a supplement covering the excess." },
+      { q: 'What if the power goes out?', a: 'The WiFi stays on thanks to a dedicated inverter, and a repeater carries it to every room. The lights and AC stop for the duration of the outage.' },
+      { q: "Do I have to pay extra for electricity?", a: "Not for normal use. 20 kWh per day are included in the price: enough to enjoy the apartment comfortably, air conditioning included. Only excessive consumption \u2014 for example air conditioning left running all day while you're out \u2014 would incur a supplement covering the excess." },
       { q: 'Is cleaning included?', a: "Yes, it's complimentary: someone comes to clean every 3 to 4 days. The washing machine is yours to use, handy for longer stays, and the TV offers many international channels. All at no extra cost." },
-      { q: 'How do I book?', a: 'One click to the Airbnb listing: protected payment, verified reviews.' },
+      { q: 'How do I book?', a: 'Choose your format (1, 2 or 3 bedrooms): one click takes you to the matching Airbnb listing. Protected payment, verified reviews.' },
     ],
   },
 } as const;
@@ -131,6 +130,46 @@ const painByVariant: Record<Locale, Partial<Record<Variant, { title: string; p1:
   },
 };
 const pain = painByVariant[locale][variant] ?? { title: c.painTitle, p1: c.painP1, p2: c.painP2 };
+
+// Titre du dernier bloc, propre à chaque version de la pub.
+const finalTitleByVariant: Record<Locale, Record<Variant, string>> = {
+  fr: {
+    securite: "Rentrez au pays l'esprit tranquille",
+    trust: 'Réservez en sachant ce qui vous attend',
+    airport: "Atterrissez l'esprit tranquille",
+    wifi: 'Restez joignable, même quand le courant saute',
+  },
+  en: {
+    securite: 'Come to Cotonou with peace of mind',
+    trust: 'Book knowing exactly what awaits you',
+    airport: 'Land with peace of mind',
+    wifi: 'Stay reachable, even when the power cuts out',
+  },
+};
+const finalTitle = finalTitleByVariant[locale][variant];
+
+// Un avis qui répond à l'inquiétude de la version (extrait fidèle : coupé, jamais réécrit).
+// Aucun avis ne parle du WiFi : la version « wifi » n'en affiche pas.
+const quoteByVariant: Partial<Record<Variant, { author: string; text: Record<Locale, string> }>> = {
+  securite: {
+    author: 'Omilade',
+    text: {
+      fr: 'Olivia est un ange ! Tellement gentille et serviable. Le quartier se fait très bien à pied, et il est aussi très calme et paisible.',
+      en: "The host Olivia is an angel! She was so kind and so helpful. The area is very walkable and it's also very quiet and peaceful.",
+    },
+  },
+  trust: photosQuote,
+  airport: {
+    author: 'Estelle',
+    text: {
+      fr: "Merci au chauffeur qui est venu nous chercher à l'aéroport, et l'hôte était vraiment disponible, réactif et à l'écoute.",
+      en: 'Thanks to the driver who picked us up at the airport, and the host was truly available, responsive and attentive.',
+    },
+  },
+};
+const quote = quoteByVariant[variant];
+const quoteReview = quote && reviews.find((r) => r.author === quote.author);
+const quoteSource = locale === 'fr' ? 'avis Airbnb' : 'Airbnb review';
 const faqHeading = { fr: { eyebrow: 'Avant de réserver' }, en: { eyebrow: 'Before you book' } }[locale];
 ---
 {/* Atouts (icônes appliqués d'Abomey) */}
@@ -142,6 +181,12 @@ const faqHeading = { fr: { eyebrow: 'Avant de réserver' }, en: { eyebrow: 'Befo
     <h2 data-reveal class="font-heading text-ayaba-dark text-[28px] lg:text-[40px] font-bold mb-6 leading-tight">{pain.title}</h2>
     <p data-reveal class="text-ayaba-muted text-base lg:text-lg leading-relaxed mb-4">{pain.p1}</p>
     <p data-reveal class="text-ayaba-dark text-base lg:text-lg leading-relaxed font-semibold">{pain.p2}</p>
+    {quote && quoteReview && (
+      <figure data-reveal class="mt-10 border-l-2 border-ayaba-gold pl-5 lg:pl-6">
+        <blockquote class="font-heading italic text-ayaba-dark text-lg lg:text-xl leading-relaxed">{locale === 'fr' ? `« ${quote.text[locale]} »` : `“${quote.text[locale]}”`}</blockquote>
+        <figcaption class="mt-3 text-[13px] text-ayaba-muted"><b class="text-ayaba-dark font-semibold">{quoteReview.author}</b> · {reviewMeta(quoteReview, locale)} · {quoteSource}</figcaption>
+      </figure>
+    )}
   </div>
 </section>
 
@@ -192,7 +237,7 @@ const faqHeading = { fr: { eyebrow: 'Avant de réserver' }, en: { eyebrow: 'Befo
 <HomeQuartier locale={locale} showCta={false} visual="map" />
 
 {/* CTA final */}
-<HomeFinalCta locale={locale} title={c.finalTitle} text={c.finalText} ctaText={c.finalCta} ctaHref={ctaHref} micro={c.finalMicro} />
+<HomeFinalCta locale={locale} title={finalTitle} text={c.finalText} ctaText={c.finalCta} micro={c.finalMicro} />
 
 {/* FAQ courte */}
 <section class="bg-ayaba-cream py-16 lg:py-24">

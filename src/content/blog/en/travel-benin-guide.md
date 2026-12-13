@@ -26,7 +26,7 @@ Cotonou's **Cadjehoun International Airport** (COO) is the main entry point. Fro
 
 **Price range:** 400 to 800 euros round-trip from Paris, depending on season and how far ahead you book. The cheapest fares are usually found 2 to 3 months in advance.
 
-**Tip:** The airport is located **in the city center**, which is unusual and convenient. Fidjrosse is only about 20 minutes away by car.
+**Tip:** The airport is located **in the city center**, which is unusual and convenient. Fidjrosse is only about 10 minutes away by car.
 
 ## Visa: The e-Visa System
 
@@ -116,10 +116,10 @@ Here's what a smooth arrival looks like:
 2. **Show your yellow fever certificate and e-visa**
 3. **Collect your luggage** and exit the terminal
 4. **Your host's driver picks you up** — or open the Gozem app
-5. **20 minutes later**, you're at the apartment in Fidjrosse
-6. **Welcome basket** waiting for you — water, fruit, local snacks
-7. **AC already running** — the apartment is cool when you arrive
+5. **About 10 minutes later**, you're at the apartment in Fidjrosse
+6. **Someone welcomes you in person** and settles you in
+7. **Coffee pods ready in the kitchen** — one less errand on your first day
 
 That's the experience we aim for at [Maison Ayaba](/en/#logements): you step off the plane and into comfort, without the usual first-day stress of figuring things out in a new country.
 
-[Book your stay and get your free airport transfer →](/en/book/)
+[See formats and prices — the airport transfer is complimentary →](/en/#logements)
