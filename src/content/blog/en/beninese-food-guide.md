@@ -109,4 +109,4 @@ After years in Cotonou, these are the meals I keep coming back to:
 
 Food is one of the best reasons to visit Cotonou. It's honest, affordable, and full of flavors you won't find anywhere else.
 
-[Book your stay with a full kitchen →](/en/book/)
+[Book your stay with a full kitchen →](/en/#logements)

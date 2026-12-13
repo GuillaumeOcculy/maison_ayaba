@@ -63,12 +63,11 @@ Cotonou a une vie nocturne, surtout le week-end. Les restaurants, bars et maquis
 
 ## Et votre hébergement ?
 
-La sécurité commence par le choix de votre logement. À [Maison Ayaba](/#logements), nous avons investi dans des équipements qui vous garantissent une tranquillité totale :
+La sécurité commence par le choix de votre logement. À [Maison Ayaba](/#logements), tout est pensé pour votre tranquillité :
 
 - **Serrure connectée** — accès par code, pas de clé à perdre
-- **Caméra Ring** à l'entrée — vous savez qui sonne avant d'ouvrir
 - **Quartier résidentiel** — Fidjrossè Jacquot, calme et bien éclairé
-- **Onduleur automatique** — même en cas de coupure d'électricité, votre appartement reste alimenté (lumières, WiFi, clim)
-- **Un hôte disponible** — joignable à tout moment pour vous orienter ou vous aider
+- **Onduleur dédié au WiFi** — même en cas de coupure d'électricité, vous restez joignable (la lumière et la clim s'arrêtent le temps de la coupure)
+- **Une équipe disponible** — joignable à tout moment, y compris la nuit, pour vous orienter ou vous aider
 
 Voyager à Cotonou, c'est découvrir une ville chaleureuse, vivante et fondamentalement accueillante. Avec les bonnes précautions et le bon hébergement, votre séjour sera une expérience mémorable — pour les bonnes raisons.

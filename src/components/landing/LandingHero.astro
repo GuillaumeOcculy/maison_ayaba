@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import LineIcon from '../ui/LineIcon.astro';
 import SuperhostBadge from '../ui/SuperhostBadge.astro';
 import type { Locale } from '../../i18n/utils';
+import { apartments } from '../../data/apartments';
 import HeroSlides from '../motion/HeroSlides.astro';
 
 type Variant = 'securite' | 'trust' | 'airport' | 'wifi';
@@ -12,21 +13,26 @@ interface Props {
   variant: Variant;
   image: ImageMetadata;
   imageAlt: string;
-  ctaHref: string;
 }
 
-const { locale, variant, image, imageAlt, ctaHref } = Astro.props;
+const { locale, variant, image, imageAlt } = Astro.props;
 
 const chrome = {
   fr: {
-    eyebrow: 'Appartement à Cotonou · Fidjrossè, bord de mer',
-    ctaText: "Voir l'appartement sur Airbnb",
-    microTrust: 'Paiement protégé par Airbnb · Annulation selon les conditions de l’annonce',
+    eyebrow: 'Appartement à Cotonou · Fidjrossè, plage à 10 min à pied',
+    selectorLabel: 'Combien serez-vous ?',
+    guestCounts: ['1 à 2', '3 à 4', '5 à 6'],
+    guestsWord: 'voyageurs',
+    priceFrom: (price: number) => `dès ${price} €`,
+    microTrust: 'Prix par nuit, selon les dates · Vous réservez sur Airbnb : paiement protégé, annulation selon les conditions de l’annonce',
   },
   en: {
-    eyebrow: 'Apartment in Cotonou · Fidjrossè, by the sea',
-    ctaText: 'See the apartment on Airbnb',
-    microTrust: 'Payment protected by Airbnb · Cancellation per listing terms',
+    eyebrow: 'Apartment in Cotonou · Fidjrossè, beach a 10-min walk away',
+    selectorLabel: 'How many of you?',
+    guestCounts: ['1 to 2', '3 to 4', '5 to 6'],
+    guestsWord: 'guests',
+    priceFrom: (price: number) => `from €${price}`,
+    microTrust: 'Price per night, depending on dates · You book on Airbnb: protected payment, cancellation per listing terms',
   },
 } as const;
 
@@ -36,7 +42,7 @@ const variants: Record<Locale, Record<Variant, { title: string; subtitle: string
       eyebrow: 'Appartement à Cotonou · Fidjrossè, quartier sécurisé',
       title: 'Cotonou en toute *sérénité*, même pour un premier séjour.',
       subtitle:
-        `Quartier résidentiel réputé, à deux pas du Lycée International Français. Serrure connectée, coffre-fort, une équipe joignable à tout moment. Avis vérifiés et photos fidèles : aucune mauvaise surprise.`,
+        `Quartier résidentiel réputé, à deux pas du Lycée International Français. Serrure connectée, coffre-fort, une équipe joignable à tout moment, y compris la nuit. Avis vérifiés et photos fidèles : aucune mauvaise surprise.`,
     },
     trust: {
       title: "Réserver à Cotonou depuis l'étranger, sans *mauvaise surprise*.",
@@ -51,7 +57,7 @@ const variants: Record<Locale, Record<Variant, { title: string; subtitle: string
     wifi: {
       title: 'À Cotonou, le courant saute. *Pas votre WiFi.*',
       subtitle:
-        'Onduleur dédié : votre connexion tient pendant les coupures. Climatisation dans chaque pièce, votre salle de bain, transfert aéroport offert.',
+        'Onduleur dédié : votre connexion tient pendant les coupures. Un relais couvre toutes les pièces, jusqu’à la chambre la plus éloignée. Climatisation dans chaque pièce, votre salle de bain, transfert aéroport offert.',
     },
   },
   en: {
@@ -59,7 +65,7 @@ const variants: Record<Locale, Record<Variant, { title: string; subtitle: string
       eyebrow: 'Apartment in Cotonou · Fidjrossè, safe neighborhood',
       title: 'Cotonou with complete *peace of mind*, even on a first trip.',
       subtitle:
-        `A well-regarded residential area, steps from the Lycée International Français. Smart lock, a safe, a team you can reach at any time. Verified reviews and true-to-life photos: no nasty surprises.`,
+        `A well-regarded residential area, steps from the Lycée International Français. Smart lock, a safe, a team you can reach at any time, day or night. Verified reviews and true-to-life photos: no nasty surprises.`,
     },
     trust: {
       title: 'Book in Cotonou from abroad, with *no nasty surprises*.',
@@ -74,12 +80,19 @@ const variants: Record<Locale, Record<Variant, { title: string; subtitle: string
     wifi: {
       title: "In Cotonou, the power cuts out. *Your WiFi doesn't.*",
       subtitle:
-        'A dedicated inverter: your connection holds through outages. Air conditioning in every room, your own bathroom, complimentary airport transfer.',
+        'A dedicated inverter: your connection holds through outages. A repeater covers every room, down to the farthest bedroom. Air conditioning in every room, your own bathroom, complimentary airport transfer.',
     },
   },
 };
 
-const { ctaText, microTrust } = chrome[locale];
+const { selectorLabel, guestCounts, guestsWord, priceFrom, microTrust } = chrome[locale];
+// Un bouton par format : chacun mène à l'annonce Airbnb qui correspond à la taille du groupe.
+const options = apartments.map((apartment, i) => ({
+  href: apartment.airbnbUrl,
+  configId: `${apartment.bedrooms}ch`,
+  count: guestCounts[i],
+  price: priceFrom(apartment.pricePerNight.min),
+}));
 const { title, subtitle, eyebrow: variantEyebrow } = variants[locale][variant];
 const eyebrow = variantEyebrow ?? chrome[locale].eyebrow;
 // Les mots entre *astérisques* passent en italique doré, comme sur l'accueil.
@@ -108,19 +121,26 @@ const titleParts = title.split(/\*(.+?)\*/);
       {subtitle}
     </p>
 
-    <div style="--i:4" class="hero-in flex flex-col items-start gap-3">
-      <a
-        href={ctaHref}
-        target="_blank"
-        rel="noopener"
-        data-airbnb-cta
-        class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 rounded-md px-7 py-4 font-semibold text-base lg:text-lg transition-colors press min-h-[52px] inline-flex items-center gap-2 shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-white"
-      >
-        {ctaText}
-        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/></svg>
-      </a>
-      <p class="flex items-center gap-2 text-white/70 text-xs lg:text-sm">
-        <LineIcon name="shield" class="w-4 h-4 text-ayaba-gold shrink-0" />
+    <div style="--i:4" class="hero-in w-full max-w-xl">
+      <p id="guest-selector-label" class="text-white font-semibold text-base lg:text-lg mb-3">{selectorLabel}</p>
+      <div class="grid grid-cols-3 gap-2.5" role="group" aria-labelledby="guest-selector-label">
+        {options.map((option) => (
+          <a
+            href={option.href}
+            target="_blank"
+            rel="noopener"
+            data-airbnb-cta
+            data-config-id={option.configId}
+            class="press bg-ayaba-terra text-white hover:bg-ayaba-terra/90 rounded-md px-2 py-3 min-h-[52px] flex flex-col items-center justify-center text-center shadow-lg transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-white"
+          >
+            <span class="font-heading font-bold text-xl lg:text-2xl leading-tight">{option.count}</span>
+            <span class="text-[13px] lg:text-sm leading-tight">{guestsWord}</span>
+            <span class="text-white/85 text-xs lg:text-[13px] mt-1">{option.price}</span>
+          </a>
+        ))}
+      </div>
+      <p class="flex items-start gap-2 text-white/70 text-xs lg:text-sm mt-3">
+        <LineIcon name="shield" class="w-4 h-4 text-ayaba-gold shrink-0 mt-0.5" />
         {microTrust}
       </p>
     </div>

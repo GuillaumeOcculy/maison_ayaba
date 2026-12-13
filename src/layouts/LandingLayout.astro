@@ -22,6 +22,8 @@ interface Props {
 
 const { locale, title, description, canonical, ctaText, ctaHref, ogImage = '/og-image.jpg', alternates = [] } = Astro.props;
 const ga4Id = import.meta.env.GA4_MEASUREMENT_ID;
+// Une ancre (#logements) reste sur la page : pas de nouvel onglet, pas d'événement « Lead ».
+const ctaIsAnchor = ctaHref.startsWith('#');
 const footerRights = locale === 'fr' ? '© 2026 Maison Ayaba. Tous droits réservés.' : '© 2026 Maison Ayaba. All rights reserved.';
 const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjrossè, Cotonou, Benin';
 ---
@@ -97,9 +99,7 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
         <span class="font-heading text-ayaba-terra text-lg lg:text-xl font-bold select-none">Maison Ayaba</span>
         <a
           href={ctaHref}
-          target="_blank"
-          rel="noopener"
-          data-airbnb-cta
+          {...(ctaIsAnchor ? {} : { target: '_blank', rel: 'noopener', 'data-airbnb-cta': '' })}
           class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 px-4 py-2 rounded-md font-semibold text-[13px] lg:text-sm transition-colors press min-h-[40px] inline-flex items-center focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
         >
           {ctaText}

@@ -87,4 +87,4 @@ End your trip with a **maquis dinner** — a local open-air restaurant serving g
 
 Three days gives you a rich introduction to Cotonou and southern Benin. Many of my guests at [Maison Ayaba](/en/#logements) extend their stay once they realize how much there is to discover.
 
-[Book your stay in Cotonou →](/en/book/)
+[Book your stay in Cotonou →](/en/#logements)

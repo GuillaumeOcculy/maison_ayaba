@@ -11,7 +11,7 @@ faqItems:
   - question: "Quelle est la meilleure app de VTC à Cotonou ?"
     answer: "Gozem est l'application la plus utilisée à Cotonou. Elle fonctionne comme Uber avec tarif affiché à l'avance et paiement via l'app. Téléchargez-la avant votre arrivée."
   - question: "Comment aller de l'aéroport de Cotonou à Fidjrossè ?"
-    answer: "L'aéroport Cadjehoun est à environ 20 minutes de Fidjrossè. Comptez 3 000 à 5 000 FCFA en Gozem (5 à 8€). Votre hôte peut aussi organiser un transfert."
+    answer: "L'aéroport Cadjehoun est à environ 10 minutes de Fidjrossè en voiture. Comptez 3 000 à 5 000 FCFA en Gozem (5 à 8€). Votre hôte peut aussi organiser un transfert."
 ---
 
 Se déplacer à Cotonou, c'est une aventure en soi. Pas de métro, pas de bus structuré — mais un système de transport qui fonctionne, une fois qu'on a compris les codes. Voici tout ce que vous devez savoir pour vous déplacer sereinement.
@@ -75,7 +75,7 @@ C'est un luxe accessible qui change complètement l'expérience — surtout pour
 
 ## Depuis l'aéroport de Cotonou
 
-L'aéroport international Cadjehoun est situé **en plein centre-ville** — un avantage rare. Fidjrossè est à environ **20 minutes** de l'aéroport (hors heures de pointe).
+L'aéroport international Cadjehoun est situé **en plein centre-ville** — un avantage rare. Fidjrossè est à environ **10 minutes** de l'aéroport (hors heures de pointe).
 
 **Vos options à l'arrivée :**
 
@@ -89,6 +89,6 @@ L'aéroport international Cadjehoun est situé **en plein centre-ville** — un 
 
 ## Votre base à Fidjrossè
 
-L'avantage de loger à [Fidjrossè](/fr/fidjrosse-cotonou/), c'est la position centrale : proche de la plage, des restaurants, des commerces, et à 20 minutes de l'aéroport. La plupart de vos déplacements quotidiens se feront en zem pour quelques centaines de FCFA.
+L'avantage de loger à [Fidjrossè](/fr/fidjrosse-cotonou/), c'est la position centrale : proche de la plage, des restaurants, des commerces, et à 10 minutes de l'aéroport. La plupart de vos déplacements quotidiens se feront en zem pour quelques centaines de FCFA.
 
 Et pour les excursions plus lointaines, votre hôte à [Maison Ayaba](/#logements) peut organiser un chauffeur privé en un message WhatsApp. De quoi explorer le Bénin en toute tranquillité.

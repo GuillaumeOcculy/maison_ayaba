@@ -1,16 +1,38 @@
 ---
+import { Image } from 'astro:assets';
 import { t, type Locale } from '../../i18n/utils';
 import { apartments } from '../../data/apartments';
 import LineIcon from '../ui/LineIcon.astro';
 import Eyebrow from '../home/Eyebrow.astro';
 import { homeContent } from '../../data/homeContent';
 import { whatsappNumber } from '../../data/siteConfig';
+import chambre1 from '../../assets/images/apartments/chambre1.png';
+import chambre2 from '../../assets/images/apartments/chambre2.png';
+import chambre3 from '../../assets/images/apartments/chambre3.png';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+
+// Prix par personne au prix de départ, groupe complet : « soit 20 € par personne à quatre ».
+const guestWords: Record<Locale, Record<number, string>> = {
+  fr: { 2: 'deux', 4: 'quatre', 6: 'six' },
+  en: { 2: 'two', 4: 'four', 6: 'six' },
+};
+const perPerson = (index: number) => {
+  const { pricePerNight, capacity } = apartments[index];
+  const exact = pricePerNight.min / capacity;
+  const amount = Math.ceil(exact);
+  const rounded = !Number.isInteger(exact);
+  const guests = guestWords[locale][capacity] ?? String(capacity);
+  return locale === 'fr'
+    ? `soit ${rounded ? 'moins de ' : ''}${amount} € par personne à ${guests}`
+    : `that is ${rounded ? 'under ' : ''}€${amount} per person for ${guests}`;
+};
+const photoAlt = (n: number) =>
+  locale === 'fr' ? `Chambre ${n} de l'appartement Wabi-Sabi` : `Bedroom ${n} of the Wabi-Sabi apartment`;
 
 const cards = [
   {
@@ -19,6 +41,9 @@ const cards = [
     surface: t(locale, 'home.card1Surface'),
     useCase: t(locale, 'home.card1UseCase'),
     price: locale === 'fr' ? '60 €' : '€60',
+    perPerson: perPerson(0),
+    photo: chambre1,
+    photoAlt: photoAlt(1),
     airbnbUrl: apartments[0].airbnbUrl,
     configId: '1ch',
     popular: false,
@@ -31,9 +56,14 @@ const cards = [
     surface: t(locale, 'home.card2Surface'),
     useCase: t(locale, 'home.card2UseCase'),
     price: locale === 'fr' ? '80 €' : '€80',
+    perPerson: perPerson(1),
+    photo: chambre2,
+    photoAlt: photoAlt(2),
     airbnbUrl: apartments[1].airbnbUrl,
     configId: '2ch',
     popular: true,
+    // Label Airbnb : présent sur l'annonce 2 chambres au relevé du 2026-12-13. À revérifier à la main.
+    guestFavorite: true,
     badge: t(locale, 'home.card2Badge'),
     badgeColor: 'bg-ayaba-gold',
   },
@@ -43,10 +73,12 @@ const cards = [
     surface: t(locale, 'home.card3Surface'),
     useCase: t(locale, 'home.card3UseCase'),
     price: locale === 'fr' ? '100 €' : '€100',
+    perPerson: perPerson(2),
+    photo: chambre3,
+    photoAlt: photoAlt(3),
     airbnbUrl: apartments[2].airbnbUrl,
     configId: '3ch',
     popular: false,
-    guestFavorite: true,
     badge: t(locale, 'home.card3Badge'),
     badgeColor: 'bg-ayaba-success',
   },
@@ -81,6 +113,10 @@ const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(loca
             </span>
           )}
 
+          <div class="-mx-6 -mt-8 mb-1 overflow-hidden rounded-t-[9px]">
+            <Image src={card.photo} alt={card.photoAlt} widths={[420, 840]} sizes="(min-width: 768px) 380px, 100vw" class="w-full aspect-[16/10] object-cover" loading="lazy" />
+          </div>
+
           <h3 class="font-heading text-[22px] font-bold">{card.name}</h3>
           <p class="flex flex-wrap gap-x-4 gap-y-1.5 text-ayaba-muted text-[13px]">
             <span>{card.capacity}</span>
@@ -105,6 +141,7 @@ const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(loca
           <div class="mt-auto pt-4 border-t border-[#E6DCCD] flex flex-col gap-3.5">
             <p class="text-ayaba-muted text-[13px]">
               {t(locale, 'home.cardFrom')} <span class="font-heading text-ayaba-terra text-[30px] font-bold">{card.price}</span> /{t(locale, 'home.cardPerNight')}, {t(locale, 'home.cardPriceNote')}
+              <span class="block text-ayaba-dark font-medium mt-0.5">{card.perPerson}</span>
             </p>
             <a
               href={card.airbnbUrl}

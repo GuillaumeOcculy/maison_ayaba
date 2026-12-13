@@ -63,12 +63,11 @@ Cotonou has a nightlife, especially on weekends. Restaurants, bars, and maquis (
 
 ## Your Accommodation Matters
 
-Safety starts with your choice of accommodation. At [Maison Ayaba](/en/#logements), we've invested in features that guarantee your complete peace of mind:
+Safety starts with your choice of accommodation. At [Maison Ayaba](/en/#logements), everything is designed for your peace of mind:
 
 - **Smart lock** — code access, no key to lose
-- **Ring camera** at the entrance — see who's at the door before opening
 - **Residential neighborhood** — Fidjrossè Jacquot, calm and well-lit
-- **Automatic inverter** — even during power outages, your apartment stays powered (lights, WiFi, AC)
-- **An available host** — reachable at any time to guide or help you
+- **Inverter dedicated to the WiFi** — even during power outages, you stay reachable (the lights and AC stop for the duration of the outage)
+- **An available team** — reachable at any time, day or night, to guide or help you
 
 Traveling to Cotonou means discovering a warm, vibrant, and fundamentally welcoming city. With the right precautions and the right accommodation, your stay will be a memorable experience — for all the right reasons.

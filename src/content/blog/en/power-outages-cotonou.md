@@ -9,9 +9,9 @@ faqItems:
   - question: "How frequent are power outages in Cotonou?"
     answer: "Power cuts happen regularly in Cotonou, sometimes daily. They can last from a few minutes to several hours depending on the season and grid load. Dry season (November to March) tends to see more outages."
   - question: "What is an automatic inverter and why does it matter?"
-    answer: "An automatic inverter is a battery-backed system that kicks in instantly when the grid drops. Unlike a generator, there's zero delay and zero noise. Your lights, AC, WiFi, and appliances keep running as if nothing happened."
+    answer: "An inverter is a battery-backed system that kicks in instantly when the grid drops. Unlike a generator, there's no delay and no noise for the devices it powers. Not every inverter covers the whole home: always ask which devices stay on."
   - question: "Can I work remotely from Cotonou despite power outages?"
-    answer: "Yes, if your accommodation has an automatic inverter. At Maison Ayaba, the inverter covers the entire apartment — WiFi, AC, lights, and Ethernet all stay on during outages, so you can work without interruption."
+    answer: "Yes, if your connection is backed up. At Maison Ayaba, a dedicated inverter keeps the WiFi on during outages, so you can keep working. The air conditioning and the lights stop for the duration of the outage."
 ---
 
 If there's one thing that catches first-time visitors to Cotonou off guard, it's the power situation. **Electricity in Benin is not as reliable as what you're used to in Europe or North America.** But once you understand how it works and how to prepare, it becomes a minor inconvenience rather than a trip-ruining problem.
@@ -50,9 +50,9 @@ Unfortunately common in budget accommodations. When the power goes, everything g
 Better than nothing, but far from ideal. Generators are **loud**, take **several minutes to start**, produce **fumes**, and often only power part of the building. Many hosts turn them off at night to avoid noise complaints.
 
 ### 3. Automatic inverter (onduleur)
-This is the gold standard. An inverter is a battery-backed system that switches on **instantly** — within milliseconds — when the grid drops. No noise, no fumes, no delay. Your AC, WiFi, lights, and appliances keep running as if nothing happened. You often won't even notice the outage.
+This is the gold standard. An inverter is a battery-backed system that switches on **instantly** when the grid drops. No noise, no fumes, no delay. What it keeps running depends on its size: some cover a whole home, many cover the essentials, such as the WiFi.
 
-**This is the single most important thing to ask about when booking accommodation in Cotonou.** If the host can't confirm an automatic inverter, think carefully before booking.
+**This is the single most important thing to ask about when booking accommodation in Cotonou.** Ask the host exactly what stays on during a power cut. If they can't answer, think carefully before booking.
 
 ## Questions to Ask Before Booking
 
@@ -67,15 +67,15 @@ These aren't luxury questions — they're essential comfort questions in a tropi
 
 ## How We Handle It at Maison Ayaba
 
-When I set up [Maison Ayaba](/en/#logements), the inverter system was one of my biggest investments. Here's what we have:
+When I set up [Maison Ayaba](/en/#logements), staying connected during outages was a priority. Here's what we have:
 
-- **Automatic inverter** covering the entire 167 square meter apartment
-- **AC in every room** stays on during outages
-- **High-speed WiFi + Ethernet** — both powered by the inverter
-- **Seamless switchover** — the transition is instant, you won't notice a thing
+- **A dedicated inverter for the WiFi** — your connection stays on during outages
+- **A repeater that covers every room** — the signal reaches the farthest bedroom
+- **Power banks in every bedroom** — to keep your phones charged
+- **What stops** — the air conditioning and the lights, for the duration of the outage
 
-I've had guests tell me they didn't realize there had been a 3-hour outage until I mentioned it the next day. That's exactly the experience I want to provide.
+I'd rather tell you things as they are: an outage here doesn't cut you off from the world, but you will notice it.
 
 Power outages are part of life in Cotonou, but they don't have to be part of your vacation experience. The right accommodation makes all the difference.
 
-[Check availability at Maison Ayaba →](/en/book/)
+[See formats and prices at Maison Ayaba →](/en/#logements)

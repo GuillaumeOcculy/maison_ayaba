@@ -1,4 +1,8 @@
 ---
+import SuperhostBadge from '../ui/SuperhostBadge.astro';
+import { t, type Locale } from '../../i18n/utils';
+import { whatsappNumber } from '../../data/siteConfig';
+
 interface Props {
   title: string;
   subtitle: string;
@@ -8,9 +12,14 @@ interface Props {
 }
 
 const { title, subtitle, ctaText, ctaHref, isExternal = false } = Astro.props;
+const locale: Locale = Astro.url.pathname.startsWith('/en') ? 'en' : 'fr';
+const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(locale, 'social.whatsappMessage'))}`;
+const waLabel = locale === 'fr' ? 'Une question ? WhatsApp' : 'A question? WhatsApp';
 ---
 <section class="bg-ayaba-cream py-20">
   <div class="max-w-2xl mx-auto px-6 text-center">
+    <div class="flex justify-center mb-6"><SuperhostBadge locale={locale} tone="onLight" /></div>
+
     <h2 class="font-heading text-ayaba-dark text-[28px] lg:text-[32px] font-bold mb-3">
       {title}
     </h2>
@@ -19,12 +28,22 @@ const { title, subtitle, ctaText, ctaHref, isExternal = false } = Astro.props;
       {subtitle}
     </p>
 
-    <a
-      href={ctaHref}
-      class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 rounded-md px-10 py-4 font-body font-semibold text-base transition-colors min-h-[44px] inline-flex items-center focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
-      {...isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
-    >
-      {ctaText}
-    </a>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a
+        href={ctaHref}
+        class="bg-ayaba-terra text-white hover:bg-ayaba-terra/90 rounded-md px-10 py-4 font-body font-semibold text-base transition-colors min-h-[44px] inline-flex items-center focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
+        {...isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+      >
+        {ctaText}
+      </a>
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="border border-ayaba-dark text-ayaba-dark hover:bg-ayaba-dark hover:text-ayaba-cream rounded-md px-6 py-4 font-body font-semibold text-base transition-colors min-h-[44px] inline-flex items-center focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
+      >
+        {waLabel}
+      </a>
+    </div>
   </div>
 </section>

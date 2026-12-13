@@ -11,7 +11,7 @@ faqItems:
   - question: "How far is Fidjrosse from the beach?"
     answer: "Fidjrosse is about a 10-minute walk from the Atlantic coast. You can reach the beach on foot without needing transport."
   - question: "How far is Fidjrosse from Cotonou airport?"
-    answer: "Cotonou's Cadjehoun airport is about 20 minutes from Fidjrosse by car or Gozem, depending on traffic. It's one of the closest residential neighborhoods to the airport."
+    answer: "Cotonou's Cadjehoun airport is about 10 minutes from Fidjrosse by car or Gozem, depending on traffic. It's one of the closest residential neighborhoods to the airport."
 ---
 
 When people ask me where to stay in Cotonou, my answer is always the same: **Fidjrosse**. Not because that's where Maison Ayaba is located — I chose to set up here precisely because it's the best neighborhood for visitors. Here's why.
@@ -21,7 +21,7 @@ When people ask me where to stay in Cotonou, my answer is always the same: **Fid
 Fidjrosse sits in the southwestern part of Cotonou, between the city center and the ocean. This position gives you the best of both worlds:
 
 - **10 minutes on foot** to the Atlantic beach
-- **20 minutes** from Cadjehoun international airport
+- **10 minutes** from Cadjehoun international airport
 - **15 minutes** from the city center (Dantokpa market, business district)
 - Easy access to the main road toward **Ouidah** for day trips
 
