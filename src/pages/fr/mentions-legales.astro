@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegalNotice from '../../components/sections/LegalNotice.astro';
+import { legalUrls } from '../../data/legal';
+---
+<BaseLayout
+  locale="fr"
+  title="Mentions légales | Maison Ayaba"
+  description="Éditeur, hébergeur et coordonnées du site Maison Ayaba, location d'appartement à Cotonou."
+  alternateUrls={legalUrls}
+>
+  <LegalNotice locale="fr" />
+</BaseLayout>

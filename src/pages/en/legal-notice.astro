@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegalNotice from '../../components/sections/LegalNotice.astro';
+import { legalUrls } from '../../data/legal';
+---
+<BaseLayout
+  locale="en"
+  title="Legal notice | Maison Ayaba"
+  description="Publisher, host and contact details for the Maison Ayaba website, apartment rental in Cotonou."
+  alternateUrls={legalUrls}
+>
+  <LegalNotice locale="en" />
+</BaseLayout>
