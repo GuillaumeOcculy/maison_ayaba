@@ -1,0 +1,113 @@
+---
+import { company, host, siteMaker } from '../../data/legal';
+import { t, type Locale } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const fr = locale === 'fr';
+
+interface Row {
+  label: string;
+  value: string;
+  href?: string;
+}
+
+const sections: { title: string; rows: Row[] }[] = [
+  {
+    title: fr ? 'Éditeur du site' : 'Site publisher',
+    rows: [
+      { label: fr ? 'Société' : 'Company', value: company.name },
+      { label: fr ? 'Marque' : 'Brand', value: 'Maison Ayaba' },
+      {
+        label: fr ? 'Forme juridique' : 'Legal form',
+        value: fr ? 'Société à responsabilité limitée (SARL)' : 'Limited liability company (SARL) under Beninese law',
+      },
+      { label: 'Capital', value: fr ? '100 000 FCFA' : 'XOF 100,000' },
+      { label: fr ? 'Siège social' : 'Registered office', value: fr ? 'Cotonou, Bénin' : 'Cotonou, Benin' },
+      { label: fr ? 'Registre du commerce (RCCM)' : 'Trade register (RCCM)', value: company.rccm },
+      { label: fr ? 'Identifiant fiscal (IFU)' : 'Tax ID (IFU)', value: company.ifu },
+      { label: 'E-mail', value: company.email, href: `mailto:${company.email}` },
+      {
+        label: fr ? 'Directeur de la publication' : 'Publication director',
+        value: fr ? `${company.manager}, gérant` : `${company.manager}, managing director`,
+      },
+    ],
+  },
+  {
+    title: fr ? 'Hébergement' : 'Hosting',
+    rows: [
+      { label: fr ? 'Hébergeur' : 'Host', value: host.name, href: host.url },
+      { label: fr ? 'Adresse' : 'Address', value: `${host.address}, ${fr ? 'États-Unis' : 'United States'}` },
+      { label: 'E-mail', value: host.email, href: `mailto:${host.email}` },
+    ],
+  },
+  {
+    title: fr ? 'Conception du site' : 'Site design and development',
+    rows: [{ label: fr ? 'Réalisation' : 'Made by', value: siteMaker.name, href: siteMaker.url }],
+  },
+];
+
+const texts = fr
+  ? [
+      {
+        title: 'Réservations et prix',
+        body: 'Les réservations proposées sur ce site se font sur Airbnb, qui encaisse le paiement selon ses propres conditions. Les prix affichés ici sont indicatifs : ils varient selon les dates, et les frais Airbnb s’y ajoutent. Le prix total est affiché sur Airbnb avant le paiement.',
+      },
+      {
+        title: 'Propriété intellectuelle',
+        body: 'Les textes, les photos, le logo et le nom Maison Ayaba ne peuvent pas être reproduits sans notre accord écrit. Airbnb et les autres marques citées appartiennent à leurs propriétaires.',
+      },
+    ]
+  : [
+      {
+        title: 'Bookings and prices',
+        body: 'Bookings offered on this site are made on Airbnb, which collects payment under its own terms. Prices shown here are indicative: they vary with your dates, and Airbnb fees are added. The full price is shown on Airbnb before you pay.',
+      },
+      {
+        title: 'Intellectual property',
+        body: 'The texts, photos, logo and Maison Ayaba name may not be reproduced without our written consent. Airbnb and other brands mentioned belong to their respective owners.',
+      },
+    ];
+---
+<section class="bg-white pt-16 pb-10 lg:pt-20 lg:pb-12">
+  <div class="max-w-[800px] mx-auto px-6">
+    <h1 class="font-heading text-ayaba-dark text-[32px] lg:text-[40px] font-bold">
+      {t(locale, 'footer.legalNotice')}
+    </h1>
+  </div>
+</section>
+
+<section class="bg-ayaba-cream py-12 lg:py-16">
+  <div class="max-w-[800px] mx-auto px-6 space-y-12">
+    {sections.map((section) => (
+      <div>
+        <h2 class="font-heading text-ayaba-dark text-[22px] lg:text-[26px] font-bold mb-4">{section.title}</h2>
+        <dl class="border-t border-ayaba-dark/10">
+          {section.rows.map((row) => (
+            <div class="grid sm:grid-cols-[240px_1fr] gap-x-6 gap-y-1 py-3 border-b border-ayaba-dark/10 text-sm lg:text-base">
+              <dt class="text-ayaba-muted">{row.label}</dt>
+              <dd class="text-ayaba-dark break-words">
+                {row.href ? (
+                  <a
+                    href={row.href}
+                    {...(row.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                    class="text-ayaba-terra underline underline-offset-4 hover:text-ayaba-dark transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
+                  >{row.value}</a>
+                ) : row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+    {texts.map((text) => (
+      <div>
+        <h2 class="font-heading text-ayaba-dark text-[22px] lg:text-[26px] font-bold mb-3">{text.title}</h2>
+        <p class="text-ayaba-dark text-sm lg:text-base leading-relaxed">{text.body}</p>
+      </div>
+    ))}
+  </div>
+</section>

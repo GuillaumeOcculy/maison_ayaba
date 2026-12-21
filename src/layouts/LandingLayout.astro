@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import type { Locale } from '../i18n/utils';
+import { t, type Locale } from '../i18n/utils';
+import { legalUrls } from '../data/legal';
 import RevealHead from '../components/motion/RevealHead.astro';
 import RevealObserver from '../components/motion/RevealObserver.astro';
 
@@ -117,6 +118,12 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
         <p class="font-heading text-white text-base">Maison Ayaba</p>
         <p>{footerLocation}</p>
         <p>{footerRights}</p>
+        <a
+          href={legalUrls[locale]}
+          class="inline-flex items-center min-h-[44px] underline underline-offset-4 hover:text-white transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
+        >
+          {t(locale, 'footer.legalNotice')}
+        </a>
       </div>
     </footer>
 

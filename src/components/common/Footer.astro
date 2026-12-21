@@ -2,6 +2,7 @@
 import { t, type Locale } from '../../i18n/utils';
 import { getNavigation } from '../../data/navigation';
 import { whatsappNumber } from '../../data/siteConfig';
+import { legalUrls } from '../../data/legal';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
@@ -61,6 +62,12 @@ const copyright = t(locale, 'site.copyright').replace('{year}', String(year));
       </div>
       <div class="border-t border-ayaba-muted/30 pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <p class="text-sm text-ayaba-muted">{copyright}</p>
+        <a
+          href={legalUrls[locale]}
+          class="text-sm text-ayaba-cream/70 hover:text-ayaba-gold transition-colors underline-offset-4 min-h-[44px] flex items-center focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
+        >
+          {t(locale, 'footer.legalNotice')}
+        </a>
         <address class="text-sm text-ayaba-muted not-italic">
           {t(locale, 'footer.location')}
         </address>
