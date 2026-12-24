@@ -10,7 +10,8 @@ export const siteDescription: Record<Locale, string> = {
 export const defaultLocale = DEFAULT_LOCALE;
 export const locales = LOCALES;
 
-export const baseUrl = import.meta.env.SITE || 'https://maison-ayaba.com';
+// Avec « www » : c'est l'adresse où le site s'ouvre (l'autre y renvoie). Google doit voir la même partout.
+export const baseUrl = import.meta.env.SITE || 'https://www.maison-ayaba.com';
 
 // Updated 2026-03-15: changed from 33618666612 to new business line
 export const whatsappNumber = '33666419693';

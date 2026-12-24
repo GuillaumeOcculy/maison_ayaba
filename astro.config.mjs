@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: import.meta.env.SITE || 'https://maison-ayaba.com',
+  site: import.meta.env.SITE || 'https://www.maison-ayaba.com',
   trailingSlash: 'always',
   integrations: [
     sitemap({

@@ -5,6 +5,7 @@
  * 2. une voiture suit la ligne dorée jusqu'à Maison Ayaba ;
  * 3. un petit personnage marche jusqu'à la plage, où un parasol s'ouvre : on le retrouve allongé sur le transat.
  * Bouton « Revoir le trajet » pour la rejouer.
+ * Surprises au clic : salle de sport, restaurants, pharmacie, commerces (scripts/carteSurprises.ts), avion et mer (ici).
  * Sans JavaScript ou avec les animations réduites, le plan s'affiche dans son état final.
  */
 import type { Locale } from '../../i18n/utils';
@@ -48,8 +49,8 @@ const t = {
 }[locale];
 
 const d = {
-  fr: { aria: "Plan schématique du quartier : Wabi-Sabi est à 10 minutes en voiture de l'aéroport et à 10 minutes à pied de la plage. Ayi, un peu plus au nord dans le même quartier, est à 5 minutes en voiture de la plage.", ayi: 'plage à 5 min en voiture' },
-  en: { aria: 'Schematic map of the neighborhood: Wabi-Sabi is a 10-minute drive from the airport and a 10-minute walk from the beach. Ayi, a little further north in the same neighborhood, is a 5-minute drive from the beach.', ayi: 'beach: 5-min drive' },
+  fr: { aria: "Plan schématique du quartier : Wabi-Sabi est à 10 minutes en voiture de l'aéroport et à 10 minutes à pied de la plage. Ayi, un peu plus au nord dans le même quartier, est à 5 minutes en voiture de la plage.", ayi: 'plage à 5 min en voiture', dispo: 'Disponible à partir|de février 2027' },
+  en: { aria: 'Schematic map of the neighborhood: Wabi-Sabi is a 10-minute drive from the airport and a 10-minute walk from the beach. Ayi, a little further north in the same neighborhood, is a 5-minute drive from the beach.', ayi: 'beach: 5-min drive', dispo: 'Available from|February 2027' },
 }[locale];
 if (deux) { t.home = 'Wabi-Sabi'; t.aria = d.aria; }
 
@@ -136,35 +137,54 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
 
 
       {/* Aéroport (à l'est) : piste de bas-gauche vers haut-droite */}
+      <g data-lieu="avion" class="qmap-lieu">
+      <rect x="446" y="222" width="154" height="96" fill="transparent" />
       <g transform="rotate(-10 530 284)">
         <rect x="450" y="272" width="160" height="24" rx="3" fill="#FAF7F2" fill-opacity="0.1" />
         <path d="M462 284 H600" stroke="#FAF7F2" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="9 7" />
       </g>
       <text x="548" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="20" fill="#FAF7F2">{t.airport}</text>
+      </g>
 
 
       {/* Pharmacie (croix verte), bien au-dessus de Maison Ayaba */}
+      <g data-lieu="pharmacie" class="qmap-lieu">
+      <rect x="212" y="68" width="124" height="38" fill="transparent" />
       <g transform="translate(230 86)">
         <circle r="9" fill="#FAF7F2" fill-opacity="0.9" />
         <path d="M-2 -6 H2 V-2 H6 V2 H2 V6 H-2 V2 H-6 V-2 H-2 Z" fill="#3E8E4A" />
       </g>
       <text x="244" y="92" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">{t.pharmacy}</text>
+      </g>
 
       {/* Commerces : au-dessus de la salle de sport, et parmi les restaurants en dessous */}
+      <g data-lieu="commerce1" class="qmap-lieu">
+      <rect x="44" y="56" width="112" height="64" fill="transparent" />
       <circle cx="100" cy="100" r="6" fill="#FAF7F2" fill-opacity="0.6" />
       <text x="100" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">{t.shop}</text>
+      </g>
+      <g data-lieu="commerce2" class="qmap-lieu">
+      <rect x="16" y="234" width="116" height="46" fill="transparent" />
       <circle cx="119" cy="257" r="6" fill="#FAF7F2" fill-opacity="0.6" />
       <text x="106" y="263" text-anchor="end" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">{t.shop}</text>
+      </g>
 
       {/* Salle de sport */}
+      <g data-lieu="sport" class="qmap-lieu">
+      <rect x="32" y="140" width="136" height="64" fill="transparent" />
       <circle cx="100" cy="186" r="6" fill="#FAF7F2" fill-opacity="0.6" />
       <text x="100" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">{t.gym}</text>
+      </g>
 
       {/* Restaurants */}
+      <g data-lieu="resto" class="qmap-lieu">
+      <rect x="30" y="284" width="126" height="52" fill="transparent" />
+      <g fill="transparent"><circle cx="112" cy="240" r="11" /><circle cx="127" cy="274" r="11" /><circle cx="196" cy="292" r="15" /></g>
       <g fill="#C8A45C" fill-opacity="0.8">
         <circle cx="112" cy="240" r="5" /><circle cx="127" cy="274" r="5" /><circle cx="108" cy="290" r="5" /><circle cx="196" cy="292" r="5" />
       </g>
       <text x="92" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">{t.food}</text>
+      </g>
 
       {/* Trajet en voiture */}
       <path d={drivePath} fill="none" stroke="#C8A45C" stroke-opacity="0.18" stroke-width="5" stroke-linecap="round" />
@@ -234,7 +254,8 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
 
       {/* Ayi, au-dessus de la pharmacie (position donnée par Guillaume le 24/12/2026) */}
       {deux && (
-        <g class="qmap-ayi" style="transform-origin: 230px 44px">
+        <g class="qmap-ayi qmap-lieu" data-lieu="ayi" data-lignes={d.dispo} style="transform-origin: 230px 44px">
+          <rect x="204" y="12" width="216" height="55" fill="transparent" />
           <g transform="translate(230 42) scale(1.05)">
             <path d="M-17 -3 L-20 -12 L-14.5 -7.5 L-10 -18 L-5 -9.5 L0 -24 L5 -9.5 L10 -18 L14.5 -7.5 L20 -12 L17 -3 Z" fill="#BE4A2F" stroke="#F3E6CC" stroke-width="1.4" stroke-linejoin="round" />
             <rect x="-17" y="-4" width="34" height="7" fill="#C8A45C" stroke="#F3E6CC" />
@@ -271,9 +292,12 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
       <g data-plane-shadow transform="translate(505 288) rotate(259) scale(2.2)">
         <path d={planeShape} fill="#000" fill-opacity="0.28" />
       </g>
-      <g data-plane transform="translate(505 288) rotate(259) scale(2.2)">
+      <g data-plane data-lieu="avion" class="qmap-lieu" transform="translate(505 288) rotate(259) scale(2.2)">
         <path d={planeShape} fill="#C8A45C" stroke="#2C1810" stroke-width="0.6" />
       </g>
+
+      {/* Bulle des surprises, remplie par le script */}
+      <g data-bulle></g>
     </svg>
     <div class="qmap-cloud" aria-hidden="true"></div>
   </div>
@@ -293,6 +317,11 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
   /* --drive et --walk vont de 0 à 1 (pilotés par la séquence). Valeur par défaut 1 : plan complet. */
   .qmap { --drive: 1; --walk: 1; }
   .qmap:not(.is-playing) .qmap-ocean { cursor: pointer; }
+  .qmap [data-bulle] { cursor: pointer; }
+  .qmap:not(.is-playing) .qmap-lieu { cursor: pointer; }
+  .qmap-lieu { -webkit-tap-highlight-color: transparent; }
+  .qmap-lieu text { transition: fill-opacity 150ms ease; }
+  @media (hover: hover) { .qmap:not(.is-playing) .qmap-lieu:hover text { fill-opacity: 1; } }
   /* Ombre d'un nuage : calque HTML (mouvement délégué à la carte graphique), en pause quand le plan n'est pas visible.
      Mêmes forme et trajet que l'ancien nuage SVG, convertis en pourcentages du plan (viewBox 600 × 460). */
   .qmap { position: relative; }
@@ -310,6 +339,8 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
     transform: translate(-95.24%, 182.93%);
     animation: qmap-cloud 34s linear infinite;
   }
+  .qmap-cloud { transition: opacity 200ms ease; }
+  .qmap:has([data-bulle] > *) .qmap-cloud { opacity: 0; }
   .qmap-cloud.is-paused { animation-play-state: paused; }
   @keyframes qmap-cloud {
     from { transform: translate(-95.24%, 182.93%); }
@@ -357,6 +388,8 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
 </style>
 
 <script>
+  import { jouerScene } from '../../scripts/carteSurprises';
+
   // Séquence (en millisecondes depuis le départ) : atterrissage, voiture, marche.
   // L'avion descend à vitesse régulière, touche la piste puis freine jusqu'à l'arrêt (sans à-coup de vitesse).
   const PLANE = { start: 0, touch: 1300, stop: 2800 };
@@ -377,8 +410,22 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
   });
 
   document.querySelectorAll<HTMLElement>('[data-qmap]').forEach((map) => {
-    if (reduce) return; // état final affiché tel quel
     const svg = map.querySelector('svg')!;
+    const lounger = svg.querySelector<SVGGElement>('.qmap-lounger')!;
+    const bulle = svg.querySelector<SVGGElement>('[data-bulle]')!;
+
+    // Le vacancier ne peut être qu'à un endroit : dans une bulle, sur sa vague ou sur son transat.
+    let rappeler = () => {};
+    const visiter = (lieu: string) => {
+      rappeler();
+      const lignes = svg.querySelector<SVGGElement>(`[data-lieu="${lieu}"]`)!.dataset.lignes?.split('|');
+      if (!lignes) lounger.style.opacity = '0'; // une annonce écrite : il reste sur son transat
+      rappeler = jouerScene(bulle, lieu, svg.clientWidth, reduce, () => { lounger.style.opacity = '1'; rappeler = () => {}; }, lignes);
+    };
+    bulle.addEventListener('click', () => rappeler()); // toucher la bulle la referme
+    const surLieu = (action: (lieu: string) => void) =>
+      svg.querySelectorAll<SVGGElement>('[data-lieu]').forEach((g) => g.addEventListener('click', () => action(g.dataset.lieu!)));
+    if (reduce) { surLieu((lieu) => { if (lieu !== 'avion') visiter(lieu); }); return; } // état final affiché tel quel
     const plane = svg.querySelector<SVGGElement>('[data-plane]')!;
     const shadow = svg.querySelector<SVGGElement>('[data-plane-shadow]')!;
     const car = svg.querySelector<SVGGElement>('[data-car]')!;
@@ -423,6 +470,7 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
     };
 
     let raf = 0;
+    let vol = 0; // décollage en cours
     let t0 = 0;
     const frame = (now: number) => {
       const ms = now - t0;
@@ -451,6 +499,8 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
 
     const play = () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(vol);
+      rappeler();
       map.classList.add('is-playing');
       home.classList.remove('is-reached');
       beach.classList.remove('is-reached');
@@ -501,12 +551,13 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
     // le vacancier quitte son transat pour une vague.
     const ocean = svg.querySelector<SVGPathElement>('[data-ocean]')!;
     const surfer = svg.querySelector<SVGGElement>('[data-surfer]')!;
-    const lounger = svg.querySelector<SVGGElement>('.qmap-lounger')!;
     let surfing = false;
     const surf = () => {
       // Il ne peut surfer qu'une fois arrivé sur la plage : pas pendant l'avion, la voiture ou la marche.
-      if (surfing || map.classList.contains('is-playing')) return;
+      if (surfing || map.classList.contains('is-playing') || bulle.hasChildNodes()) return;
       surfing = true;
+      let vague = 0;
+      rappeler = () => { cancelAnimationFrame(vague); surfer.style.opacity = '0'; lounger.style.opacity = '1'; surfing = false; rappeler = () => {}; };
       lounger.style.opacity = '0';
       surfer.style.opacity = '1';
       const start = performance.now();
@@ -516,12 +567,45 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
         const y = 432 + Math.sin(k * Math.PI * 4) * 4;
         const tilt = Math.sin(k * Math.PI * 4 + 1) * 7;
         surfer.setAttribute('transform', `translate(${x} ${y}) rotate(${tilt}) scale(1.6)`);
-        if (k < 1) requestAnimationFrame(ride);
-        else { surfer.style.opacity = '0'; lounger.style.opacity = '1'; surfing = false; }
+        if (k < 1) vague = requestAnimationFrame(ride);
+        else rappeler();
       };
-      requestAnimationFrame(ride);
+      vague = requestAnimationFrame(ride);
     };
     ocean.addEventListener('pointerenter', surf);
     ocean.addEventListener('click', surf);
+
+    // Clic sur l'aéroport : l'avion prend son élan, s'envole au-dessus du quartier et quitte la carte à l'ouest.
+    // Un instant plus tard, il revient se poser comme au début.
+    const ENVOL = 4200, RETOUR = 5200;
+    let enVol = false;
+    const decoller = () => {
+      if (enVol) return;
+      enVol = true;
+      const start = performance.now();
+      const voler = (now: number) => {
+        const ms = now - start;
+        if (ms < ENVOL) {
+          const k = Math.pow(clamp(ms / ENVOL), 1.8);
+          const u = 1 - k;
+          const x = u * u * 505 + 2 * u * k * 330 + k * k * -130;
+          const y = u * u * 288 + 2 * u * k * 322 + k * k * 120;
+          const cap = (Math.atan2(u * 34 + k * -202, u * -175 + k * -460) * 180) / Math.PI + 90;
+          const alt = easeInOut(clamp((k - 0.06) / 0.75));
+          plane.setAttribute('transform', `translate(${x} ${y - alt * 34}) rotate(${cap}) scale(${lerp(2.2, 4.6, alt)})`);
+          shadow.setAttribute('transform', `translate(${x + alt * 26} ${y + alt * 30}) rotate(${cap}) scale(2.2)`);
+          shadow.style.opacity = String(lerp(1, 0.45, alt));
+        } else placePlane(Math.max(0, ms - RETOUR));
+        if (ms < RETOUR + PLANE.stop) vol = requestAnimationFrame(voler);
+        else enVol = false;
+      };
+      vol = requestAnimationFrame(voler);
+    };
+    surLieu((lieu) => {
+      if (map.classList.contains('is-playing')) return; // rien tant que le vacancier n'est pas arrivé sur la plage
+      if (lieu === 'avion') decoller();
+      else visiter(lieu);
+    });
+    replay.addEventListener('click', () => { enVol = false; });
   });
 </script>
