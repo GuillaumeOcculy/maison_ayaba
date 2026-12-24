@@ -1,9 +1,10 @@
 /**
- * Helpers de tracking analytics (Meta Pixel + GA4).
+ * Helpers de tracking analytics (Meta Pixel + GA4 ; PostHog a son propre fichier, posthog.ts).
  * Tout est défensif : si fbq / gtag ne sont pas chargés, on ne fait rien.
  */
 
 import { sendMeta } from './meta-capi';
+import { capturer } from './posthog';
 
 declare const gtag: ((...args: unknown[]) => void) | undefined;
 
@@ -67,4 +68,5 @@ export function trackOnce(key: string, metaEvent: string, gaEvent: string, param
   if (w.__ayabaFired[key]) return;
   w.__ayabaFired[key] = true;
   track(metaEvent, gaEvent, { ...params, page: window.location.pathname });
+  capturer(gaEvent, params);
 }

@@ -17,6 +17,7 @@
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.2.1",
     "astro": "^6.0.4",
+    "posthog-js": "^1.467.12",
     "sharp": "^0.33.5",
     "tailwindcss": "^4.2.1"
   }

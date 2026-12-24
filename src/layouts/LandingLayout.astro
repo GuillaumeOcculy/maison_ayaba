@@ -131,6 +131,7 @@ const footerLocation = locale === 'fr' ? 'Fidjrossè, Cotonou, Bénin' : 'Fidjro
 
     {/* Clics Airbnb → Meta Lead, clics WhatsApp → Meta Contact (pixel + CAPI, dédupliqués) + GA4 */}
     <script>
+      import '../scripts/posthog';
       import { trackStandard } from '../scripts/analytics';
       document.addEventListener('click', (e) => {
         const link = (e.target as HTMLElement | null)?.closest('[data-airbnb-cta]');
