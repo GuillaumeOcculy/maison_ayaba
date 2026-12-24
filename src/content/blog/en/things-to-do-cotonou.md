@@ -1,13 +1,13 @@
 ---
 title: "Things to Do in Cotonou: A 3-Day Itinerary"
-description: "What to see and do in Cotonou in 3 days: markets, beaches, Ouidah, local food, nightlife. A practical itinerary from a local host."
+description: "What to see and do in Cotonou in 3 days: beaches, art, Ouidah, local food, nightlife. A practical itinerary from a local host."
 pubDate: 2026-03-28
 author: "Guillaume"
 tags: ["things to do", "cotonou", "itinerary", "benin", "tourism"]
 alternateSlug: "que-faire-cotonou"
 faqItems:
   - question: "What are the must-see attractions in Cotonou?"
-    answer: "Dantokpa market (largest open-air market in West Africa), the Fondation Zinsou contemporary art museum, Fidjrosse beach, and a day trip to Ouidah for the Route des Esclaves and the Door of No Return."
+    answer: "The Amazon Statue, the Fondation Zinsou contemporary art museum, Fidjrosse beach, and a day trip to Ouidah for the Route des Esclaves and the Door of No Return."
   - question: "Is 3 days enough to visit Cotonou?"
     answer: "Three days is a good starting point to see the highlights of Cotonou and take a day trip to Ouidah. If you want to explore further (Ganvie, Porto-Novo, Abomey), plan 5 to 7 days."
   - question: "What is the best time of year to visit Cotonou?"
@@ -20,19 +20,18 @@ Here's how I recommend spending 3 days in Cotonou, based on what my guests have 
 
 ## Day 1: Discover Cotonou
 
-### Morning: Dantokpa Market
+### Morning: The Amazon Statue
 
-Start with **Dantokpa**, the largest open-air market in West Africa. It's overwhelming, colorful, loud, and absolutely unforgettable. You'll find everything here — fabrics, spices, voodoo ingredients, fresh produce, electronics, and handcrafted goods.
+Start with the **Amazon Statue**, Cotonou's most iconic monument. It honors the women warriors of the Kingdom of Dahomey. Take your time to walk around it, then stroll along the esplanade.
 
 **Tips:**
-- Go early (before 9 AM) to avoid the worst of the heat
+- Go early to avoid the worst of the heat
 - Leave valuables at the apartment and carry only the cash you need
-- A local guide or your host's driver can help you navigate — it's genuinely huge
-- Bargaining is expected and part of the experience
+- A local guide can help you discover the city — ask your host for a recommendation
 
 ### Afternoon: Fondation Zinsou and City Walk
 
-After lunch, visit the **Fondation Zinsou**, one of the best contemporary art spaces in West Africa. Free entry, beautifully curated exhibitions showcasing African artists. It's a calm counterpoint to the intensity of Dantokpa.
+After lunch, visit the **Fondation Zinsou**, one of the best contemporary art spaces in West Africa. Free entry, beautifully curated exhibitions showcasing African artists. It's a calm counterpoint to the energy of the city.
 
 From there, walk through the neighborhoods of **Haie Vive** and **Les Cocotiers** — tree-lined streets, colonial architecture, and a good sense of how Cotonou's middle class lives.
 

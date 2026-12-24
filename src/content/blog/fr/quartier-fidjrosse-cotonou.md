@@ -18,7 +18,7 @@ Quand on ne connaît pas Cotonou, choisir son quartier peut sembler anodin. Pour
 
 ## Un quartier résidentiel, vivant mais pas chaotique
 
-Cotonou est une ville intense. Le centre-ville — autour de Dantokpa, Ganhi, Akpakpa — vibre d'une énergie constante : circulation dense, klaxons, marchés débordants. C'est fascinant à visiter, mais épuisant pour y dormir.
+Cotonou est une ville intense. Le centre-ville — autour de Ganhi et d'Akpakpa — vibre d'une énergie constante : circulation dense, klaxons, marchés débordants. C'est fascinant à visiter, mais épuisant pour y dormir.
 
 Fidjrossè offre **le bon équilibre**. C'est un quartier résidentiel, avec des rues plus larges, une circulation plus fluide, et une ambiance nettement plus calme. Mais ce n'est pas un quartier mort : vous trouverez des restaurants, des commerces, des supermarchés et une vie de quartier bien présente.
 
@@ -58,7 +58,6 @@ Pour une analyse plus complète de la sécurité à Cotonou, consultez notre [gu
 
 Depuis Fidjrossè, vous accédez facilement à tout Cotonou :
 
-- **Marché Dantokpa** — 20 minutes en voiture
 - **Fondation Zinsou** (art contemporain) — 15 minutes
 - **Place de l'Étoile Rouge** — 15 minutes
 - **Marina** et centre-ville — 20 minutes

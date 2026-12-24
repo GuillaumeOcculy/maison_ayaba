@@ -1,13 +1,13 @@
 ---
 title: "Que faire à Cotonou en 3 jours : itinéraire complet"
-description: "Itinéraire jour par jour pour découvrir Cotonou en 3 jours : marchés, plage, art, Ganvié et cuisine locale. Conseils pratiques inclus."
+description: "Itinéraire jour par jour pour découvrir Cotonou en 3 jours : plage, art, Ganvié et cuisine locale. Conseils pratiques inclus."
 pubDate: 2026-03-28
 author: "Guillaume"
 tags: ["cotonou", "itinéraire", "tourisme", "activités", "bénin"]
 alternateSlug: "things-to-do-cotonou"
 faqItems:
   - question: "Que peut-on visiter à Cotonou en 3 jours ?"
-    answer: "En 3 jours, vous pouvez découvrir le marché Dantokpa, la Fondation Zinsou, la Place de l'Étoile Rouge, la plage de Fidjrossè, et faire l'excursion incontournable à Ganvié, la cité lacustre. Ajoutez la cuisine locale et la vie nocturne pour un programme complet."
+    answer: "En 3 jours, vous pouvez découvrir la statue de l'Amazone, la Fondation Zinsou, la Place de l'Étoile Rouge, la plage de Fidjrossè, et faire l'excursion incontournable à Ganvié, la cité lacustre. Ajoutez la cuisine locale et la vie nocturne pour un programme complet."
   - question: "Combien coûte une excursion à Ganvié depuis Cotonou ?"
     answer: "L'excursion à Ganvié coûte environ 5 000 à 10 000 FCFA (8 à 15€) par personne pour la pirogue, plus 1 000 FCFA de droit d'entrée. Comptez une demi-journée. Un chauffeur privé pour le trajet aller-retour depuis Cotonou coûte environ 15 000 FCFA."
   - question: "Quel est le meilleur moyen de se déplacer à Cotonou pour faire du tourisme ?"
@@ -18,15 +18,15 @@ Trois jours à Cotonou, c'est le format idéal pour un premier séjour. Assez po
 
 ## Jour 1 : Immersion dans le Cotonou authentique
 
-### Le matin — Marché Dantokpa
+### Le matin — La statue de l'Amazone
 
-Commencez par le **marché Dantokpa**, le plus grand marché à ciel ouvert d'Afrique de l'Ouest. C'est un choc sensoriel garanti : couleurs, odeurs, sons, agitation — tout est multiplié par dix. On y trouve absolument tout : tissus wax, épices, gris-gris vodoun, poissons séchés, produits artisanaux.
+Commencez par la **statue de l'Amazone**, le monument emblématique de Cotonou. Elle rend hommage aux guerrières du royaume du Dahomey. Prenez le temps d'en faire le tour, puis marchez un peu sur l'esplanade.
 
-**Conseil** : allez-y le matin (avant 11h), gardez vos affaires proches, et n'hésitez pas à négocier. Un guide local peut être utile pour la première visite — demandez-moi, je peux vous recommander quelqu'un de confiance.
+**Conseil** : allez-y tôt le matin, avant la chaleur. Un guide local peut être utile pour découvrir la ville — demandez-moi, je peux vous recommander quelqu'un de confiance.
 
 ### Le midi — Déjeuner local
 
-Après le marché, offrez-vous votre premier vrai repas béninois. Cherchez un **maquis** (restaurant de rue) et commandez un poisson grillé avec de l'atassi (riz aux haricots rouges) et une sauce piment. Budget : 1 500 à 3 000 FCFA (2 à 5 €). C'est simple, généreux et délicieux.
+Après la visite, offrez-vous votre premier vrai repas béninois. Cherchez un **maquis** (restaurant de rue) et commandez un poisson grillé avec de l'atassi (riz aux haricots rouges) et une sauce piment. Budget : 1 500 à 3 000 FCFA (2 à 5 €). C'est simple, généreux et délicieux.
 
 ### L'après-midi — Plage et détente
 
@@ -64,9 +64,9 @@ L'excursion dure environ 2 à 3 heures. Le prix de la pirogue se négocie (compt
 
 De retour à Cotonou, consacrez l'après-midi aux souvenirs. Les meilleurs achats :
 
-- **Tissus wax** — au marché Dantokpa ou dans les boutiques du centre
+- **Tissus wax** — dans les boutiques du centre
 - **Statuettes et masques** — art vodoun, sculptures en bronze
-- **Beurre de karité** — pur, directement du marché
+- **Beurre de karité** — pur, acheté sur un marché de quartier
 - **Café et cacao béninois** — à ramener pour les proches
 
 ### Le soir — Dernier dîner

@@ -61,7 +61,7 @@ The atmosphere is relaxed and social. On weekends, many maquis have live music. 
 
 ### The Market
 
-For the most adventurous food experience, eat at the market. Small stalls inside and around **Dantokpa** serve everything from akassa (fermented corn dough) to tchoukoutou (local millet beer). Point at what looks good, sit on a bench, and dig in. Meals cost 300 to 1,000 FCFA.
+For the most adventurous food experience, eat at a neighborhood market. Small stalls serve everything from akassa (fermented corn dough) to tchoukoutou (local millet beer). Point at what looks good, sit on a bench, and dig in. Meals cost 300 to 1,000 FCFA.
 
 ### Restaurants
 
