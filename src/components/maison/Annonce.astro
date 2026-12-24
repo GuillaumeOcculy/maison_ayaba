@@ -1,7 +1,7 @@
 ---
 /** Page des publicités : « Le rideau » avec la promesse de la pub, sans menu ni lien qui fait quitter la page. */
 import type { Locale } from '../../i18n/utils';
-import { M, configIds, prix, waAyi, waQuestion } from '../../data/maison';
+import { M, configIds, prix, prevenirAyi, waQuestion } from '../../data/maison';
 import { annonce, photoVersion, type Version } from '../../data/annonce';
 import { apartments } from '../../data/apartments';
 import { reviews } from '../../data/reviews';
@@ -27,7 +27,7 @@ const signature = v.avis && [v.avis.auteur, origine ?? (locale === 'fr' ? 'avis 
         <div class="nbs">{apartments.map((x, i) => <a href={x.airbnbUrl} target="_blank" rel="noopener noreferrer" data-airbnb-cta data-config-id={configIds[i]}><b>{a.formats[i][0]}</b><span>{a.formats[i][1]}</span><small>{a.formats[i][2]}</small><span class="prix" set:html={prix(i, locale)} /><span class="sr">{a.nouvelOnglet}</span></a>)}</div>
         <p class="me">{a.mention}</p></div></div></div>
   <div class="pa"><Photo nom="ayi-repas-haut" alt={`Ayi, ${m.home.bascule.ayi.photos[0]}`} sizes="(max-width:1023px) 100vw, 50vw" tot />
-    <div class="dd"><span class="nom">Ayi</span><p>{a.ayi}</p><span class="li"><a class="b bl" href={waAyi[locale]} target="_blank" rel="noopener noreferrer">{m.barre.ayi[2]}</a><span class="prix" set:html={m.fevrier} /></span></div></div>
+    <div class="dd"><span class="nom">Ayi</span><p>{a.ayi}</p><span class="li"><a class="b bl" href={prevenirAyi[locale]}>{m.barre.ayi[2]}</a><span class="prix" set:html={m.fevrier} /></span></div></div>
 </div>
 
 <section class="atouts f-nuit" aria-label={a.faitsAria}><ul class="w">{a.faits.map(([i, t, d]) => <li><Icone nom={i} /><span><b>{t}</b>{d}</span></li>)}</ul></section>

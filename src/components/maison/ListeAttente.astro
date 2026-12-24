@@ -1,0 +1,62 @@
+---
+/**
+ * Formulaire « Me prévenir de l'ouverture d'Ayi » : nom, puis WhatsApp ou e-mail.
+ *
+ * Les questions et les réponses sont chez Tally (compte de Guillaume, tally.so), un formulaire par
+ * langue. Pour changer une question : dans Tally, puis « Publish ». Rien à modifier ici.
+ *
+ * ATTENTION : vercel.json n'autorise que les sites de sa liste (Content-Security-Policy). Sans
+ * tally.so dans script-src et frame-src, le formulaire reste vide en ligne alors qu'il marche en local.
+ *
+ * POUR CONTINUER : quand Ayi sera réservable (février 2027), retirer ce composant de
+ * Appartement.astro et remettre les liens Airbnb, puis écrire aux inscrits.
+ */
+import { formulaireAyi } from '../../data/maison';
+import type { Locale } from '../../i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const id = formulaireAyi[locale];
+const fr = locale === 'fr';
+const lien = `https://tally.so/r/${id}`;
+---
+<div class="attente" data-formulaire={id}>
+  <iframe title={fr ? "Être prévenu de l'ouverture d'Ayi" : 'Be told when Ayi opens'}></iframe>
+  {/* Montré seulement si le formulaire ne se charge pas (bloqueur de publicité, réseau faible). */}
+  <p class="secours" hidden><a class="lien" href={lien} target="_blank" rel="noopener noreferrer">{fr ? 'Ouvrir le formulaire' : 'Open the form'}</a></p>
+  <noscript><a class="lien" href={lien}>{fr ? 'Ouvrir le formulaire' : 'Open the form'}</a></noscript>
+</div>
+<script>
+  import { trackOnce } from '../../scripts/analytics';
+  import { lireProvenance } from '../../scripts/provenance';
+
+  const bloc = document.querySelector<HTMLElement>('.attente');
+  const cadre = bloc?.querySelector('iframe');
+
+  function charger(): void {
+    if (!bloc || !cadre) return;
+    // Champs cachés du formulaire : d'où vient la personne. Les noms doivent être les mêmes dans Tally.
+    const reglages = new URLSearchParams({ alignLeft: '1', hideTitle: '1', transparentBackground: '1', dynamicHeight: '1', ...lireProvenance() });
+    cadre.dataset.tallySrc = `https://tally.so/embed/${bloc.dataset.formulaire}?${reglages}`;
+
+    // Le script de Tally charge le cadre, puis ajuste sa hauteur quand un champ apparaît.
+    const script = document.createElement('script');
+    script.src = 'https://tally.so/widgets/embed.js';
+    script.onload = () => (window as unknown as { Tally?: { loadEmbeds(): void } }).Tally?.loadEmbeds();
+    script.onerror = () => { cadre.hidden = true; bloc.querySelector<HTMLElement>('.secours')!.hidden = false; };
+    document.head.append(script);
+  }
+
+  if (bloc && cadre) {
+    // Chargé seulement quand on s'en approche : la page d'Ayi reste rapide à ouvrir.
+    if ('IntersectionObserver' in window) {
+      const o = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); charger(); } }, { rootMargin: '600px' });
+      o.observe(bloc);
+    } else charger();
+
+    // Tally prévient la page quand le formulaire est envoyé. On compte l'inscription, sans jamais
+    // transmettre le nom, le numéro ni l'e-mail aux outils de mesure.
+    window.addEventListener('message', (e) => {
+      if (e.origin === 'https://tally.so' && typeof e.data === 'string' && e.data.includes('Tally.FormSubmitted')) trackOnce('inscription-ayi', 'InscriptionAyi', 'inscription_ayi');
+    });
+  }
+</script>
