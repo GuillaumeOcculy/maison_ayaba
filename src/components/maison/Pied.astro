@@ -1,0 +1,12 @@
+---
+import { t, type Locale } from '../../i18n/utils';
+import { M, urls, waQuestion } from '../../data/maison';
+interface Props { locale: Locale; alternate: string }
+const { locale, alternate } = Astro.props;
+const m = M[locale], u = urls[locale], autre = locale === 'fr' ? 'en' : 'fr';
+---
+<footer class="pied"><div class="w"><div><div class="logo">Maison Ayaba</div><p>{m.pied.slogan}</p></div>
+<div><a href={u.wabi}>Wabi-Sabi</a><a href={u.ayi}>Ayi</a><a href={u.univers}>{m.nav.univers}</a></div>
+<div><a href={u.quartier}>{m.pied.quartier}</a><a href={u.hote}>{m.pied.hote}</a><a href={u.blog}>Blog</a><a href={u.faq}>{m.pied.faq}</a></div>
+<div><a href={waQuestion[locale]} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://instagram.com/maisonayaba" target="_blank" rel="noopener noreferrer">Instagram</a><a href={alternate} lang={autre} hreflang={autre}>{m.nav.langueLong}</a></div>
+<div class="bas"><span>{t(locale, 'site.copyright', { year: new Date().getFullYear() })}</span><a href={u.legal}>{m.pied.legal}</a></div></div></footer>

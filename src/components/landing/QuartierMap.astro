@@ -9,8 +9,12 @@
  */
 import type { Locale } from '../../i18n/utils';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props {
+  locale: Locale;
+  /** Affiche les deux appartements (Wabi-Sabi et Ayi) au lieu du seul repère « Maison Ayaba ». */
+  deux?: boolean;
+}
+const { locale, deux = false } = Astro.props;
 
 const t = {
   fr: {
@@ -42,6 +46,12 @@ const t = {
     replay: 'Replay the journey',
   },
 }[locale];
+
+const d = {
+  fr: { aria: "Plan schématique du quartier : Wabi-Sabi est à 10 minutes en voiture de l'aéroport et à 10 minutes à pied de la plage. Ayi, un peu plus au nord dans le même quartier, est à 25 minutes à pied de la plage.", ayi: 'plage à 25 min à pied' },
+  en: { aria: 'Schematic map of the neighborhood: Wabi-Sabi is a 10-minute drive from the airport and a 10-minute walk from the beach. Ayi, a little further north in the same neighborhood, is a 25-minute walk from the beach.', ayi: 'beach: 25-min walk' },
+}[locale];
+if (deux) { t.home = 'Wabi-Sabi'; t.aria = d.aria; }
 
 // Positions validées par Guillaume : aéroport à l'est, salle de sport au nord-ouest, restaurants à l'ouest de l'appartement.
 // La plage reste proche de la maison (10 min à pied) : on garde ce plan plutôt qu'un plan « à l'échelle ».
@@ -220,7 +230,22 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
           <path d="M-10.5 22 V13 a10.5 10.5 0 0 1 21 0 V22" fill="none" stroke="#C8A45C" stroke-width="0.8" />
         </g>
       </g>
-      <text x="230" y="224" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="16" fill="#FAF7F2">{t.home}</text>
+      <text x="230" y="224" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size={deux ? 19 : 16} fill="#FAF7F2">{t.home}</text>
+
+      {/* Ayi, au-dessus de la pharmacie (position donnée par Guillaume le 24/12/2026) */}
+      {deux && (
+        <g class="qmap-ayi" style="transform-origin: 230px 44px">
+          <g transform="translate(230 42) scale(1.05)">
+            <path d="M-17 -3 L-20 -12 L-14.5 -7.5 L-10 -18 L-5 -9.5 L0 -24 L5 -9.5 L10 -18 L14.5 -7.5 L20 -12 L17 -3 Z" fill="#BE4A2F" stroke="#F3E6CC" stroke-width="1.4" stroke-linejoin="round" />
+            <rect x="-17" y="-4" width="34" height="7" fill="#C8A45C" stroke="#F3E6CC" />
+            <path d="M-8 -0.5 L-4 -3 L0 -0.5 L4 -3 L8 -0.5" fill="none" stroke="#3A2219" stroke-width="0.9" />
+            <rect x="-14" y="3" width="28" height="19" fill="#C8A45C" stroke="#F3E6CC" />
+            <path d="M-6.5 22 V13.5 a6.5 6.5 0 0 1 13 0 V22 Z" fill="#3A2219" stroke="#F3E6CC" />
+          </g>
+          <text x="260" y="41" font-family="Playfair Display, serif" font-weight="700" font-size="19" fill="#FAF7F2">Ayi</text>
+          <text x="260" y="59" font-family="Inter, sans-serif" font-size="14.5" fill="#E9D3A4">{d.ayi}</text>
+        </g>
+      )}
 
       {/* Personnage qui marche (masqué à l'état final : il est allongé sur le transat) */}
       <g data-walker transform="translate(207 342) scale(1.8)" style="opacity: 0; transition: opacity 250ms ease">
@@ -253,9 +278,9 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
     <div class="qmap-cloud" aria-hidden="true"></div>
   </div>
   </div>
-  <figcaption class="flex items-center justify-between gap-4 text-xs text-ayaba-cream/50 mt-2.5">
+  <figcaption class="qmap-cap flex items-center justify-between gap-4 text-xs text-ayaba-cream/50 mt-2.5">
     <span>{t.caption}</span>
-    <button type="button" data-qmap-replay hidden class="press inline-flex items-center gap-1.5 text-ayaba-gold font-semibold min-h-[36px] cursor-pointer">
+    <button type="button" data-qmap-replay hidden class="qmap-re press inline-flex items-center gap-1.5 text-ayaba-gold font-semibold min-h-[36px] cursor-pointer">
       <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" /></svg>
       {t.replay}
     </button>
@@ -263,6 +288,8 @@ const planeShape = 'M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5
 </figure>
 
 <style>
+  .qmap-ayi { transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), opacity .25s; }
+  .qmap.is-playing .qmap-ayi { transform: scale(.2); opacity: 0; }
   /* --drive et --walk vont de 0 à 1 (pilotés par la séquence). Valeur par défaut 1 : plan complet. */
   .qmap { --drive: 1; --walk: 1; }
   .qmap:not(.is-playing) .qmap-ocean { cursor: pointer; }

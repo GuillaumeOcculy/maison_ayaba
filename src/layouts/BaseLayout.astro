@@ -6,6 +6,7 @@ import Header from '../components/common/Header.astro';
 import Footer from '../components/common/Footer.astro';
 import StickyMobileCta from '../components/ui/StickyMobileCta.astro';
 import WhatsAppButton from '../components/ui/WhatsAppButton.astro';
+import Mesure from '../components/seo/Mesure.astro';
 import MetaTags from '../components/seo/MetaTags.astro';
 import type { Locale } from '../i18n/utils';
 import { t } from '../i18n/utils';
@@ -17,11 +18,12 @@ interface Props {
   ogImage?: string;
   hideHeader?: boolean;
   alternateUrls?: Partial<Record<Locale, string>>;
+  /** Page montrée hors du site public (anciennes versions) : non référencée, sans statistiques. */
+  horsSite?: boolean;
 }
 
-const { locale, title, description, ogImage, hideHeader, alternateUrls } = Astro.props;
+const { locale, title, description, ogImage, hideHeader, alternateUrls, horsSite } = Astro.props;
 const skipText = t(locale, 'accessibility.skipToContent');
-const ga4Id = import.meta.env.GA4_MEASUREMENT_ID;
 ---
 <!DOCTYPE html>
 <html lang={locale} class="scroll-smooth">
@@ -40,39 +42,7 @@ const ga4Id = import.meta.env.GA4_MEASUREMENT_ID;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet" />
     <MetaTags title={title} description={description} locale={locale} currentPath={Astro.url.pathname} ogImage={ogImage} alternateUrls={alternateUrls} />
-    <!-- Meta Pixel Code -->
-    <script is:inline>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1277691234446313');
-      fbq('track', 'PageView');
-      if (['/', '/fr/', '/en/'].includes(window.location.pathname)) {
-        fbq('track', 'ViewContent');
-      }
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1277691234446313&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
-    {ga4Id && (
-      <Fragment>
-        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
-        <script is:inline define:vars={{ ga4Id }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', ga4Id);
-        </script>
-        <!-- GA4 Conversions: Admin → Events → Mark "airbnb_click" as conversion.
-             Event params: config (1ch/2ch/3ch), page (pathname). -->
-      </Fragment>
-    )}
+    {horsSite ? <meta name="robots" content="noindex" /> : <Mesure />}
     <slot name="head" />
     <RevealHead />
   </head>

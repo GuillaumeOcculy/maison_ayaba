@@ -1,0 +1,12 @@
+---
+import MaisonLayout from '../../layouts/MaisonLayout.astro';
+import Appartement from '../../components/maison/Appartement.astro';
+import { M, urls } from '../../data/maison';
+
+const locale = 'fr' as const;
+const adresses = { fr: urls.fr.wabi, en: urls.en.wabi };
+const a = M[locale].appart.wabi;
+---
+<MaisonLayout locale={locale} title={a.titre} description={a.description} adresses={adresses} classe="p-appart" barre={{ textes: M[locale].barre.wabi, href: '#reserver' }}>
+  <Appartement locale={locale} alternate={adresses.en} bien="wabi" />
+</MaisonLayout>

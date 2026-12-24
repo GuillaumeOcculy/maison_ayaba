@@ -1,0 +1,11 @@
+---
+import type { Locale } from '../../i18n/utils';
+import { M, urls } from '../../data/maison';
+interface Props { locale: Locale; alternate: string; accueil?: boolean }
+const { locale, alternate, accueil = false } = Astro.props;
+const n = M[locale].nav, u = urls[locale], h = accueil ? '' : u.home, autre = locale === 'fr' ? 'en' : 'fr';
+const liens = [[u.wabi, n.wabi], [u.ayi, n.ayi], [`${h}#quartier`, n.quartier], [u.univers, n.univers], [`${h}#avis`, n.avis], [`${h}#faq`, n.faq]];
+---
+<header class="tete"><div class="w"><a class="logo" href={u.home}>Maison Ayaba</a>
+<nav aria-label={n.aria}>{liens.map(([a, t]) => <a href={a}>{t}</a>)}<a href={alternate} lang={autre} hreflang={autre} aria-label={n.langueLong}>{n.langue}</a><a class="b" href={`${h}#logements`}>{n.reserver}</a></nav>
+<details class="menu"><summary>{n.menu}</summary><div>{liens.map(([a, t]) => <a href={a}>{t}</a>)}<a href={alternate} lang={autre} hreflang={autre}>{n.langueLong}</a></div></details></div></header>

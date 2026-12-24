@@ -1,0 +1,40 @@
+---
+/** L'accueil tel qu'il était avec un seul appartement, gardé pour comparaison dans /propositions/. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeHero from '../../components/home/HomeHero.astro';
+import HomeTrustBar from '../../components/home/HomeTrustBar.astro';
+import LogementCards from '../../components/sections/LogementCards.astro';
+import HomeGallery from '../../components/home/HomeGallery.astro';
+import HomeQuote from '../../components/home/HomeQuote.astro';
+import HomeKwabo from '../../components/home/HomeKwabo.astro';
+import HomeQuartier from '../../components/home/HomeQuartier.astro';
+import HomeReviews from '../../components/home/HomeReviews.astro';
+import HomeFaq from '../../components/home/HomeFaq.astro';
+import HomeFinalCta from '../../components/home/HomeFinalCta.astro';
+import PhotoLightbox from '../../components/ui/PhotoLightbox.astro';
+import { t } from '../../i18n/utils';
+
+const locale = 'fr' as const;
+---
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'home.metaTitle')}
+  description={t(locale, 'home.metaDescription')}
+  hideHeader={true}
+  horsSite
+  alternateUrls={{ fr: '/', en: '/en/' }}
+>
+  <link slot="head" rel="stylesheet" href="/propositions/barre.css" />
+  <script is:inline src="/propositions/barre.js"></script>
+  <HomeHero locale={locale} />
+  <HomeTrustBar locale={locale} />
+  <LogementCards locale={locale} />
+  <HomeQuote locale={locale} />
+  <HomeGallery locale={locale} />
+  <HomeKwabo locale={locale} journey />
+  <HomeQuartier locale={locale} visual="map" />
+  <HomeReviews locale={locale} />
+  <HomeFaq locale={locale} />
+  <HomeFinalCta locale={locale} />
+  <PhotoLightbox />
+</BaseLayout>

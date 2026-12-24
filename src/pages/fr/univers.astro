@@ -1,0 +1,12 @@
+---
+import MaisonLayout from '../../layouts/MaisonLayout.astro';
+import Univers from '../../components/maison/Univers.astro';
+import { M, urls } from '../../data/maison';
+
+const locale = 'fr' as const;
+const adresses = { fr: urls.fr.univers, en: urls.en.univers };
+const x = M[locale].univers;
+---
+<MaisonLayout locale={locale} title={x.titre} description={x.description} adresses={adresses}>
+  <Univers locale={locale} alternate={adresses.en} />
+</MaisonLayout>

@@ -1,41 +1,17 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HomeHero from '../components/home/HomeHero.astro';
-import HomeTrustBar from '../components/home/HomeTrustBar.astro';
-import LogementCards from '../components/sections/LogementCards.astro';
-import HomeGallery from '../components/home/HomeGallery.astro';
-import HomeQuote from '../components/home/HomeQuote.astro';
-import HomeKwabo from '../components/home/HomeKwabo.astro';
-import HomeQuartier from '../components/home/HomeQuartier.astro';
-import HomeReviews from '../components/home/HomeReviews.astro';
-import HomeFaq from '../components/home/HomeFaq.astro';
-import HomeFinalCta from '../components/home/HomeFinalCta.astro';
-import PhotoLightbox from '../components/ui/PhotoLightbox.astro';
+import MaisonLayout from '../layouts/MaisonLayout.astro';
+import Accueil from '../components/maison/Accueil.astro';
 import SchemaOrg from '../components/seo/SchemaOrg.astro';
-import { t } from '../i18n/utils';
+import { M, metaTitreAccueil } from '../data/maison';
 
 const locale = 'fr' as const;
+const adresses = { fr: '/', en: '/en/' };
 ---
-<BaseLayout
-  locale={locale}
-  title={t(locale, 'home.metaTitle')}
-  description={t(locale, 'home.metaDescription')}
-  hideHeader={true}
->
+<MaisonLayout locale={locale} title={metaTitreAccueil(locale)} description={M[locale].home.description} adresses={adresses} barre={{ textes: M[locale].barre.accueil, href: '#choisir' }}>
   <Fragment slot="head">
     <SchemaOrg type="LodgingBusiness" locale={locale} />
     <SchemaOrg type="WebSite" locale={locale} />
     <SchemaOrg type="SiteNavigationElement" locale={locale} />
   </Fragment>
-  <HomeHero locale={locale} />
-  <HomeTrustBar locale={locale} />
-  <LogementCards locale={locale} />
-  <HomeQuote locale={locale} />
-  <HomeGallery locale={locale} />
-  <HomeKwabo locale={locale} journey />
-  <HomeQuartier locale={locale} visual="map" />
-  <HomeReviews locale={locale} />
-  <HomeFaq locale={locale} />
-  <HomeFinalCta locale={locale} />
-  <PhotoLightbox />
-</BaseLayout>
+  <Accueil locale={locale} alternate={adresses.en} />
+</MaisonLayout>
