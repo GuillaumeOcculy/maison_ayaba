@@ -17,6 +17,8 @@ const { locale, version } = Astro.props;
 const m = M[locale], a = annonce[locale], v = a.versions[version];
 const origine = v.avis && reviews.find((r) => r.author === v.avis!.auteur)?.origin?.[locale];
 const signature = v.avis && [v.avis.auteur, origine ?? (locale === 'fr' ? 'avis Airbnb' : 'Airbnb review')].join(', ');
+// Ayi en grand : la salle à manger et non le salon, car c'est là qu'on voit le mur rouge terre qui le distingue
+// de Wabi-Sabi. La photo est en hauteur, comme le panneau : une photo en largeur y serait coupée.
 ---
 <div class="h an">
   <div class="pw"><Photo nom={photoVersion[version]} alt={v.alt} sizes="(max-width:1023px) 160vh, 66vw" tot />
@@ -24,7 +26,7 @@ const signature = v.avis && [v.avis.auteur, origine ?? (locale === 'fr' ? 'avis 
       <div class="ch in" style="--i:3"><p class="qui"><span class="nom">Wabi-Sabi</span>{a.combien}</p>
         <div class="nbs">{apartments.map((x, i) => <a href={x.airbnbUrl} target="_blank" rel="noopener noreferrer" data-airbnb-cta data-config-id={configIds[i]}><b>{a.formats[i][0]}</b><span>{a.formats[i][1]}</span><small>{a.formats[i][2]}</small><span class="prix" set:html={prix(i, locale)} /><span class="sr">{a.nouvelOnglet}</span></a>)}</div>
         <p class="me">{a.mention}</p></div></div></div>
-  <div class="pa"><Photo nom="ayi-salon2" alt={`Ayi, ${m.visite.pieces[0].nom.toLowerCase()}`} sizes="(max-width:1023px) 100vw, 50vw" tot />
+  <div class="pa"><Photo nom="ayi-repas-haut" alt={`Ayi, ${m.home.bascule.ayi.photos[0]}`} sizes="(max-width:1023px) 100vw, 50vw" tot />
     <div class="dd"><span class="nom">Ayi</span><p>{a.ayi}</p><span class="li"><a class="b bl" href={waAyi[locale]} target="_blank" rel="noopener noreferrer">{m.barre.ayi[2]}</a><span class="prix" set:html={m.fevrier} /></span></div></div>
 </div>
 

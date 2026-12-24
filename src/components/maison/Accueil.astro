@@ -1,10 +1,11 @@
 ---
-/** Accueil « Le rideau » : les deux appartements côte à côte, choisi par Guillaume le 24/12/2026. */
+/** Accueil : le haut de page est dans Bascule.astro, le reste est une suite de sections. */
 import type { Locale } from '../../i18n/utils';
-import { M, urls, prix, waQuestion } from '../../data/maison';
+import { M, urls, waQuestion } from '../../data/maison';
 import Photo from './Photo.astro';
-import Tete from './Tete.astro';
+import Bascule from './Bascule.astro';
 import Formats from './sections/Formats.astro';
+import Comparer from './sections/Comparer.astro';
 import Quartier from './sections/Quartier.astro';
 import Visite from './sections/Visite.astro';
 import Kwabo from './sections/Kwabo.astro';
@@ -13,19 +14,19 @@ interface Props { locale: Locale; alternate: string }
 const { locale, alternate } = Astro.props;
 const m = M[locale], u = urls[locale];
 ---
-<div class="h r"><Tete locale={locale} alternate={alternate} accueil /><div class="ti"><h1 class="in" set:html={m.home.h1} /></div><div class="du" id="choisir">
-<a href={u.wabi}><Photo nom="wabi-salon3" alt={`Wabi-Sabi, ${m.visite.pieces[0].nom.toLowerCase()}`} sizes="(max-width:767px) 100vw, 62vw" tot /><div class="in2"><span class="nom">Wabi-Sabi</span><p>{m.home.wabi}</p><span class="li"><span class="b">{m.voir}</span><span class="prix" set:html={prix(0, locale, true)} /></span></div></a>
-<a href={u.ayi}><Photo nom="ayi-salon2" alt={`Ayi, ${m.visite.pieces[0].nom.toLowerCase()}`} sizes="(max-width:767px) 100vw, 62vw" tot /><div class="in2"><span class="nom">Ayi</span><p>{m.home.ayi}</p><span class="li"><span class="b bl">{m.decouvrir}</span><span class="prix" set:html={m.fevrier} /></span></div></a></div></div>
+<Bascule locale={locale} alternate={alternate} />
 
 <Formats locale={locale} />
 
-<Quartier locale={locale} />
+<Comparer locale={locale} />
 
 <Visite locale={locale} />
 
 <Kwabo locale={locale} />
 
 <Avis locale={locale} />
+
+<Quartier locale={locale} />
 
 <section class="s f-blanc" id="faq"><div class="w faq"><h2>{m.faq.titre}</h2><div>{m.faq.liste.map(([q, r], i) => <details class="q" open={i === 0}><summary>{q}</summary><p>{r}</p></details>)}<p class="plus"><a class="lien" href={u.faq}>{m.faq.toutes}</a></p></div></div></section>
 

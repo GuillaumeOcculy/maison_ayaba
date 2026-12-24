@@ -1,0 +1,130 @@
+---
+/**
+ * Haut de l'accueil, « La bascule » : un appartement à la fois, on passe de l'un à l'autre avec le sélecteur.
+ * Choisi par Guillaume le 24/12/2026 (proposition 6, la plus votée), à la place des deux photos côte à côte.
+ *
+ * Comment ça marche :
+ * - les deux appartements sont écrits dans la page, l'un sur l'autre ; `data-app` dit lequel on voit et donne la couleur ;
+ * - on commence par Wabi-Sabi, ou par Ayi pour les visiteurs envoyés par les influenceuses ;
+ * - la page change seule toutes les 5 secondes, et un trait fin s'allonge sous le nom de l'autre appartement pour l'annoncer ;
+ * - au premier clic dans ce bloc, le changement automatique s'arrête pour de bon : la personne a la main.
+ *
+ * - un clic sur une photo, grande ou petite, l'ouvre en plein écran ; on fait défiler les photos de cet appartement.
+ *
+ * POUR CONTINUER : photos dans `photos` ci-dessous, textes dans maison.ts (home.bascule), durée dans maison.css (--duree).
+ */
+import type { Locale } from '../../i18n/utils';
+import { M, urls, prix, type Bien } from '../../data/maison';
+import Photo from './Photo.astro';
+import Agrandir from './Agrandir.astro';
+import Visionneuse from './Visionneuse.astro';
+import Icone from './Icone.astro';
+import Tete from './Tete.astro';
+interface Props { locale: Locale; alternate: string }
+const { locale, alternate } = Astro.props;
+const m = M[locale], u = urls[locale], b = m.home.bascule;
+
+// Même ordre que b.wabi.photos et b.ayi.photos (maison.ts), qui décrivent chaque image.
+// Ayi : seulement des photos où l'on voit du rouge ou du terracotta, c'est ce qui le distingue de Wabi-Sabi.
+// ATTENTION : pas de lit froissé (ayi-ch2d retirée pour ça) ; dans ayi-ch3b, les oreillers sont lisses.
+const photos: Record<Bien, string[]> = {
+  wabi: ['wabi-salon3', 'wabi-terrasse2', 'wabi-ch1', 'wabi-repas', 'wabi-cuisine'],
+  ayi: ['ayi-rouge', 'ayi-rouge2', 'ayi-salon2', 'ayi-ch3b', 'ayi-salon5'],
+};
+const apparts = [
+  { id: 'wabi' as const, nom: 'Wabi-Sabi', prix: prix(0, locale, true), href: u.wabi, bouton: m.voir },
+  { id: 'ayi' as const, nom: 'Ayi', prix: m.fevrier, href: u.ayi, bouton: m.decouvrir },
+];
+---
+<div class="h bc" data-app="wabi">
+{/* Visiteurs des influenceuses (liens avec utm_medium=influence) : ils viennent de voir Ayi en vidéo, on commence donc par Ayi.
+    Tous les autres commencent par Wabi-Sabi, le seul qu'on peut réserver avant février 2027.
+    ATTENTION : `is:inline` et cette place, en tout premier dans le bloc, sont voulus. Le choix se fait avant l'affichage,
+    sinon le fond crème de Wabi-Sabi apparaîtrait une fraction de seconde.
+    POUR CONTINUER : à l'ouverture d'Ayi, revoir quel appartement vient en premier pour tout le monde. */}
+<script is:inline>
+  if (new URLSearchParams(location.search).get('utm_medium') === 'influence') document.querySelector('.bc').dataset.app = 'ayi';
+</script>
+<Tete locale={locale} alternate={alternate} accueil />
+<div class="bc-corps" id="choisir">
+  <div class="bc-txt">
+    <h1 set:html={m.home.h1} />
+    <div class="bc-sw" role="tablist" aria-label={b.aria}>{apparts.map((a, i) => <button type="button" role="tab" id={`onglet-${a.id}`} data-vers={a.id} aria-controls={`appart-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span>{a.nom}</span></button>)}</div>
+    {/* Suite du choix fait tout en haut du bloc : le sélecteur doit indiquer le même appartement. */}
+    <script is:inline>
+      document.querySelectorAll('.bc-sw [role=tab]').forEach(function (o) {
+        var actif = o.dataset.vers === document.querySelector('.bc').dataset.app;
+        o.setAttribute('aria-selected', String(actif));
+        o.tabIndex = actif ? 0 : -1;
+      });
+    </script>
+    <div class="bc-pile">{apparts.map((a) => <div class="bc-face" data-face={a.id} role="tabpanel" id={`appart-${a.id}`} aria-labelledby={`onglet-${a.id}`}>
+      <p class="nom">{a.nom}</p>
+      <p class="q">{b[a.id].texte}</p>
+      <ul>{b[a.id].faits.map(([icone, texte]) => <li><Icone nom={icone} />{texte}</li>)}</ul>
+      <div class="achat"><a class="b" href={a.href}>{a.bouton}</a><span class="prix" set:html={a.prix} /></div>
+    </div>)}</div>
+  </div>
+  <div class="bc-pile bc-vue">{apparts.map((a, k) => <div class="bc-face" data-face={a.id} data-groupe={a.id}>
+    {/* Les grandes photos cachées (hidden) ne sont téléchargées qu'au moment où on les demande. */}
+    <div class="bc-gr">{photos[a.id].map((p, i) => <div class="bc-une" hidden={i > 0}><Agrandir locale={locale} nom={p} legende={`${a.nom}, ${b[a.id].photos[i]}`} alt={`${a.nom}, ${b[a.id].photos[i]}`} sizes="(max-width:1023px) 100vw, 62vw" tot={k === 0 && i === 0} /></div>)}</div>
+    <div class="bc-pts">{photos[a.id].map((p, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${a.nom}, ${b[a.id].photos[i]}`}><Photo nom={p} mini /></button>)}</div>
+  </div>)}</div>
+</div></div>
+{/* Hors du bloc .bc, sinon ses styles de liste s'appliqueraient aussi au plein écran. */}
+<Visionneuse locale={locale} />
+
+<script>
+  const bloc = document.querySelector<HTMLElement>('.bc');
+  if (bloc) {
+    const corps = bloc.querySelector<HTMLElement>('.bc-corps')!;
+    const choix = bloc.querySelector<HTMLElement>('.bc-sw')!;
+    const onglets = [...choix.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+
+    const montrer = (id: string) => {
+      bloc.dataset.app = id;
+      onglets.forEach((o) => {
+        const actif = o.dataset.vers === id;
+        o.setAttribute('aria-selected', String(actif));
+        o.tabIndex = actif ? 0 : -1;
+      });
+    };
+
+    onglets.forEach((o, i) => {
+      o.addEventListener('click', () => montrer(o.dataset.vers!));
+      // Au clavier, les flèches passent d'un appartement à l'autre (usage normal des onglets).
+      o.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const autre = onglets[(i + 1) % onglets.length];
+        montrer(autre.dataset.vers!);
+        autre.focus();
+      });
+    });
+
+    // Petites photos : un clic affiche la grande et l'ouvre en plein écran, comme un clic sur la grande.
+    bloc.querySelectorAll<HTMLElement>('.bc-vue .bc-face').forEach((face) => {
+      const grandes = [...face.querySelectorAll<HTMLElement>('.bc-une')];
+      const petites = [...face.querySelectorAll<HTMLButtonElement>('.bc-pts button')];
+      petites.forEach((p, i) => p.addEventListener('click', () => {
+        grandes.forEach((g, j) => { g.hidden = j !== i; });
+        petites.forEach((q, j) => q.setAttribute('aria-pressed', String(j === i)));
+        grandes[i].querySelector('button')!.click();
+      }));
+    });
+
+    // Changement automatique. Il n'y a pas de minuterie ici : c'est l'animation CSS de l'indicateur qui compte
+    // les 5 secondes, et sa fin déclenche le changement. L'indicateur et le changement ne peuvent donc pas se décaler.
+    // Pas de changement automatique pour les personnes qui ont demandé moins d'animations sur leur appareil.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      choix.classList.add('auto');
+      choix.addEventListener('animationend', (e) => {
+        if (e.animationName === 'bc-compte') montrer(bloc.dataset.app === 'wabi' ? 'ayi' : 'wabi');
+      });
+      const arreter = () => choix.classList.remove('auto');
+      corps.addEventListener('click', arreter);
+      choix.addEventListener('keydown', arreter);
+      // Sélecteur hors de l'écran : on met en pause, pour ne rien changer pendant que la personne lit plus bas.
+      new IntersectionObserver(([v]) => choix.classList.toggle('pause', !v.isIntersecting)).observe(choix);
+    }
+  }
+</script>

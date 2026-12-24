@@ -1,0 +1,14 @@
+---
+/** Tableau « Vous hésitez encore ? » : les deux appartements ligne par ligne. L'avantage de chaque ligne est en gras (3e valeur). */
+import type { Locale } from '../../../i18n/utils';
+import { M, prix, urls } from '../../../data/maison';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = M[locale], u = urls[locale], c = m.comparer;
+---
+<section class="s f-sable" id="comparer"><div class="w"><h2>{c.titre}</h2>
+<table class="cmp"><thead><tr><td></td><th scope="col">Wabi-Sabi</th><th scope="col">Ayi</th></tr></thead><tbody>
+{c.lignes.map(([nom, wabi, ayi, plus]) => <tr><th scope="row">{nom}</th><td class:list={{ mieux: plus === 'wabi' }}>{wabi}</td><td class:list={{ mieux: plus === 'ayi' }}>{ayi}</td></tr>)}
+<tr><th scope="row">{c.disponible}</th><td><span class="prix"><Fragment set:html={`${c.maintenant}, ${prix(0, locale, true)}`} /></span></td><td><span class="prix" set:html={m.fevrier} /></td></tr>
+<tr class="liens"><td></td><td><a class="lien" href={u.wabi}>{m.voir}</a></td><td><a class="lien" href={u.ayi}>{m.decouvrir}</a></td></tr>
+</tbody></table></div></section>

@@ -1,6 +1,6 @@
 ---
 import { t, type Locale } from '../../i18n/utils';
-import { apartments } from '../../data/apartments';
+import { apartments, enFcfa } from '../../data/apartments';
 import { whatsappNumber } from '../../data/siteConfig';
 
 interface Props {
@@ -22,9 +22,10 @@ const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(loca
 {espace && <div class="h-[76px] bg-ayaba-dark md:hidden" aria-hidden="true"></div>}
 <aside aria-label={locale === 'fr' ? 'Réservation rapide' : 'Quick booking'} class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.1)] px-4 py-3 md:hidden">
   <div class="flex items-center justify-between">
-    <div class="flex items-baseline gap-1">
+    <div class="leading-tight">
       <span class="text-ayaba-terra font-bold text-xl">{fromPriceText}</span>
       <span class="text-ayaba-muted text-sm">{perNightText}</span>
+      <span class="block text-ayaba-muted text-[13px] whitespace-nowrap">≈ {enFcfa(minPrice, locale)}</span>
     </div>
     <div class="flex items-center gap-2.5">
     <a

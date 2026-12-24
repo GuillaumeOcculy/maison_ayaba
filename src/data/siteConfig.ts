@@ -16,6 +16,10 @@ export const baseUrl = import.meta.env.SITE || 'https://www.maison-ayaba.com';
 // Updated 2026-03-15: changed from 33618666612 to new business line
 export const whatsappNumber = '33666419693';
 
+// ATTENTION : les deux noms ne s'écrivent pas pareil, il y a un point dans celui de TikTok.
+export const instagramUrl = 'https://www.instagram.com/maisonayaba/';
+export const tiktokUrl = 'https://www.tiktok.com/@maison.ayaba';
+
 // Note globale Airbnb (profil hôte, toutes annonces confondues). À mettre à jour à la main.
 // Relevé du 2026-12-24 sur le profil hôte : 4,69/5 sur 36 avis, statut Superhôte.
 export const airbnbRating = { value: 4.69, count: 36 };

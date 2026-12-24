@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n/utils';
 import { airbnbRating, ratingLabel } from './siteConfig';
+import { barrePrix } from './maison';
 
 /**
  * Textes de la page des publicités (/fr/reserver-cotonou/ et /en/book-cotonou/).
@@ -57,7 +58,7 @@ export const annonce: Record<Locale, Textes> = {
     ],
     finTexte: 'Paiement protégé, avis vérifiés, une équipe joignable avant et pendant votre séjour.',
     finBouton: 'Choisir mon appartement',
-    barre: ['Wabi-Sabi', 'dès 60 € la nuit', 'Voir les prix'],
+    barre: ['Wabi-Sabi', barrePrix.fr, 'Voir les prix'],
     pied: 'Fidjrossè, Cotonou, Bénin',
     versions: {
       securite: {
@@ -123,7 +124,7 @@ export const annonce: Record<Locale, Textes> = {
     ],
     finTexte: 'Protected payment, verified reviews, a team you can reach before and during your stay.',
     finBouton: 'Choose my apartment',
-    barre: ['Wabi-Sabi', 'from €60 a night', 'See prices'],
+    barre: ['Wabi-Sabi', barrePrix.en, 'See prices'],
     pied: 'Fidjrossè, Cotonou, Benin',
     versions: {
       securite: {
