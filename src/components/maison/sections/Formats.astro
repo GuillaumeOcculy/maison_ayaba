@@ -1,0 +1,11 @@
+---
+import type { Locale } from '../../../i18n/utils';
+import { M, prix, formats, formatPhotos, configIds } from '../../../data/maison';
+import { apartments } from '../../../data/apartments';
+import Photo from '../Photo.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = M[locale];
+---
+<section class="s" id="logements"><div class="w"><h2>{m.formats.titre}</h2><p class="intro">{m.formats.intro}</p>
+<ul class="formats">{formats[locale].map((f, i) => <li><div class="z"><Photo nom={formatPhotos[i]} alt={`Wabi-Sabi, ${f.nom}`} sizes="(max-width:767px) 100vw, 150px" /></div><h3>{f.nom}</h3><div class="d">{f.voyageurs}<br />{f.taille}</div><span class="prix"><Fragment set:html={prix(i, locale)} /><br /><small>{f.parPersonne}</small></span><a class="b" href={apartments[i].airbnbUrl} target="_blank" rel="noopener noreferrer" data-airbnb-cta data-config-id={configIds[i]} aria-label={`${m.airbnb}, Wabi-Sabi ${f.nom}`}>{m.airbnb}</a></li>)}</ul><slot /></div></section>

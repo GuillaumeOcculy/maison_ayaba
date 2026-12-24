@@ -7,7 +7,7 @@ tags: ["accommodation", "cotonou", "apartment", "hotel", "comparison"]
 alternateSlug: "appartement-vs-hotel-cotonou"
 faqItems:
   - question: "Is a furnished apartment cheaper than a hotel in Cotonou?"
-    answer: "For comparable comfort, yes. A quality furnished apartment like Maison Ayaba starts from 60 euros per night depending on the format and dates, for up to 6 guests, while an international hotel room starts at 150 to 250 euros for much less space. The savings grow with group size."
+    answer: "For comparable comfort, yes. A quality furnished apartment like Wabi-Sabi, by Maison Ayaba, starts from 60 euros per night depending on the format and dates, for up to 6 guests, while an international hotel room starts at 150 to 250 euros for much less space. The savings grow with group size."
   - question: "What are the advantages of a furnished apartment over a hotel in Cotonou?"
     answer: "More space (up to 167 square meters vs a 25 square meter hotel room), a full kitchen, washing machine, multiple bedrooms and bathrooms, and a more authentic experience of the city. You live like a local, not like a tourist."
   - question: "Are furnished apartments in Cotonou reliable?"
@@ -29,7 +29,7 @@ This is where apartments win decisively.
 | Living room | No | Yes |
 | Terrace | Rarely | Yes |
 
-At [Maison Ayaba](/en/#logements), even the smallest configuration (1 bedroom) gives you **122 square meters** — that's 4 to 5 times the size of a standard hotel room. You have a real living room, a full kitchen, a terrace, and space to breathe.
+At [Wabi-Sabi](/en/wabi-sabi/), our first apartment, even the smallest configuration (1 bedroom) gives you **122 square meters** — that's 4 to 5 times the size of a standard hotel room. You have a real living room, a full kitchen, a terrace, and space to breathe.
 
 For families or groups, the difference is even more dramatic. A 3-bedroom apartment replaces 3 hotel rooms while keeping everyone under the same roof.
 
@@ -42,7 +42,7 @@ Let's compare real numbers for a week in Cotonou:
 - 2 rooms (for a family): **2,100-3,500 euros/week**
 - No kitchen — add restaurant meals 3 times a day
 
-**Furnished apartment at Maison Ayaba:**
+**Wabi-Sabi, a furnished apartment by Maison Ayaba:**
 - 1 bedroom (122 m²): from 60 euros/night
 - 2 bedrooms (144 m²): from 80 euros/night
 - 3 bedrooms (167 m²): from 100 euros/night

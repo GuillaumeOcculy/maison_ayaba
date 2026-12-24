@@ -1,0 +1,11 @@
+---
+/** `annonce` : page des publicités, sans lien qui fait quitter la page. */
+import type { Locale } from '../../../i18n/utils';
+import { M } from '../../../data/maison';
+import { airbnbProfileUrl } from '../../../data/siteConfig';
+interface Props { locale: Locale; annonce?: boolean; titre?: string }
+const { locale, annonce = false, titre } = Astro.props;
+const m = M[locale];
+---
+<section class="s f-sable" id="avis"><div class="w"><h2>{titre ?? m.avis.titre}</h2><p class="intro">{m.avis.intro}</p>
+<div class="avis">{m.avis.liste.map(([a, b], i) => <blockquote class:list={{ g: i === 0 }}><p>{a}</p><footer>{b}</footer></blockquote>)}</div>{!annonce && <p class="plus"><a class="lien" href={airbnbProfileUrl} target="_blank" rel="noopener noreferrer">{m.avis.profil}</a></p>}</div></section>

@@ -1,5 +1,7 @@
 ---
 /** Pixel Meta, GA4 et PostHog, partagés par toutes les pages publiques du site. */
+interface Props { /** Page des publicités : compte aussi une vue de contenu. */ annonce?: boolean }
+const { annonce = false } = Astro.props;
 const ga4Id = import.meta.env.GA4_MEASUREMENT_ID;
 ---
 <!-- Meta Pixel Code -->
@@ -21,6 +23,7 @@ const ga4Id = import.meta.env.GA4_MEASUREMENT_ID;
 <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1277691234446313&ev=PageView&noscript=1"
 /></noscript>
+{annonce && <script is:inline>fbq('track', 'ViewContent');</script>}
 <!-- End Meta Pixel Code -->
 {ga4Id && (
   <Fragment>

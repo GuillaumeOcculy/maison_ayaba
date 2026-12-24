@@ -2,26 +2,31 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
 import SchemaOrg from '../../components/seo/SchemaOrg.astro';
+import { M } from '../../data/maison';
 import { t } from '../../i18n/utils';
 
 const locale = 'en' as const;
 
+// Les deux appartements d'abord : la différence, puis la date d'ouverture d'Ayi (textes partagés avec l'accueil).
+const duo = M[locale].faq.liste.slice(0, 2);
+const question = (n: number) => [t(locale, `apartment.faq${n}Q`), t(locale, `apartment.faq${n}A`)];
 const categories = [
+  { title: t(locale, 'neighborhood.offerTitle'), paires: duo },
   {
     title: t(locale, 'apartment.faqCatReservation'),
-    questions: [3, 4, 17, 13],
+    paires: [3, 4, 17, 13].map(question),
   },
   {
     title: t(locale, 'apartment.faqCatEquipements'),
-    questions: [16, 2, 5, 18, 10, 11, 20, 12],
+    paires: [16, 2, 5, 18, 10, 11, 20, 12].map(question),
   },
   {
     title: t(locale, 'apartment.faqCatQuartier'),
-    questions: [6, 8, 15],
+    paires: [6, 8, 15].map(question),
   },
   {
     title: t(locale, 'apartment.faqCatSejour'),
-    questions: [7, 19, 14],
+    paires: [7, 19, 14].map(question),
   },
 ];
 ---
@@ -35,12 +40,12 @@ const categories = [
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": [2,3,4,17,13,16,5,18,10,11,20,12,6,8,15,7,19,14].map((n) => ({
+      "mainEntity": categories.flatMap((c) => c.paires).map(([q, r]) => ({
         "@type": "Question",
-        "name": t(locale, `apartment.faq${n}Q`),
+        "name": q,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": t(locale, `apartment.faq${n}A`),
+          "text": r,
         },
       })),
     })} />
@@ -66,14 +71,14 @@ const categories = [
           {cat.title}
         </h2>
         <div class="space-y-3">
-          {cat.questions.map((n) => (
+          {cat.paires.map(([q, r]) => (
             <details class="bg-white rounded-xl border border-gray-100 overflow-hidden group">
               <summary class="px-6 py-4 cursor-pointer font-semibold text-ayaba-dark text-sm lg:text-base flex items-center justify-between gap-4 min-h-[44px]">
-                {t(locale, `apartment.faq${n}Q`)}
+                {q}
                 <span class="text-ayaba-terra shrink-0 transition-transform group-open:rotate-45 text-lg">+</span>
               </summary>
               <div class="px-6 pb-4 text-ayaba-muted text-sm lg:text-base leading-relaxed">
-                {t(locale, `apartment.faq${n}A`)}
+                {r}
               </div>
             </details>
           ))}

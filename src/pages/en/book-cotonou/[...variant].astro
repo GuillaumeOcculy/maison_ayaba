@@ -1,79 +1,28 @@
 ---
 import LandingLayout from '../../../layouts/LandingLayout.astro';
-import LandingHero from '../../../components/landing/LandingHero.astro';
-import LandingBody from '../../../components/landing/LandingBody.astro';
-import { baseUrl, airbnbRating, ratingLabel } from '../../../data/siteConfig';
-import salonHero from '../../../assets/images/hero/salon.png';
-import terrasse from '../../../assets/images/apartments/terrasse2.png';
-import salonWork from '../../../assets/images/apartments/salon3.png';
+import Annonce from '../../../components/maison/Annonce.astro';
+import { annonce, type Version } from '../../../data/annonce';
+import { baseUrl } from '../../../data/siteConfig';
 
 export function getStaticPaths() {
   return [
-    {
-      params: { variant: undefined },
-      props: {
-        variant: 'securite',
-        image: salonHero,
-        imageAlt: 'Bright living room of the Maison Ayaba apartment in Fidjrossè, Cotonou',
-        frPath: '/fr/reserver-cotonou/',
-      },
-    },
-    {
-      params: { variant: 'no-surprises' },
-      props: {
-        variant: 'trust',
-        image: salonHero,
-        imageAlt: 'Bright living room of the Maison Ayaba apartment in Fidjrossè, Cotonou',
-        frPath: '/fr/reserver-cotonou/sans-surprise/',
-      },
-    },
-    {
-      params: { variant: 'airport' },
-      props: {
-        variant: 'airport',
-        image: terrasse,
-        imageAlt: 'Terrace of the Maison Ayaba apartment in Fidjrossè, Cotonou',
-        frPath: '/fr/reserver-cotonou/aeroport/',
-      },
-    },
-    {
-      params: { variant: 'wifi' },
-      props: {
-        variant: 'wifi',
-        image: salonWork,
-        imageAlt: 'Living space of the Maison Ayaba apartment in Fidjrossè, Cotonou',
-        frPath: '/fr/reserver-cotonou/wifi/',
-      },
-    },
+    { params: { variant: undefined }, props: { version: 'securite', autre: '/fr/reserver-cotonou/' } },
+    { params: { variant: 'no-surprises' }, props: { version: 'trust', autre: '/fr/reserver-cotonou/sans-surprise/' } },
+    { params: { variant: 'airport' }, props: { version: 'airport', autre: '/fr/reserver-cotonou/aeroport/' } },
+    { params: { variant: 'wifi' }, props: { version: 'wifi', autre: '/fr/reserver-cotonou/wifi/' } },
   ];
 }
 
-const { variant, image, imageAlt, frPath } = Astro.props as {
-  variant: 'securite' | 'trust' | 'airport' | 'wifi';
-  image: ImageMetadata;
-  imageAlt: string;
-  frPath: string;
-};
-
-const title = 'Apartment in Cotonou, Fidjrossè — safe neighborhood, no nasty surprises | Maison Ayaba';
-const description =
-  `Apartment in Fidjrossè, a safe residential area (next to the Lycée International Français). Airbnb Superhost, ${ratingLabel('en')} from ${airbnbRating.count} reviews, true-to-life photos, air conditioning, complimentary airport transfer. From €60/night, payment protected by Airbnb.`;
+const { version, autre } = Astro.props as { version: Version; autre: string };
+const a = annonce.en;
 const canonical = `${baseUrl}${Astro.url.pathname}`;
+const autreUrl = `${baseUrl}${autre}`;
 const alternates = [
   { hreflang: 'en', href: canonical },
-  { hreflang: 'fr', href: `${baseUrl}${frPath}` },
-  { hreflang: 'x-default', href: `${baseUrl}${frPath}` },
+  { hreflang: 'fr', href: autreUrl },
+  { hreflang: 'x-default', href: autreUrl },
 ];
 ---
-<LandingLayout
-  locale="en"
-  title={title}
-  description={description}
-  canonical={canonical}
-  ctaText="See prices"
-  ctaHref="#logements"
-  alternates={alternates}
->
-  <LandingHero locale="en" variant={variant} image={image} imageAlt={imageAlt} />
-  <LandingBody locale="en" variant={variant} />
+<LandingLayout locale="en" title={a.titre} description={a.description} canonical={canonical} ctaText={a.bouton} ctaHref="#logements" barre={a.barre} alternates={alternates}>
+  <Annonce locale="en" version={version} />
 </LandingLayout>
