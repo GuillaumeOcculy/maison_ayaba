@@ -1,0 +1,573 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maison Ayaba, proposition 11 : La mosaïque</title><meta name="robots" content="noindex"><style>@font-face{font-family:Playfair;src:url(fonts/playfair.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:Playfair;src:url(fonts/playfair-i.woff2) format("woff2");font-weight:400 900;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900}
+:root{--terra:#BE4A2F;--terra2:#A63D25;--or:#C99A3B;--creme:#F7F1E6;--sable:#EDE1CC;--nuit:#2C1810;--gris:#6B5E57;--olive:#46593A;--trait:#DDCFB9;
+ --fond:var(--creme);--encre:var(--nuit);--doux:var(--gris);--ligne:var(--trait);--bouton:var(--terra);--bouton-t:#fff;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--or);color:var(--nuit)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,.nom{font-family:Playfair,Georgia,serif;font-variant-numeric:lining-nums;font-weight:700;line-height:1.08;letter-spacing:-.012em;margin:0;text-wrap:balance}
+p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.w{width:min(1240px,100% - 96px);margin-inline:auto}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--bouton);color:var(--bouton-t);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),filter .16s}
+.b:hover{filter:brightness(1.08)}.b:active{transform:scale(.97)}
+.b.c{background:transparent;color:inherit;border:1.5px solid currentColor}
+.b.or{--bouton:var(--or);--bouton-t:var(--nuit)}.b.bl{--bouton:#fff;--bouton-t:var(--nuit)}.b.nu{--bouton:var(--nuit);--bouton-t:#fff}
+.lien{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px;display:inline-flex;min-height:44px;align-items:center}
+.prix{font-variant-numeric:tabular-nums}.prix b{font-family:Playfair,serif;font-variant-numeric:lining-nums;font-size:1.75em;line-height:1;font-weight:700}
+.z{overflow:hidden}.z img{transition:transform .7s var(--ease)}@media(hover:hover){.z:hover img{transform:scale(1.03)}}
+
+/* En-tête : chaque appartement a son entrée dans le menu */
+.tete{position:relative;z-index:5}
+.tete .w{display:flex;align-items:center;gap:28px;min-height:76px}
+.tete .logo{font:700 21px/1 Playfair,serif;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.tete nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}
+.tete nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;background:linear-gradient(currentColor,currentColor) left calc(50% + 12px)/0 1.5px no-repeat;transition:background-size .25s var(--ease)}
+.tete nav a:hover{background-size:100% 1.5px}
+.tete .menu{display:none}
+.sur{position:absolute;inset:0 0 auto;color:#fff}
+
+/* Sections communes */
+section{position:relative}
+.s{padding:104px 0}
+.s h2{font-size:clamp(30px,3.6vw,48px);max-width:22ch}
+.s .intro{max-width:60ch;color:var(--doux);margin-top:16px;font-size:17px}
+.f-nuit{--fond:var(--nuit);--encre:#FBF5EA;--doux:#D6C6B6;--ligne:#57402F;background:var(--fond);color:var(--encre)}
+.f-terra{--fond:var(--terra);--encre:#fff;--doux:#FCE6DB;--ligne:#D77C62;--bouton:#fff;--bouton-t:var(--nuit);background:var(--fond);color:var(--encre)}
+.f-olive{--fond:var(--olive);--encre:#fff;--doux:#E3E9D8;--ligne:#74866A;--bouton:var(--or);--bouton-t:var(--nuit);background:var(--fond);color:var(--encre)}
+.f-sable{--encre:var(--nuit);--bouton:var(--terra);--bouton-t:#fff;color:var(--encre);--fond:var(--sable);--ligne:#CDBB9D;--doux:#5F5149;background:var(--fond)}
+.f-blanc{--encre:var(--nuit);--bouton:var(--terra);--bouton-t:#fff;color:var(--encre);--doux:var(--gris);--ligne:var(--trait);--fond:#fff;background:#fff}
+
+/* Un appartement, une grande photo et ses faits */
+.fiche{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
+.fiche+.fiche{margin-top:96px}
+.fiche.inv{grid-template-columns:5fr 7fr}.fiche.inv .ph{order:2}
+.fiche .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fiche .ph>*{border-radius:10px;aspect-ratio:4/3}.fiche .ph>:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.fiche h3{font-size:clamp(38px,4.4vw,60px)}
+.fiche .sous{font-size:17px;color:var(--doux);margin-top:6px}
+.fiche .dit{font-size:18px;margin-top:18px;max-width:44ch}
+.faits{margin-top:22px;border-top:1px solid var(--ligne)}
+.faits li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ligne)}
+.faits svg,.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.achat{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:26px}
+
+/* Comparer */
+.cmp{width:100%;border-collapse:collapse;margin-top:44px;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;padding:17px 24px 17px 0;border-bottom:1px solid var(--ligne);vertical-align:top;font-weight:400}
+.cmp thead th{font:700 30px/1.1 Playfair,serif;border-bottom-width:2px;border-color:currentColor}
+.cmp tbody th{color:var(--doux);width:24%}.cmp .plus{font-weight:600}
+.cmp col:first-child{width:24%}
+
+/* Formats de Wabi-Sabi */
+.formats{margin-top:40px;border-top:1px solid var(--ligne)}
+.formats li{display:grid;grid-template-columns:150px 1.2fr 1.2fr 1fr auto;gap:28px;align-items:center;padding:18px 0;border-bottom:1px solid var(--ligne)}
+.formats .z{border-radius:8px;aspect-ratio:3/2}.formats h3{font-size:25px}.formats .d{color:var(--doux)}
+
+/* Accueil Kwabo */
+.kw{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center}
+.kw .z{border-radius:14px;aspect-ratio:4/5;max-height:620px;width:100%}
+.kw ol{margin-top:30px;counter-reset:k}
+.kw li{padding:18px 0;border-top:1px solid var(--ligne)}.kw li b{display:block;font-size:17px}.kw li span{color:var(--doux)}
+
+/* Avis */
+.avis{display:grid;grid-template-columns:1.35fr 1fr;gap:28px 72px;margin-top:44px}
+.avis blockquote{margin:0}.avis .g{grid-row:span 2}.avis .g p{font:500 italic clamp(23px,2.3vw,31px)/1.38 Playfair,serif}
+.avis footer{margin-top:14px;color:var(--doux);font-size:15px}
+
+/* Quartier */
+.qu{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.qu .z{border-radius:14px;aspect-ratio:4/3}
+.qu dl{margin:26px 0 0}.qu dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--ligne)}.qu dd{margin:0;font-weight:600;text-align:right}
+
+/* Questions, pied */
+.faq{display:grid;grid-template-columns:4fr 7fr;gap:64px}
+details.q{border-bottom:1px solid var(--ligne)}details.q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:600;font-size:17px}
+details.q summary::-webkit-details-marker{display:none}details.q summary::after{content:"+";font-size:24px;line-height:1;color:var(--terra)}details.q[open] summary::after{content:"\2212"}
+details.q p{padding:0 40px 20px 0;color:var(--doux);max-width:64ch}
+.pied{background:var(--nuit);color:#FBF5EA;padding:64px 0 48px}
+.pied .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}.pied .logo{font:700 28px/1.1 Playfair,serif}.pied a{display:flex;min-height:36px;align-items:center;text-decoration:none;color:#E6D8C8}.pied a:hover{text-decoration:underline}
+.pied small{grid-column:1/-1;color:#B9A797;font-size:13px;border-top:1px solid #57402F;padding-top:20px}.pied p{color:#D6C6B6;max-width:38ch;margin-top:10px}
+.barre{display:none}
+
+@keyframes monte{from{opacity:0;transform:translateY(14px)}}
+.in{animation:monte .55s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+.fondu{animation:fondu .45s ease both}@keyframes fondu{from{opacity:.25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:1023px){.w{width:min(1240px,100% - 56px)}.tete nav{gap:18px}.fiche,.fiche.inv,.kw,.qu,.faq{grid-template-columns:1fr;gap:32px}.fiche.inv .ph{order:0}.formats li{grid-template-columns:120px 1fr auto}.formats .d{grid-column:2}.pied .w{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){
+ .w{width:calc(100% - 40px)}.s{padding:64px 0}
+ .tete .w{min-height:62px;gap:14px}.tete nav{display:none}
+ .tete .menu{display:block;font-weight:600;font-size:15px}.tete .menu summary{list-style:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1.5px solid currentColor;border-radius:8px;cursor:pointer}.tete .menu summary::-webkit-details-marker{display:none}
+ .tete .menu div{position:absolute;right:20px;left:20px;top:60px;background:#fff;color:var(--nuit);border-radius:12px;padding:10px 20px;box-shadow:0 18px 40px -12px #2c181066;z-index:9}.tete .menu div a{display:flex;min-height:50px;align-items:center;text-decoration:none;border-bottom:1px solid var(--trait)}.tete .menu div a:last-child{border:0}
+ .fiche+.fiche{margin-top:64px}.fiche .ph{gap:8px}
+ .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp th{display:block}.cmp colgroup{display:none}.cmp thead{display:block;position:static}.cmp thead tr{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cmp thead th:first-child{display:none}.cmp thead th{font-size:25px;padding:0 0 10px}
+ .cmp tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--ligne)}.cmp tbody th{grid-column:1/-1;width:auto;font-size:14px}.cmp tbody th,.cmp tbody td{border:0;padding:0}.cmp td{font-size:15.5px;line-height:1.45}
+ .formats li{grid-template-columns:1fr auto;gap:8px 16px;padding:22px 0}.formats .z{grid-column:1/-1;aspect-ratio:16/10}.formats .d{grid-column:1/-1;order:3}.formats .b{order:4;grid-column:1/-1}.formats .prix{text-align:right}
+ .kw .z{aspect-ratio:4/3}.avis{grid-template-columns:1fr}.pied .w{grid-template-columns:1fr 1fr}.pied .w>:first-child{grid-column:1/-1}.pied{padding-bottom:120px}
+ .achat .b{flex:1 1 100%}
+ .barre{display:flex;position:fixed;z-index:20;inset:auto 0 0;background:#fff;color:var(--nuit);padding:10px 20px calc(10px + env(safe-area-inset-bottom));gap:14px;align-items:center;justify-content:space-between;box-shadow:0 -8px 24px -12px #2c181055;transition:transform .3s var(--ease),visibility .3s}.barre.off{transform:translateY(110%);visibility:hidden}
+ .barre span{font-size:13.5px;line-height:1.35}.barre strong{display:block;font-size:15.5px}
+}
+
+.nb-s{white-space:nowrap}
+
+.f-nuit .qu dd{color:#E0BC6F}.note{font-size:13.5px;color:var(--doux);margin-top:12px}
+.tete nav a.b{background:var(--bouton);min-height:44px;padding:0 18px;color:var(--bouton-t)}.tete nav a.b:hover{background:var(--bouton)}
+.lieu-pic{border-radius:14px}
+.f-creme{--fond:var(--creme);--encre:var(--nuit);--doux:var(--gris);--ligne:var(--trait);--bouton:var(--terra);--bouton-t:#fff;color:var(--encre);background:var(--fond)}
+.barre{--bouton:var(--terra);--bouton-t:#fff}.qmap-re{white-space:nowrap}
+@media(min-width:1024px){#quartier .qu{grid-template-columns:1.2fr 1fr;gap:72px}}
+@media(min-width:768px) and (max-width:1023px){.tete nav{display:none}.tete .menu{display:block;font-weight:600;font-size:15px}.tete .menu summary{list-style:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1.5px solid currentColor;border-radius:8px;cursor:pointer}.tete .menu summary::-webkit-details-marker{display:none}.tete .menu div{position:absolute;right:28px;width:300px;top:66px;background:#fff;color:var(--nuit);border-radius:12px;padding:10px 20px;box-shadow:0 18px 40px -12px #2c181066;z-index:9}.tete .menu div a{display:flex;min-height:50px;align-items:center;text-decoration:none;border-bottom:1px solid var(--trait)}.tete .menu div a:last-child{border:0}}
+  .qmap-stage { position: relative; perspective: 1100px; perspective-origin: 50% 0%; }
+  .qmap-stage > .qmap,
+  .qmap-stage > .qmap-depth { transform-origin: 50% 100%; }
+  .qmap-stage > .qmap { box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.35); }
+  .qmap-depth {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    box-shadow: 0 38px 54px -12px rgb(0 0 0 / 0.65);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .qmap-drive { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--drive)); }
+  .qmap-walk-reveal { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--walk)); }
+  .qmap-label--drive { opacity: clamp(0, var(--drive) * 4, 1); transition: opacity 200ms ease; }
+  .qmap-label--walk { opacity: clamp(0, var(--walk) * 4, 1); transition: opacity 200ms ease; }
+  .qmap-pin { transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .qmap-parasol { transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms, opacity 200ms ease 150ms; }
+  .qmap.is-playing .qmap-parasol:not(.is-reached) { transform: scale(0.3); opacity: 0; transition: none; }
+  .qmap-parasol-top { transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1) 150ms; }
+  .qmap.is-playing .qmap-parasol:not(.is-reached) .qmap-parasol-top { transform: rotate(-120deg) scale(0.4); transition: none; }
+  .qmap.is-playing .qmap-pin--home:not(.is-reached),
+  .qmap.is-playing .qmap-pin--beach:not(.is-reached) { transform: scale(0.8); }
+
+  /* Silhouette : bras et jambes écartés au repos, qui se balancent pendant la marche */
+  .qmap-leg, .qmap-arm { transform-box: fill-box; transform-origin: 50% 0; }
+  .qmap-leg--a { transform: rotate(18deg); }
+  .qmap-leg--b { transform: rotate(-18deg); }
+  .qmap-arm--a { transform: rotate(28deg); }
+  .qmap-arm--b { transform: rotate(-28deg); }
+  .qmap.is-walking .qmap-leg--a, .qmap.is-walking .qmap-arm--b { animation: qmap-swing 380ms ease-in-out infinite alternate; }
+  .qmap.is-walking .qmap-leg--b, .qmap.is-walking .qmap-arm--a { animation: qmap-swing 380ms ease-in-out infinite alternate-reverse; }
+  @keyframes qmap-swing { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+
+figure{margin:0}.qmap{border-radius:14px;overflow:hidden;background:#3A2219}.qmap svg{display:block;width:100%;height:auto}.qmap-depth{border-radius:14px}
+.qmap-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:#CDB9A6;margin-top:10px}.qmap-re{display:inline-flex;gap:7px;align-items:center;min-height:44px;color:#E0BC6F;font-weight:600}.qmap-re svg{width:14px;height:14px}.qmap-re[hidden]{display:none}
+.qmap-ayi{transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .25s}.qmap.is-playing .qmap-ayi{transform:scale(.2);opacity:0}
+/* ---- Style commun aux propositions 8 à 12, inspiré du Palacio, avec les couleurs et les polices de Maison Ayaba ---- */
+body{--rond:24px;--bord:14px;transition:background .7s,color .7s}h1,h2,h3,.nom,.logo{font-weight:500;letter-spacing:-.022em;line-height:1.04}h1 em,h2 em{font-weight:400;color:var(--it,var(--terra))}
+.b{border-radius:99px}.fl{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.prix small{display:block;font-size:13px;opacity:.86}.prix b{font-weight:500}.pt{font-size:14px;color:var(--doux);margin-top:18px}.lien{gap:8px}
+.tp{position:sticky;top:48px;z-index:20;background:var(--fond);border-bottom:1px solid var(--ligne);transition:background .7s}.tp .w{display:flex;align-items:center;gap:24px;min-height:72px}.tp .logo{font:500 23px/1 Playfair,serif;letter-spacing:-.02em;text-decoration:none;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.tp nav{display:flex;gap:28px;margin:auto;font-size:15px}.tp nav a,.en{text-decoration:none;min-height:44px;display:flex;align-items:center;white-space:nowrap}.tp nav a:hover,.en:hover{text-decoration:underline;text-underline-offset:6px}.ac{display:flex;align-items:center;gap:8px}.en{padding:0 10px;font-size:14px;font-weight:600}.ac .b{min-height:44px;padding:0 18px}.mn{display:none;position:relative}
+.mn summary{list-style:none;width:44px;height:44px;border:1px solid var(--ligne);border-radius:50%;display:grid;place-items:center;cursor:pointer}.mn summary::-webkit-details-marker{display:none}.mn svg{width:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none}.mn div{position:absolute;right:0;top:54px;width:270px;background:#fff;color:var(--nuit);border-radius:18px;padding:8px 20px;box-shadow:0 18px 40px -12px #2c181066}.mn div a{display:flex;min-height:50px;align-items:center;text-decoration:none;border-bottom:1px solid var(--trait)}.mn div a:last-child{border:0}
+.s2{padding:104px 0 0}.s3{padding:104px var(--bord) 0}.s2 h2,.s3 h2{font-size:clamp(36px,4.2vw,62px);max-width:20ch;text-wrap:balance}.s2 .intro{color:var(--doux);font-size:17px;max-width:54ch;margin-top:16px}
+.cadre{position:relative;border-radius:var(--rond);overflow:hidden;color:#fff;--it:#F3D9A4;isolation:isolate;background:var(--nuit)}.cadre>img{position:absolute;inset:0;z-index:-2}.cadre::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1c0e08d9,#1c0e0880 45%,#1c0e0800 80%),linear-gradient(0deg,#1c0e0899,#1c0e0800 55%)}
+.cadre .b.c{background:#1c0e0866}.tx2{padding:56px clamp(24px,4.5vw,68px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:inherit}.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.fi{min-height:560px}.fi p{margin-top:16px;font-size:18px;max-width:36ch}.av{min-height:600px}.av blockquote{margin:0}.av blockquote p{max-width:24ch;text-wrap:pretty;font:italic 400 clamp(26px,3vw,44px)/1.25 Playfair,serif;letter-spacing:-.01em}.av footer{margin-top:18px}.av .pt{color:#F0E2D0}.av .tx2{min-height:600px}.fi .tx2{min-height:560px}
+.bande{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:20px 0;font-size:15px;color:var(--doux)}.bande li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--or);margin-right:11px;vertical-align:middle}
+.cartes{display:grid;gap:14px;margin-top:40px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.carte{position:relative;display:flex;align-items:flex-end;min-height:560px;border-radius:var(--rond);overflow:hidden;background:var(--nuit);color:#FFF9F0;text-decoration:none;isolation:isolate}.c3 .carte{min-height:460px}.carte>img{position:absolute;inset:0 0 auto;height:78%;z-index:-2;transition:transform .8s var(--ease)}.carte::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#2C1810 24%,#2c1810e6 34%,#2c181000 62%)}@media(hover:hover){.carte:hover>img{transform:scale(1.03)}.carte:hover .fl{transform:translateX(4px)}}.carte .fl{transition:transform .2s var(--ease)}
+.ct1{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:26px 28px;width:100%}.ct1 .nom{font-size:clamp(34px,3.6vw,52px)}.c3 .nom{font-size:34px}.ct1 .d,.ct1 .prix{grid-column:1/-1}.ct1 .d{color:#EADBCB}
+.bloc{display:grid;grid-template-columns:5fr 6fr;background:#FFFCF6;color:var(--nuit);--doux:#6B5E57;--ligne:var(--trait);--it:var(--terra);--bouton:var(--terra);--bouton-t:#fff;border:1px solid var(--trait);border-radius:var(--rond);overflow:hidden}.bloc .ph{position:relative;min-height:560px}.bloc .ph img{position:absolute;inset:0}.bloc .tx{padding:clamp(28px,4.5vw,64px);align-self:center;min-width:0}.bloc h2{font-size:clamp(34px,3.6vw,54px)}.bloc.inv{grid-template-columns:6fr 5fr}.bloc.inv .ph{order:2}
+.kw2{margin-top:26px}.kw2 li{padding:14px 0;border-top:1px solid var(--ligne)}.kw2 b{display:block;font:500 21px/1.3 Playfair,serif}.kw2 span{color:var(--doux)}
+.fl3{margin-top:24px}.fl3 li{display:grid;grid-template-columns:1fr auto;grid-template-areas:'h p' 'd b';gap:8px 18px;align-items:center;padding:18px 0;border-top:1px solid var(--ligne)}.fl3 h3{font-size:26px}.fl3 .d{color:var(--doux);font-size:15px}.fl3 .prix{text-align:right}.fl3 h3{grid-area:h}.fl3 .d{grid-area:d}.fl3 .prix{grid-area:p}.fl3 .b{grid-area:b;min-height:44px}
+.nuit{--fond:var(--nuit);--encre:#FBF5EA;--doux:#D6C6B6;--ligne:#57402F;--it:#F3D9A4;background:var(--nuit);color:var(--encre);margin-top:104px;padding-bottom:104px}.kn{display:grid;grid-template-columns:5fr 6fr;gap:72px}.kn .b{margin-top:26px}.ac2{border-top:1px solid var(--ligne)}.ac2:last-child{border-bottom:1px solid var(--ligne)}.ac2 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:68px;font:500 24px/1.2 Playfair,serif}.ac2 summary::-webkit-details-marker{display:none}.ac2 summary::after{content:"+";font:300 26px/1 Inter;color:#E0BC6F}.ac2[open] summary::after{content:"\2212"}.ac2 img{border-radius:16px;aspect-ratio:16/8}.ac2 p{padding:16px 0 24px;color:var(--doux)}
+.av3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}.av3 blockquote{margin:0;border-top:1px solid var(--ligne);padding-top:22px}.av3 p{font:italic 400 21px/1.45 Playfair,serif}.av3 footer{margin-top:14px;color:var(--doux);font-size:15px}
+.lg{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}.mo{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:300px 240px;gap:6px;border-radius:var(--rond);overflow:hidden;margin-top:36px}.mo figure{margin:0;position:relative;overflow:hidden;min-width:0}.mo figure:nth-child(1),.mo figure:nth-child(2){grid-column:span 2}.mo figure:nth-child(4){grid-column:span 2}.mo img{position:absolute;inset:0}.mo figcaption{position:absolute;left:12px;bottom:12px;background:#fffcf6f2;color:var(--nuit);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:500}
+.li2{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:center}.li2 figure{margin:0;min-width:0}.li2 .qmap-cap,.li2 .qmap-cap *{color:var(--doux)}.li2 .qmap,.li2 .qmap-depth{border-radius:var(--rond)}.li2 dl{margin:24px 0 0}.li2 dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--ligne)}.li2 dd{margin:0;font-weight:600;text-align:right}
+.fq{display:grid;grid-template-columns:4fr 7fr;gap:64px}details.q summary{font:500 21px/1.35 Playfair,serif}
+.pd{margin-top:104px;border-top:1px solid var(--ligne);padding:56px 0 64px}.pd .w{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}.pd .logo{font:500 30px/1.1 Playfair,serif}.pd p{color:var(--doux);max-width:36ch;margin-top:10px}.pd a{display:flex;min-height:40px;align-items:center;text-decoration:none}.pd a:hover{text-decoration:underline}
+@media(max-width:1023px){.tp nav{display:none}.ac{margin-left:auto}.mn{display:block}.bloc,.bloc.inv,.kn,.li2,.fq{grid-template-columns:1fr}.kn,.li2,.fq{gap:36px}.bloc.inv .ph{order:0}.bloc .ph{min-height:380px}.av3{grid-template-columns:1fr;gap:28px}.c3{grid-template-columns:1fr}.c3 .carte{min-height:420px}}
+@media(max-width:767px){body{--bord:10px;--rond:20px}.tp .w{min-height:62px;gap:10px}.tp .logo{font-size:20px}.ct{display:none!important}.en{padding:0 6px}.s2{padding-top:72px}.s3{padding-top:72px}.c2{grid-template-columns:1fr}.carte{min-height:400px}.c3 .carte{min-height:360px}.ct1{padding:20px}.cadre::before{background:linear-gradient(0deg,#1c0e08f2 12%,#1c0e08b3 45%,#1c0e0800 82%)}.tx2{padding:28px 22px}.fi,.fi .tx2,.av,.av .tx2{min-height:520px}.bande{display:grid;gap:8px;padding:18px 0}.bloc .ph{min-height:300px}.mo{grid-template-columns:1fr 1fr;grid-template-rows:230px 180px 230px}.mo figure:nth-child(4){grid-column:auto}.mo figure:nth-child(5){grid-column:1/-1}.mo figure:nth-child(1){grid-column:1/-1}.mo figure:nth-child(2){grid-column:1/-1;grid-row:3}.mo figure:nth-child(5){display:none}.mo figcaption{font-size:12.5px;padding:5px 11px;left:8px;bottom:8px}.fl3 li{grid-template-areas:'h p' 'd p' 'b b'}.nuit{margin-top:72px;padding-bottom:72px}.pd{margin-top:72px;padding-bottom:110px}.pd .w{grid-template-columns:1fr 1fr}.pd .w>:first-child{grid-column:1/-1}.b{padding:0 18px}}
+@media(max-width:374px){.en{display:none}.tp .logo{font-size:18px}.ac .b{padding:0 14px}}
+.hero{padding-top:34px}.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}.hero h1{font-size:clamp(40px,4.6vw,70px);max-width:19ch}.tri{display:flex;gap:6px;padding:5px;border:1px solid var(--ligne);border-radius:99px;background:#FFFCF6}.tri button{min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}.tri [aria-pressed=true]{background:var(--nuit);color:#fff}.tri [data-k=ayi][aria-pressed=true]{background:var(--terra)}
+.mz{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;grid-template-rows:1fr 1fr;gap:6px;margin:26px var(--bord) 0;height:min(calc(100svh - 440px),620px);min-height:440px;border-radius:var(--rond);overflow:hidden}.mz[hidden]{display:none}.mz figure{margin:0;position:relative;overflow:hidden;min-width:0;min-height:0}.mz img{position:absolute;inset:0}.mz figure:nth-child(1){grid-row:1/-1}.mz figure:nth-child(4){grid-column:2}.mz[data-vue=deux] figure:nth-child(2){grid-row:1/2}.mz figure:nth-child(2){grid-row:1/2;grid-column:2}.mz figure:nth-child(3){grid-column:3;grid-row:1}.mz figure:nth-child(5){grid-column:3}
+.mz figcaption{position:absolute;left:12px;bottom:12px;background:#fffcf6f2;color:var(--nuit);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:500}.res{padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}.res[data-un] {grid-template-columns:1fr}.res article{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;border-top:1px solid var(--ligne);padding-top:18px}.res article[hidden]{display:none}.res .nom{font-size:38px}.res p{color:var(--doux);grid-column:1}.res .b{grid-column:2;grid-row:1/3}.res .prix{grid-column:1}
+@media(max-width:767px){.hero{padding-top:18px}.hero h1{font-size:36px}.hd{gap:16px}.tri{width:100%}.tri button{flex:1;padding:0 6px;font-size:14px;min-height:44px}.mz{grid-template-columns:1fr 1fr;grid-template-rows:1.5fr 1fr;height:calc(100svh - 400px);min-height:330px;margin-top:14px}.mz figure:nth-child(1){grid-column:1;grid-row:1}.mz figure:nth-child(2){grid-column:2;grid-row:1}.mz figure:nth-child(3){grid-column:2;grid-row:2}.mz figure:nth-child(4){grid-column:1;grid-row:2}.mz figure:nth-child(5){display:none}.mz figcaption{font-size:12px;padding:4px 10px;left:8px;bottom:8px}.res{grid-template-columns:1fr;gap:14px;padding-top:14px}.res article{padding-top:14px}.res .nom{font-size:32px}.res p{display:none}}</style><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="barre.css"></head><body><script src="barre.js"></script><header class="tp"><div class="w"><a class="logo" href="p11.html">Maison Ayaba</a><nav aria-label="Menu principal"><a href="appartement.html?p=11#wabi-sabi">Wabi-Sabi</a><a href="appartement.html?p=11#ayi">Ayi</a><a href="#quartier">Le quartier</a><a href="univers.html?p=11">L'univers</a><a href="#avis">Avis</a></nav><div class="ac"><a class="en" href="#" lang="en">EN</a><a class="b c ct" href="https://wa.me/33666419693?text=Bonjour%2C%20j'ai%20une%20question%20sur%20vos%20appartements%20%C3%A0%20Cotonou.">Contact</a><a class="b" href="#reserver">Réserver</a><details class="mn"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="appartement.html?p=11#wabi-sabi">Wabi-Sabi</a><a href="appartement.html?p=11#ayi">Ayi</a><a href="#quartier">Le quartier</a><a href="univers.html?p=11">L'univers</a><a href="#avis">Avis</a><a href="https://wa.me/33666419693?text=Bonjour%2C%20j'ai%20une%20question%20sur%20vos%20appartements%20%C3%A0%20Cotonou.">Contact</a></div></details></div></div></header><main><section class="hero" id="choisir"><div class="w hd"><h1>Deux appartements, <em>choisissez en images.</em></h1><div class="tri" role="group" aria-label="Photos à afficher"><button type="button" data-k="deux" aria-pressed="true">Les deux</button><button type="button" data-k="wabi" aria-pressed="false">Wabi-Sabi</button><button type="button" data-k="ayi" aria-pressed="false">Ayi</button></div></div><div class="mz" data-vue="deux"><figure><img src="img/wabi-salon3.webp" alt="Wabi-Sabi, le salon" fetchpriority="high"><figcaption>Wabi-Sabi, le salon</figcaption></figure><figure><img src="img/ayi-rouge.webp" alt="Ayi, la salle à manger" fetchpriority="high"><figcaption>Ayi, la salle à manger</figcaption></figure><figure><img src="img/ayi-salon5.webp" alt="Ayi, le salon" fetchpriority="high"><figcaption>Ayi, le salon</figcaption></figure><figure><img src="img/wabi-terrasse2.webp" alt="Wabi-Sabi, la terrasse" fetchpriority="high"><figcaption>Wabi-Sabi, la terrasse</figcaption></figure><figure><img src="img/wabi-repas.webp" alt="Wabi-Sabi, la table" fetchpriority="high"><figcaption>Wabi-Sabi, la table</figcaption></figure></div><div class="mz" data-vue="wabi" hidden><figure><img src="img/wabi-salon3.webp" alt="Le salon" loading="lazy"><figcaption>Le salon</figcaption></figure><figure><img src="img/wabi-terrasse2.webp" alt="La terrasse" loading="lazy"><figcaption>La terrasse</figcaption></figure><figure><img src="img/wabi-repas.webp" alt="La table" loading="lazy"><figcaption>La table</figcaption></figure><figure><img src="img/wabi-ch1.webp" alt="Une chambre" loading="lazy"><figcaption>Une chambre</figcaption></figure><figure><img src="img/wabi-cuisine.webp" alt="La cuisine" loading="lazy"><figcaption>La cuisine</figcaption></figure></div><div class="mz" data-vue="ayi" hidden><figure><img src="img/ayi-rouge.webp" alt="La salle à manger" loading="lazy"><figcaption>La salle à manger</figcaption></figure><figure><img src="img/ayi-salon5.webp" alt="Le salon" loading="lazy"><figcaption>Le salon</figcaption></figure><figure><img src="img/ayi-rouge2.webp" alt="La table" loading="lazy"><figcaption>La table</figcaption></figure><figure><img src="img/ayi-ch3b.webp" alt="Une chambre" loading="lazy"><figcaption>Une chambre</figcaption></figure><figure><img src="img/ayi-salon2.webp" alt="Le canapé" loading="lazy"><figcaption>Le canapé</figcaption></figure></div>
+<div class="w res"><article data-a="wabi"><span class="nom">Wabi-Sabi</span><p>Murs blancs, bois clair et grande terrasse</p><span class="prix">dès <b>60 €</b> la nuit<small>≈ 40 000 FCFA</small></span><a class="b" href="appartement.html?p=11#wabi-sabi">Voir Wabi-Sabi</a></article><article data-a="ayi"><span class="nom">Ayi</span><p>Murs rouge terre, ascenseur et gardien</p><span class="prix">à partir de <b>février</b></span><a class="b" href="appartement.html?p=11#ayi">Découvrir Ayi</a></article></div></section><section class="s2" id="reserver"><div class="w"><h2>Wabi-Sabi, <em>en 1, 2 ou 3 chambres.</em></h2><p class="intro">C'est le même appartement, pour un seul groupe à la fois. Les chambres que vous ne réservez pas restent fermées.</p><div class="cartes c3"><a class="carte" target="_blank" rel="noopener" href="https://airbnb.fr/h/wabi-sabi-cotonou-1ch"><img src="img/wabi-ch1-s.webp" alt="Wabi-Sabi, chambre" loading="lazy"><span class="ct1"><span class="nom">1 chambre</span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="d">1 à 2 voyageurs, 122 m²<br>30 € par personne à deux</span><span class="prix">dès <b>60 €</b> la nuit<small>≈ 40 000 FCFA</small></span></span></a><a class="carte" target="_blank" rel="noopener" href="https://airbnb.fr/h/wabi-sabi-cotonou-2ch"><img src="img/wabi-ch2b-s.webp" alt="Wabi-Sabi, chambre" loading="lazy"><span class="ct1"><span class="nom">2 chambres</span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="d">3 à 4 voyageurs, 144 m²<br>20 € par personne à quatre</span><span class="prix">dès <b>80 €</b> la nuit<small>≈ 50 000 FCFA</small></span></span></a><a class="carte" target="_blank" rel="noopener" href="https://airbnb.fr/h/wabi-sabi-cotonou-3ch"><img src="img/wabi-ch3b-s.webp" alt="Wabi-Sabi, chambre" loading="lazy"><span class="ct1"><span class="nom">3 chambres</span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="d">5 à 6 voyageurs, 167 m²<br>moins de 17 € par personne à six</span><span class="prix">dès <b>100 €</b> la nuit<small>≈ 65 000 FCFA</small></span></span></a></div><p class="pt">Vous réservez et payez sur Airbnb.</p></div></section><section class="s2" id="accueil"><div class="w bloc inv"><div class="ph"><img src="img/wabi-terrasse2.webp" alt="Le fauteuil suspendu sur la terrasse de Wabi-Sabi" loading="lazy"></div><div class="tx"><h2>Kwabo, <em>bienvenue en fon.</em></h2><p class="intro">Dans les deux appartements, quelqu'un vous attend.</p><ol class="kw2"><li><b>Avant le vol</b><span>Un message pour caler l'heure d'arrivée et répondre à vos questions.</span></li><li><b>À l'aéroport</b><span>Le transfert jusqu'à l'appartement est offert et organisé.</span></li><li><b>À la porte</b><span>On vous accueille en personne et on vous montre comment tout fonctionne.</span></li><li><b>Pendant le séjour</b><span>Le ménage est offert tous les 3 à 4 jours.</span></li></ol></div></div></section><section class="s3" id="avis"><div class="cadre av"><img src="img/wabi-sdb.webp" alt="Une salle de bain de Wabi-Sabi, le soir" loading="lazy"><div class="tx2"><blockquote><p>« Cet appartement est l'un des meilleurs Airbnb dans lesquels j'ai jamais séjourné. Emplacement idéal pour les restaurants, les bars et la plage. »</p><footer>Benjamin, avis Airbnb</footer></blockquote><p class="pt">Superhôte Airbnb, 4,69/5 sur 36 avis, pour Wabi-Sabi.</p></div></div></section><section class="s2" id="quartier"><div class="w li2"><div><h2>Fidjrossè, <em>entre la plage et l'aéroport.</em></h2><p class="intro">Un quartier résidentiel et calme de l'ouest de Cotonou, où presque tout se fait à pied.</p><dl><div><dt>Plage, depuis Wabi-Sabi</dt><dd>10 min à pied</dd></div><div><dt>Plage, depuis Ayi</dt><dd>5 min en voiture</dd></div><div><dt>Aéroport de Cotonou</dt><dd>10 min en voiture</dd></div><div><dt>Restaurants, cafés, supermarché</dt><dd>10 min à pied</dd></div></dl><p class="pt">Sauf mention contraire, distances depuis Wabi-Sabi.</p></div><figure>
+  <div class="qmap-stage">
+  <div class="qmap-depth" aria-hidden="true"></div>
+  <div class="qmap rounded-[10px] overflow-hidden bg-[#3A2219]" data-qmap>
+    <svg viewBox="0 0 600 460" class="w-full h-auto block" role="img" aria-label="Plan schématique du quartier : Wabi-Sabi est à 10 minutes en voiture de l'aéroport et à 10 minutes à pied de la plage. Ayi, un peu plus au nord dans le même quartier, est à 5 minutes en voiture de la plage.">
+      <defs>
+        <mask id="qmap-walk-mask" maskUnits="userSpaceOnUse">
+          <path d="M224 288 C 221 314, 211 340, 204 362" pathLength="1" class="qmap-walk-reveal" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" />
+        </mask>
+        
+        <g id="qmap-palm">
+          <ellipse cx="2" cy="0" rx="11" ry="2.6" fill="#000" fill-opacity="0.2" />
+          <path d="M-2.5 0 Q 1 -15 3 -30 L 6 -30 Q 4 -15 2.5 0 Z" fill="#7A5A34" />
+          <path d="M-0.6 -6 h3.4 M0.4 -12 h3.4 M1.3 -18 h3.4 M2.1 -24 h3.4" stroke="#5A3F22" stroke-width="0.9" />
+          <g fill="#5E8442" stroke="#3B5528" stroke-width="0.8" stroke-linejoin="round">
+            <path d="M4.5 -31 Q -7 -39 -17 -27 Q -6 -34 4.5 -31 Z" />
+            <path d="M4.5 -31 Q -3 -47 -13 -45 Q -2 -42 4.5 -31 Z" />
+            <path d="M4.5 -31 Q 6 -48 3 -53 Q 11 -45 4.5 -31 Z" />
+            <path d="M4.5 -31 Q 13 -47 22 -43 Q 11 -42 4.5 -31 Z" />
+            <path d="M4.5 -31 Q 17 -39 26 -26 Q 15 -34 4.5 -31 Z" />
+          </g>
+          <circle cx="3" cy="-29.5" r="2" fill="#4A321C" /><circle cx="6.5" cy="-29" r="2" fill="#4A321C" />
+        </g>
+      </defs>
+
+      
+      <g stroke="#FAF7F2" stroke-opacity="0.07" stroke-width="2" fill="none">
+        <path d="M0 120 L600 96" /><path d="M0 200 L600 170" /><path d="M0 290 L600 262" />
+        <path d="M90 0 L120 380" /><path d="M260 0 L280 380" /><path d="M400 0 L410 370" /><path d="M530 0 L540 360" />
+        <path d="M40 60 C 200 40, 380 60, 600 30" />
+      </g>
+
+      
+      <g fill="#4A2A1E"><g transform="rotate(-3 35 80)"><rect x="22.0" y="72.5" width="26" height="15" rx="1.5" /><path d="M25.0 80 H45.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 160 66)"><rect x="148.0" y="59.0" width="24" height="14" rx="1.5" /><path d="M151.0 66 H169.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 310 72)"><rect x="297.0" y="64.5" width="26" height="15" rx="1.5" /><path d="M300.0 72 H320.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 355 82)"><rect x="344.0" y="75.0" width="22" height="14" rx="1.5" /><path d="M347.0 82 H363.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 440 62)"><rect x="427.0" y="54.5" width="26" height="15" rx="1.5" /><path d="M430.0 62 H450.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 485 78)"><rect x="473.0" y="71.0" width="24" height="14" rx="1.5" /><path d="M476.0 78 H494.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 150 135)"><rect x="138.0" y="128.0" width="24" height="14" rx="1.5" /><path d="M141.0 135 H159.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 225 152)"><rect x="214.0" y="145.0" width="22" height="14" rx="1.5" /><path d="M217.0 152 H233.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 310 140)"><rect x="298.0" y="133.0" width="24" height="14" rx="1.5" /><path d="M301.0 140 H319.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 360 152)"><rect x="347.0" y="144.5" width="26" height="15" rx="1.5" /><path d="M350.0 152 H370.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 440 130)"><rect x="427.0" y="122.5" width="26" height="15" rx="1.5" /><path d="M430.0 130 H450.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 490 152)"><rect x="478.0" y="145.0" width="24" height="14" rx="1.5" /><path d="M481.0 152 H499.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 572 128)"><rect x="561.0" y="121.0" width="22" height="14" rx="1.5" /><path d="M564.0 128 H580.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 40 240)"><rect x="29.0" y="233.0" width="22" height="14" rx="1.5" /><path d="M32.0 240 H48.0" stroke="#5C3527" stroke-width="1.2" /></g><g transform="rotate(-3 500 205)"><rect x="488.0" y="198.0" width="24" height="14" rx="1.5" /><path d="M491.0 205 H509.0" stroke="#5C3527" stroke-width="1.2" /></g></g>
+
+      
+      <g transform="translate(550 62)" fill="#C8A45C">
+        <circle r="20" fill="none" stroke="#C8A45C" stroke-opacity="0.35" stroke-width="1.2" />
+        <path d="M0 -24 L4 -4 L24 0 L4 4 L0 24 L-4 4 L-24 0 L-4 -4 Z" fill-opacity="0.3" />
+        <path d="M0 -24 L4 -4 L-4 -4 Z" fill-opacity="0.85" />
+        <circle r="2" fill-opacity="0.85" />
+        <text y="-29" text-anchor="middle" font-family="Playfair, serif" font-weight="700" font-size="13" fill-opacity="0.85">N</text>
+      </g>
+
+      
+      <path d="M0 352 C 120 344, 240 358, 360 348 S 520 340, 600 338 L600 460 L0 460 Z" fill="#A8834F" />
+      <g fill="#7E5F36" fill-opacity="0.5">
+        <circle cx="70" cy="366" r="1.2" /><circle cx="300" cy="372" r="1.2" /><circle cx="420" cy="360" r="1.2" /><circle cx="540" cy="356" r="1.2" /><circle cx="250" cy="380" r="1" /><circle cx="470" cy="368" r="1" />
+      </g>
+      
+      <path d="M0 408 C 90 402, 180 428, 270 400 S 450 380, 600 378 L600 460 L0 460 Z" fill="#243634" data-ocean class="qmap-ocean" />
+      <path pointer-events="none" d="M0 408 C 90 402, 180 428, 270 400 S 450 380, 600 378" fill="none" stroke="#FAF7F2" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" />
+      <g pointer-events="none" stroke="#9FC2BD" stroke-opacity="0.35" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <path d="M60 420 q 10 -6 20 0 t 20 0" /><path d="M330 430 q 10 -6 20 0 t 20 0" /><path d="M500 408 q 10 -6 20 0 t 20 0" /><path d="M170 444 q 10 -6 20 0 t 20 0" />
+      </g>
+      
+      <g data-surfer pointer-events="none" style="opacity: 0" transform="translate(-60 432) scale(1.6)">
+        <path d="M-14 3 q -9 -3 -20 1 M-13 5 q -7 2 -15 1" fill="none" stroke="#FAF7F2" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" />
+        <ellipse cx="0" cy="3" rx="14" ry="3.2" fill="#FAF7F2" stroke="#BE4A2F" stroke-width="1.2" />
+        <path d="M-12 3 H12" stroke="#BE4A2F" stroke-width="0.9" />
+        <g stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round">
+          <line x1="-1" y1="-8" x2="-5" y2="1" /><line x1="1" y1="-8" x2="5" y2="1" />
+          <line x1="-10" y1="-17" x2="10" y2="-14" />
+        </g>
+        <rect x="-3.4" y="-19" width="6.8" height="12" rx="3.4" fill="#C8A45C" />
+        <circle cx="0" cy="-23" r="3.8" fill="#FAF7F2" />
+      </g>
+
+      
+      <use href="#qmap-palm" transform="translate(40 401) scale(0.95)" />
+      <use href="#qmap-palm" transform="translate(440 371) scale(-0.88 0.88)" />
+      <use href="#qmap-palm" transform="translate(504 368) scale(0.9)" />
+      <use href="#qmap-palm" transform="translate(566 365) scale(-0.84 0.84)" />
+
+
+      
+      <g transform="rotate(-10 530 284)">
+        <rect x="450" y="272" width="160" height="24" rx="3" fill="#FAF7F2" fill-opacity="0.1" />
+        <path d="M462 284 H600" stroke="#FAF7F2" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="9 7" />
+      </g>
+      <text x="548" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="20" fill="#FAF7F2">Aéroport</text>
+
+
+      
+      <g transform="translate(230 86)">
+        <circle r="9" fill="#FAF7F2" fill-opacity="0.9" />
+        <path d="M-2 -6 H2 V-2 H6 V2 H2 V6 H-2 V2 H-6 V-2 H-2 Z" fill="#3E8E4A" />
+      </g>
+      <text x="244" y="92" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">Pharmacie</text>
+
+      
+      <circle cx="100" cy="100" r="6" fill="#FAF7F2" fill-opacity="0.6" />
+      <text x="100" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">Commerce</text>
+      <circle cx="119" cy="257" r="6" fill="#FAF7F2" fill-opacity="0.6" />
+      <text x="106" y="263" text-anchor="end" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">Commerce</text>
+
+      
+      <circle cx="100" cy="186" r="6" fill="#FAF7F2" fill-opacity="0.6" />
+      <text x="100" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">Salle de sport</text>
+
+      
+      <g fill="#C8A45C" fill-opacity="0.8">
+        <circle cx="112" cy="240" r="5" /><circle cx="127" cy="274" r="5" /><circle cx="108" cy="290" r="5" /><circle cx="196" cy="292" r="5" />
+      </g>
+      <text x="92" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" fill="#FAF7F2" fill-opacity="0.65">Restaurants</text>
+
+      
+      <path d="M432 300 C 396 292, 382 258, 332 250 S 278 244, 258 254" fill="none" stroke="#C8A45C" stroke-opacity="0.18" stroke-width="5" stroke-linecap="round" />
+      <path d="M432 300 C 396 292, 382 258, 332 250 S 278 244, 258 254" pathLength="1" class="qmap-drive" data-drive-path fill="none" stroke="#C8A45C" stroke-width="5" stroke-linecap="round" />
+      <g class="qmap-label qmap-label--drive">
+        <rect x="290" y="190" width="180" height="38" rx="19" fill="#2C1810" stroke="#C8A45C" stroke-opacity="0.5" />
+        <text x="380" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="19" fill="#C8A45C">10 min en voiture</text>
+      </g>
+
+      
+      <path d="M224 288 C 221 314, 211 340, 204 362" fill="none" stroke="#FAF7F2" stroke-opacity="0.12" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" />
+      <path d="M224 288 C 221 314, 211 340, 204 362" data-walk-path mask="url(#qmap-walk-mask)" fill="none" stroke="#FAF7F2" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" />
+      <g class="qmap-label qmap-label--walk">
+        <rect x="244" y="304" width="160" height="38" rx="19" fill="#2C1810" stroke="#FAF7F2" stroke-opacity="0.35" />
+        <text x="324" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="19" fill="#FAF7F2">10 min à pied</text>
+      </g>
+
+      
+      <g class="qmap-pin qmap-pin--beach" style="transform-origin: 204px 368px">
+        <circle cx="204" cy="368" r="11" fill="#FAF7F2" />
+        <circle cx="204" cy="368" r="5" fill="#C8A45C" />
+      </g>
+      <text x="224" y="378" font-family="Inter, sans-serif" font-weight="700" font-size="19" fill="#2C1810">Plage de Fidjrossè</text>
+
+      
+      <g class="qmap-parasol" style="transform-origin: 170px 362px">
+       <g transform="translate(170 362) scale(1.2) translate(-176 -366)">
+        <g transform="translate(176 366) translate(0 6)">
+          <rect x="-8" y="-4" width="16" height="36" rx="3.5" fill="#000" fill-opacity="0.22" transform="translate(2.5 2.5)" />
+          <rect x="-8" y="-4" width="16" height="36" rx="3.5" fill="#FAF7F2" />
+          <rect x="-8" y="-4" width="16" height="11" rx="3.5" fill="#BE4A2F" />
+          <path d="M-4 11 V29 M0 11 V29 M4 11 V29" stroke="#BE4A2F" stroke-opacity="0.55" stroke-width="1.5" />
+          <g class="qmap-lounger">
+            <g stroke="#7A4A2E" stroke-width="2.6" stroke-linecap="round">
+              <line x1="-4" y1="6" x2="-5.6" y2="14" />
+              <line x1="4" y1="6" x2="5.6" y2="14" />
+              <line x1="-1.8" y1="15" x2="-2.4" y2="29" />
+              <line x1="1.8" y1="15" x2="2.4" y2="29" />
+            </g>
+            <rect x="-3.8" y="3.5" width="7.6" height="12.5" rx="3.4" fill="#C8A45C" />
+            <circle cx="0" cy="0.5" r="3.8" fill="#7A4A2E" />
+          </g>
+        </g>
+        <circle cx="179" cy="370" r="18" fill="#000" fill-opacity="0.2" />
+        <g class="qmap-parasol-top" style="transform-origin: 176px 366px">
+          <path d="M176 366 L176.0 348.0 A18 18 0 0 1 188.7 353.3 Z" fill="#BE4A2F" /><path d="M176 366 L188.7 353.3 A18 18 0 0 1 194.0 366.0 Z" fill="#FAF7F2" /><path d="M176 366 L194.0 366.0 A18 18 0 0 1 188.7 378.7 Z" fill="#BE4A2F" /><path d="M176 366 L188.7 378.7 A18 18 0 0 1 176.0 384.0 Z" fill="#FAF7F2" /><path d="M176 366 L176.0 384.0 A18 18 0 0 1 163.3 378.7 Z" fill="#BE4A2F" /><path d="M176 366 L163.3 378.7 A18 18 0 0 1 158.0 366.0 Z" fill="#FAF7F2" /><path d="M176 366 L158.0 366.0 A18 18 0 0 1 163.3 353.3 Z" fill="#BE4A2F" /><path d="M176 366 L163.3 353.3 A18 18 0 0 1 176.0 348.0 Z" fill="#FAF7F2" />
+          <g stroke="#2C1810" stroke-opacity="0.25" stroke-width="0.8"><line x1="176" y1="366" x2="176.0" y2="348.0" /><line x1="176" y1="366" x2="188.7" y2="353.3" /><line x1="176" y1="366" x2="194.0" y2="366.0" /><line x1="176" y1="366" x2="188.7" y2="378.7" /><line x1="176" y1="366" x2="176.0" y2="384.0" /><line x1="176" y1="366" x2="163.3" y2="378.7" /><line x1="176" y1="366" x2="158.0" y2="366.0" /><line x1="176" y1="366" x2="163.3" y2="353.3" /></g>
+          <circle cx="176" cy="366" r="2.6" fill="#C8A45C" stroke="#2C1810" stroke-width="0.6" />
+        </g>
+       </g>
+      </g>
+
+      
+      <g class="qmap-pin qmap-pin--home" style="transform-origin: 230px 258px">
+        <g transform="translate(230 260) scale(1.05)">
+          <path d="M-17 -3 L-20 -12 L-14.5 -7.5 L-10 -18 L-5 -9.5 L0 -24 L5 -9.5 L10 -18 L14.5 -7.5 L20 -12 L17 -3 Z" fill="#F3E6CC" stroke="#C8A45C" stroke-width="1.4" stroke-linejoin="round" />
+          <rect x="-17" y="-4" width="34" height="7" fill="#BE4A2F" stroke="#C8A45C" stroke-width="1" />
+          <path d="M-8 -0.5 L-4 -3 L0 -0.5 L4 -3 L8 -0.5" fill="none" stroke="#C8A45C" stroke-width="0.9" />
+          <rect x="-14" y="3" width="28" height="19" fill="#BE4A2F" stroke="#C8A45C" stroke-width="1" />
+          <path d="M-6.5 22 V13.5 a6.5 6.5 0 0 1 13 0 V22 Z" fill="#3A2219" stroke="#C8A45C" stroke-width="1" />
+          <path d="M-10.5 22 V13 a10.5 10.5 0 0 1 21 0 V22" fill="none" stroke="#C8A45C" stroke-width="0.8" />
+        </g>
+      </g>
+      <text x="230" y="224" text-anchor="middle" font-family="Playfair, serif" font-weight="700" font-size="19" fill="#FAF7F2">Wabi-Sabi</text>
+
+      
+      <g class="qmap-ayi" style="transform-origin:230px 44px"><g transform="translate(230 42) scale(1.05)">
+<path d="M-17 -3 L-20 -12 L-14.5 -7.5 L-10 -18 L-5 -9.5 L0 -24 L5 -9.5 L10 -18 L14.5 -7.5 L20 -12 L17 -3 Z" fill="#BE4A2F" stroke="#F3E6CC" stroke-width="1.4" stroke-linejoin="round"/><rect x="-17" y="-4" width="34" height="7" fill="#C8A45C" stroke="#F3E6CC"/><path d="M-8 -0.5 L-4 -3 L0 -0.5 L4 -3 L8 -0.5" fill="none" stroke="#3A2219" stroke-width=".9"/><rect x="-14" y="3" width="28" height="19" fill="#C8A45C" stroke="#F3E6CC"/><path d="M-6.5 22 V13.5 a6.5 6.5 0 0 1 13 0 V22 Z" fill="#3A2219" stroke="#F3E6CC"/></g>
+<text x="260" y="41" font-family="Playfair,serif" font-weight="700" font-size="19" fill="#FAF7F2">Ayi</text><text x="260" y="59" font-family="Inter,sans-serif" font-size="14.5" fill="#E9D3A4">plage à 5 min en voiture</text></g><g data-walker transform="translate(207 342) scale(1.8)" style="opacity: 0; transition: opacity 250ms ease">
+        <ellipse cx="0" cy="9" rx="6" ry="1.8" fill="#000" fill-opacity="0.3" />
+        <g stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round">
+          <line class="qmap-leg qmap-leg--a" x1="0" y1="0" x2="0" y2="8" />
+          <line class="qmap-leg qmap-leg--b" x1="0" y1="0" x2="0" y2="8" />
+          <line class="qmap-arm qmap-arm--a" x1="0" y1="-8" x2="0" y2="-1.5" />
+          <line class="qmap-arm qmap-arm--b" x1="0" y1="-8" x2="0" y2="-1.5" />
+        </g>
+        <rect x="-3.4" y="-10" width="6.8" height="11" rx="3.4" fill="#C8A45C" />
+        <circle cx="0" cy="-14" r="3.8" fill="#FAF7F2" />
+      </g>
+
+      
+      <g data-car transform="translate(271.6 247.8) rotate(160.5) scale(1.35)">
+        <rect x="-12" y="-7" width="24" height="14" rx="4.5" fill="#FAF7F2" stroke="#2C1810" stroke-width="1" />
+        <rect x="2.5" y="-5.5" width="5" height="11" rx="1.5" fill="#2C1810" fill-opacity="0.85" />
+        <rect x="-9" y="-5" width="3.5" height="10" rx="1.2" fill="#2C1810" fill-opacity="0.7" />
+      </g>
+
+      
+      <g data-plane-shadow transform="translate(505 288) rotate(259) scale(2.2)">
+        <path d="M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5 9 V 11 L 0 10 L -5 11 V 9 L -2 7 V 2 L -11 4.5 V 2 L -2 -3 V -8 C -2 -9.5 -1.4 -11 0 -11 Z" fill="#000" fill-opacity="0.28" />
+      </g>
+      <g data-plane transform="translate(505 288) rotate(259) scale(2.2)">
+        <path d="M0 -11 C 1.4 -11 2 -9.5 2 -8 V -3 L 11 2 V 4.5 L 2 2 V 7 L 5 9 V 11 L 0 10 L -5 11 V 9 L -2 7 V 2 L -11 4.5 V 2 L -2 -3 V -8 C -2 -9.5 -1.4 -11 0 -11 Z" fill="#C8A45C" stroke="#2C1810" stroke-width="0.6" />
+      </g>
+    </svg>
+    <div class="qmap-cloud" aria-hidden="true"></div>
+  </div>
+  </div>
+  <figcaption class="qmap-cap">
+    <span>Plan schématique, distances indicatives.</span>
+    <button type="button" data-qmap-replay hidden class="qmap-re">
+      <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" /></svg>
+      Revoir le trajet
+    </button>
+  </figcaption>
+</figure></div></section><section class="s2" id="questions"><div class="w fq"><h2>Vos <em>questions.</em></h2><div><details class="q" open><summary>Quelle différence entre les deux appartements ?</summary><p>Ayi est au 2e étage avec ascenseur, gardien, générateur et une place de parking. Wabi-Sabi est au 1er étage sans ascenseur, avec une grande terrasse, et plus près de la plage : 10 minutes à pied, ou 5 minutes en voiture depuis Ayi. Les deux se réservent en 1, 2 ou 3 chambres.</p></details>
+<details class="q"><summary>Quand Ayi sera-t-il disponible ?</summary><p>À partir de février. Écrivez-nous sur WhatsApp et nous vous prévenons dès l'ouverture des réservations. Wabi-Sabi se réserve dès maintenant.</p></details>
+<details class="q"><summary>Vais-je partager l'appartement avec d'autres voyageurs ?</summary><p>Non. Quel que soit le format, l'appartement est rien que pour vous.</p></details>
+<details class="q"><summary>Comment réserver ?</summary><p>Vous choisissez votre appartement ici, puis vous réservez et payez sur Airbnb.</p></details></div></div></section><section class="s3"><div class="cadre fi"><img src="img/wabi-terrasse.webp" alt="" loading="lazy"><div class="tx2"><h2>Préparez <em>votre séjour.</em></h2><p>Wabi-Sabi se réserve dès maintenant. Ayi vous attend à partir de février.</p><div class="bs"><a class="b" href="#reserver">Réserver Wabi-Sabi</a><a class="b c" href="https://wa.me/33666419693?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20pr%C3%A9venu%20de%20l'ouverture%20de%20l'appartement%20Ayi%20%C3%A0%20Cotonou%2C%20en%20f%C3%A9vrier.">Me prévenir pour Ayi</a></div></div></div></section></main><footer class="pd"><div class="w"><div><div class="logo">Maison Ayaba</div><p>Royauté africaine, confort contemporain. Deux appartements à Cotonou, au Bénin.</p></div><div><a href="appartement.html?p=11#wabi-sabi">Wabi-Sabi</a><a href="appartement.html?p=11#ayi">Ayi</a><a href="univers.html?p=11">L'univers</a></div><div><a href="https://wa.me/33666419693?text=Bonjour%2C%20j'ai%20une%20question%20sur%20vos%20appartements%20%C3%A0%20Cotonou.">WhatsApp</a><a href="https://www.instagram.com/maisonayaba/">Instagram</a><a href="https://www.tiktok.com/@maison.ayaba">TikTok</a></div></div></footer><div class="barre"><span><strong>Deux appartements</strong>dès 60 € la nuit</span><a class="b" href="#reserver">Choisir</a></div><script>(()=>{const b=document.querySelector('.barre'),h=document.querySelector('.hero');if(b&&h){b.classList.add('off');new IntersectionObserver(e=>b.classList.toggle('off',e[0].isIntersecting)).observe(h)}})();(()=>{const B=[...document.querySelectorAll('.tri button')];B.forEach(b=>b.onclick=()=>{const k=b.dataset.k;B.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.mz').forEach(m=>{const on=m.dataset.vue===k;m.hidden=!on;m.classList.toggle('fondu',on)});document.querySelectorAll('.res article').forEach(a=>a.hidden=k!=='deux'&&a.dataset.a!==k);const r=document.querySelector('.res');k==='deux'?r.removeAttribute('data-un'):r.setAttribute('data-un','')})})();(()=>{const PLANE = { start: 0, touch: 1300, stop: 2800 };
+const CAR = { start: 3000, end: 5400 };
+const WALK = { start: 5700, end: 7900 };
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+const easeInOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".qmap-cloud").forEach((cloud) => {
+  const io = new IntersectionObserver(([e]) => cloud.classList.toggle("is-paused", !e.isIntersecting));
+  io.observe(cloud.closest("[data-qmap]"));
+});
+document.querySelectorAll("[data-qmap]").forEach((map) => {
+  if (reduce)
+    return;
+  const svg = map.querySelector("svg");
+  const plane = svg.querySelector("[data-plane]");
+  const shadow = svg.querySelector("[data-plane-shadow]");
+  const car = svg.querySelector("[data-car]");
+  const walker = svg.querySelector("[data-walker]");
+  const drive = svg.querySelector("[data-drive-path]");
+  const walk = svg.querySelector("[data-walk-path]");
+  const home = svg.querySelector(".qmap-pin--home");
+  const beach = svg.querySelector(".qmap-pin--beach");
+  const parasol = svg.querySelector(".qmap-parasol");
+  const replay = map.closest("figure").querySelector("[data-qmap-replay]");
+  const driveLen = drive.getTotalLength();
+  const walkLen = walk.getTotalLength();
+  const HEADING = 259;
+  const placePlane = (ms) => {
+    let x, y, scale, lift;
+    if (ms < PLANE.touch) {
+      const k = clamp((ms - PLANE.start) / (PLANE.touch - PLANE.start));
+      const alt = 1 - easeOut(k);
+      x = lerp(720, 586, k);
+      y = lerp(232, 271, k);
+      scale = lerp(2.2, 3.4, alt);
+      lift = alt;
+    } else {
+      const k = easeOutQuad(clamp((ms - PLANE.touch) / (PLANE.stop - PLANE.touch)));
+      x = lerp(586, 505, k);
+      y = lerp(271, 288, k);
+      scale = 2.2;
+      lift = 0;
+    }
+    plane.setAttribute("transform", `translate(${x} ${y - lift * 30}) rotate(${HEADING}) scale(${scale})`);
+    shadow.setAttribute("transform", `translate(${x + lift * 18} ${y + lift * 12}) rotate(${HEADING}) scale(2.2)`);
+    shadow.style.opacity = String(lerp(0.35, 1, 1 - lift));
+  };
+  const along = (path, len, t, stop = 0) => {
+    const d = (len - stop) * t;
+    const p = path.getPointAtLength(d);
+    const q = path.getPointAtLength(Math.min(len, d + 1));
+    const r = path.getPointAtLength(Math.max(0, d - 1));
+    const angle = Math.atan2(q.y - r.y, q.x - r.x) * 180 / Math.PI;
+    return { x: p.x, y: p.y, angle };
+  };
+  let raf = 0;
+  let t0 = 0;
+  const frame = (now) => {
+    const ms = now - t0;
+    placePlane(ms);
+    const c = easeInOut(clamp((ms - CAR.start) / (CAR.end - CAR.start)));
+    map.style.setProperty("--drive", String(c));
+    car.style.opacity = ms >= CAR.start - 150 ? "1" : "0";
+    const cp = along(drive, driveLen, c, 15);
+    car.setAttribute("transform", `translate(${cp.x} ${cp.y}) rotate(${cp.angle}) scale(1.35)`);
+    home.classList.toggle("is-reached", c >= 1);
+    const w = clamp((ms - WALK.start) / (WALK.end - WALK.start));
+    map.style.setProperty("--walk", String(w));
+    walker.style.opacity = ms >= WALK.start - 150 && w < 1 ? "1" : "0";
+    const wp = along(walk, walkLen, w, 12);
+    walker.setAttribute("transform", `translate(${wp.x + 2} ${wp.y - 10}) scale(1.8)`);
+    map.classList.toggle("is-walking", w > 0 && w < 1);
+    beach.classList.toggle("is-reached", w >= 1);
+    parasol.classList.toggle("is-reached", w >= 1);
+    if (ms < WALK.end + 100)
+      raf = requestAnimationFrame(frame);
+    else {
+      map.classList.remove("is-playing");
+      replay.hidden = false;
+    }
+  };
+  const play = () => {
+    cancelAnimationFrame(raf);
+    map.classList.add("is-playing");
+    home.classList.remove("is-reached");
+    beach.classList.remove("is-reached");
+    parasol.classList.remove("is-reached");
+    t0 = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  map.classList.add("is-playing");
+  map.style.setProperty("--drive", "0");
+  map.style.setProperty("--walk", "0");
+  car.style.opacity = "0";
+  walker.style.opacity = "0";
+  placePlane(0);
+  const stage = map.closest(".qmap-stage");
+  const depth = stage.querySelector(".qmap-depth");
+  let played = false;
+  let ticking = false;
+  let lastP = "";
+  const lift = () => {
+    ticking = false;
+    const r = stage.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.bottom < 0 || r.top > vh)
+      return;
+    const p = clamp((vh - r.top) / (vh * 0.6));
+    const key = p.toFixed(3);
+    if (key !== lastP) {
+      lastP = key;
+      const k = 1 - p;
+      const tf = `rotateX(${(k * 40).toFixed(2)}deg) rotateZ(${(k * -4).toFixed(2)}deg) scale(${(0.9 + p * 0.1).toFixed(4)})`;
+      map.style.transform = tf;
+      depth.style.transform = tf;
+      depth.style.opacity = k.toFixed(3);
+    }
+    if (!played && p >= 1) {
+      played = true;
+      play();
+    }
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(lift);
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  lift();
+  replay.addEventListener("click", play);
+  const ocean = svg.querySelector("[data-ocean]");
+  const surfer = svg.querySelector("[data-surfer]");
+  const lounger = svg.querySelector(".qmap-lounger");
+  let surfing = false;
+  const surf = () => {
+    if (surfing || map.classList.contains("is-playing"))
+      return;
+    surfing = true;
+    lounger.style.opacity = "0";
+    surfer.style.opacity = "1";
+    const start = performance.now();
+    const ride = (now) => {
+      const k = clamp((now - start) / 4200);
+      const x = lerp(-60, 660, k);
+      const y = 432 + Math.sin(k * Math.PI * 4) * 4;
+      const tilt = Math.sin(k * Math.PI * 4 + 1) * 7;
+      surfer.setAttribute("transform", `translate(${x} ${y}) rotate(${tilt}) scale(1.6)`);
+      if (k < 1)
+        requestAnimationFrame(ride);
+      else {
+        surfer.style.opacity = "0";
+        lounger.style.opacity = "1";
+        surfing = false;
+      }
+    };
+    requestAnimationFrame(ride);
+  };
+  ocean.addEventListener("pointerenter", surf);
+  ocean.addEventListener("click", surf);
+});
+})();</script></body></html>
