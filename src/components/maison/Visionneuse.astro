@@ -2,7 +2,8 @@
 /**
  * Photos en plein écran : flèches, clavier ou doigt pour passer de l'une à l'autre.
  * Rassemble toutes les photos <Agrandir /> de la page, sans doublon (la dernière place dans la page compte :
- * la mosaïque du haut suit donc l'ordre des pièces). Échap, la croix ou un clic à côté de la photo ferment.
+ * la mosaïque du haut suit donc l'ordre des pièces). Des photos placées dans un même bloc `data-groupe` défilent
+ * entre elles seulement : sur l'accueil, on ne passe pas de Wabi-Sabi à Ayi sans s'en rendre compte. Échap, la croix ou un clic à côté de la photo ferment.
  */
 import type { Locale } from '../../i18n/utils';
 interface Props { locale: Locale }
@@ -23,14 +24,22 @@ const t = locale === 'fr'
   const visio = document.querySelector<HTMLDialogElement>('.visio');
   const boutons = [...document.querySelectorAll<HTMLButtonElement>('[data-photo]')];
   if (visio && boutons.length) {
-    const photos = new Map<string, HTMLButtonElement>();
-    boutons.forEach((b) => { photos.delete(b.dataset.photo!); photos.set(b.dataset.photo!, b); });
-    const noms = [...photos.keys()], sources = [...photos.values()];
     const piste = visio.querySelector('ul')!, legende = visio.querySelector('b')!, compte = visio.querySelector('span')!;
     const avant = visio.querySelector<HTMLButtonElement>('.va')!, apres = visio.querySelector<HTMLButtonElement>('.vs')!;
     const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const vues = sources.map(() => piste.appendChild(document.createElement('li')));
+    const groupeDe = (b: Element) => b.closest<HTMLElement>('[data-groupe]')?.dataset.groupe;
+    let noms: string[] = [], sources: HTMLButtonElement[] = [], vues: HTMLLIElement[] = [];
     let i = 0;
+
+    // Remplit le plein écran avec les photos du même groupe que celle qu'on ouvre.
+    const preparer = (groupe?: string) => {
+      const photos = new Map<string, HTMLButtonElement>();
+      boutons.filter((b) => groupeDe(b) === groupe).forEach((b) => { photos.delete(b.dataset.photo!); photos.set(b.dataset.photo!, b); });
+      noms = [...photos.keys()];
+      sources = [...photos.values()];
+      vues = sources.map(() => document.createElement('li'));
+      piste.replaceChildren(...vues);
+    };
     let glisse = false; // défilement lancé par une flèche : on ne lit pas la position en route
 
     const charger = (k: number) => {
@@ -47,8 +56,14 @@ const t = locale === 'fr'
       [i, i + 1, i - 1].forEach(charger);
       legende.textContent = sources[i].dataset.legende!;
       compte.textContent = `${i + 1} / ${noms.length}`;
-      avant.disabled = i === 0;
-      apres.disabled = i === noms.length - 1;
+      // ATTENTION : un bouton désactivé perd le focus, et les flèches du clavier ne répondraient plus.
+      // On passe donc le focus à l'autre flèche avant de désactiver la première.
+      const debut = i === 0, fin = i === noms.length - 1;
+      avant.disabled = apres.disabled = false;
+      if (fin && document.activeElement === apres) avant.focus();
+      if (debut && document.activeElement === avant) apres.focus();
+      avant.disabled = debut;
+      apres.disabled = fin;
     };
     const aller = (k: number, doux = true) => {
       i = Math.min(noms.length - 1, Math.max(0, k));
@@ -56,10 +71,10 @@ const t = locale === 'fr'
       afficher();
       piste.scrollTo({ left: i * piste.clientWidth, behavior: glisse ? 'smooth' : 'instant' });
     };
-    const ouvrir = (nom: string) => { visio.showModal(); aller(noms.indexOf(nom), false); };
+    const ouvrir = (b: HTMLButtonElement) => { preparer(groupeDe(b)); visio.showModal(); aller(noms.indexOf(b.dataset.photo!), false); };
 
-    boutons.forEach((b) => b.addEventListener('click', () => ouvrir(b.dataset.photo!)));
-    document.querySelectorAll('[data-toutes-photos]').forEach((b) => b.addEventListener('click', () => ouvrir(noms[0])));
+    boutons.forEach((b) => b.addEventListener('click', () => ouvrir(b)));
+    document.querySelectorAll('[data-toutes-photos]').forEach((b) => b.addEventListener('click', () => { preparer(groupeDe(b)); visio.showModal(); aller(0, false); }));
     avant.addEventListener('click', () => aller(i - 1));
     apres.addEventListener('click', () => aller(i + 1));
     visio.querySelector('.vx')!.addEventListener('click', () => visio.close());

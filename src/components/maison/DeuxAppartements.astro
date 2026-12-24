@@ -17,7 +17,7 @@ const cartes = [
     <div class="grid md:grid-cols-2 gap-6">
       {cartes.map((c) => (
         <a href={c.href} class="group bg-white rounded-xl overflow-hidden flex flex-col no-underline text-ayaba-dark focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra">
-          <div class="aspect-[3/2] overflow-hidden [&_img]:w-full [&_img]:h-full [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-[1.03]"><Photo nom={c.photo} alt={`${m.visite.pieces[0].nom}, ${c.nom}`} sizes="(max-width:767px) 100vw, 440px" /></div>
+          <div class="aspect-[3/2] overflow-hidden [&_img]:w-full [&_img]:h-full [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-[1.03]"><Photo nom={c.photo} alt={`${c.nom}, ${m.visite.salon}`} sizes="(max-width:767px) 100vw, 440px" /></div>
           <div class="p-6 flex flex-col grow">
             <h3 class="font-heading text-[26px] font-bold leading-tight">{c.nom}</h3>
             <p class="text-ayaba-muted mt-1 mb-4">{c.texte}</p>

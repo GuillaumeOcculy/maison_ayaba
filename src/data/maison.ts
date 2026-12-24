@@ -31,7 +31,7 @@ export const waQuestion: Record<Locale, string> = {
 };
 
 const eur = (n: number, l: Locale) => (l === 'fr' ? `${n} €` : `€${n}`);
-/** « ≈ 39 400 FCFA » sous le prix en euros : beaucoup de visiteurs comptent en FCFA (Bénin, Gabon...). */
+/** « ≈ 40 000 FCFA » sous le prix en euros : beaucoup de visiteurs comptent en FCFA (Bénin, Gabon...). */
 const cfa = (i: number, l: Locale) => `<small class="cfa">≈ ${enFcfa(apartments[i].pricePerNight.min, l)}</small>`;
 /** « dès 60 € la nuit », et l'équivalent en FCFA dessous : le prix vient de apartments.ts. */
 export const prix = (i: number, l: Locale, nuit = false) =>
@@ -65,7 +65,23 @@ const fr = {
   voir: 'Voir Wabi-Sabi', decouvrir: 'Découvrir Ayi', prevenir: "Me prévenir de l'ouverture", airbnb: 'Réserver sur Airbnb', fevrier: 'à partir de <b>février</b>',
   home: {
     description: "Deux appartements à Fidjrossè, Cotonou : Wabi-Sabi, dès 60 € la nuit, et Ayi, à partir de février 2027. 1, 2 ou 3 chambres, transfert aéroport offert à l'arrivée. Réservation sur Airbnb.",
-    h1: 'Votre adresse à <em>Cotonou</em>', wabi: 'La lumière, le bois clair, la terrasse', ayi: "L'ocre, le rouge terre, les moulures",
+    h1: 'Votre adresse à <em>Cotonou</em>', bascule: {
+      aria: 'Appartement',
+      wabi: { texte: 'Murs blancs, bois clair et terrasse au soleil, à 10 minutes à pied de la plage.', faits: [['lits', '1, 2 ou 3 chambres'], ['terrasse', 'Grande terrasse'], ['wifi', 'WiFi actif pendant les coupures']], photos: ['le salon', 'la terrasse', 'une chambre', 'la table', 'la cuisine'] },
+      ayi: { texte: "Murs rouge terre et ocre, au 2e étage d'un immeuble gardé, avec ascenseur.", faits: [['lits', '1, 2 ou 3 chambres'], ['ascenseur', 'Ascenseur et gardien'], ['courant', 'Générateur en cas de coupure'], ['parking', 'Parking pour une voiture']], photos: ['la salle à manger et son mur rouge terre', 'la salle à manger vue de côté', 'le salon et ses coussins terracotta', 'une chambre au linge terracotta', 'le salon et son fauteuil terracotta'] },
+    },
+  },
+  comparer: {
+    titre: 'Vous hésitez encore ?', disponible: 'Disponible', maintenant: 'maintenant',
+    lignes: [
+      ['Étage', '1er étage, sans ascenseur', '2e étage, avec ascenseur', 'ayi'],
+      ['Plage de Fidjrossè', '10 minutes à pied', '5 minutes en voiture', 'wabi'],
+      ['Pendant une coupure', 'WiFi sur onduleur, batteries externes dans les chambres', 'Générateur', 'ayi'],
+      ['Votre voiture', "Stationnement gratuit devant l'immeuble", 'Place de parking pour une voiture', 'ayi'],
+      ["À l'entrée de l'immeuble", 'Accueil en personne à votre arrivée', 'Accueil en personne, et un gardien', 'ayi'],
+      ["L'ambiance", 'Murs blancs, bois clair, beaucoup de lumière', 'Murs rouge terre et ocre, moulures au plafond', ''],
+      ['Chambres', '1, 2 ou 3, une salle de bain pour chacune', '1, 2 ou 3, une salle de bain et un bureau pour chacune', ''],
+    ],
   },
   formats: { titre: 'Wabi-Sabi se réserve en 1, 2 ou 3 chambres', intro: "C'est le même appartement, pour un seul groupe à la fois. Les chambres que vous ne réservez pas restent fermées." },
   quartier: {
@@ -75,9 +91,11 @@ const fr = {
   },
   visite: {
     titre: 'Faites le tour des deux', aria: 'Pièce',
+    salon: 'salon', // pour décrire les photos de salon ailleurs sur le site
+    // La table en premier : c'est là que la différence de couleur entre les deux appartements se voit le mieux.
     pieces: [
+      { nom: 'Table', wabi: ['wabi-repas', 'Une table ronde à la lumière'], ayi: ['ayi-rouge', 'Une grande table, un mur rouge terre'] },
       { nom: 'Salon', wabi: ['wabi-salon3', 'Murs blancs, bois clair, grande plante'], ayi: ['ayi-salon2', 'Murs ocre, coussins terracotta'] },
-      { nom: 'Table', wabi: ['wabi-repas', 'Une table ronde à la lumière'], ayi: ['ayi-repas2', 'Une grande table, un mur rouge terre'] },
       { nom: 'Cuisine', wabi: ['wabi-cuisine', 'Bois clair et plan de travail blanc'], ayi: ['ayi-cuisine', 'Bois brun, évier noir, lave-linge'] },
       { nom: 'Chambres', wabi: ['wabi-ch1', 'Un mur de bois derrière le lit'], ayi: ['ayi-ch3b', 'Lit clair, tête de lit en bois'] },
       { nom: 'Salles de bain', wabi: ['wabi-sdb', 'Une par chambre'], ayi: ['ayi-sdb2', 'Une par chambre, douche ouverte'] },
@@ -143,7 +161,23 @@ const en: typeof fr = {
   voir: 'See Wabi-Sabi', decouvrir: 'Discover Ayi', prevenir: 'Tell me when it opens', airbnb: 'Book on Airbnb', fevrier: 'from <b>February</b>',
   home: {
     description: 'Two apartments in Fidjrossè, Cotonou: Wabi-Sabi, from €60 a night, and Ayi, from February 2027. 1, 2 or 3 bedrooms, complimentary airport pick-up. Book on Airbnb.',
-    h1: 'Your address in <em>Cotonou</em>', wabi: 'Light, pale wood, a terrace', ayi: 'Ochre, earth red, plaster moldings',
+    h1: 'Your address in <em>Cotonou</em>', bascule: {
+      aria: 'Apartment',
+      wabi: { texte: 'White walls, pale wood and a sunny terrace, a 10-minute walk from the beach.', faits: [['lits', '1, 2 or 3 bedrooms'], ['terrasse', 'Large terrace'], ['wifi', 'WiFi that stays on during outages']], photos: ['the living room', 'the terrace', 'a bedroom', 'the table', 'the kitchen'] },
+      ayi: { texte: 'Earth-red and ochre walls, on the 2nd floor of a guarded building with an elevator.', faits: [['lits', '1, 2 or 3 bedrooms'], ['ascenseur', 'Elevator and guard'], ['courant', 'Generator during outages'], ['parking', 'Parking for one car']], photos: ['the dining room and its earth-red wall', 'the dining room from the side', 'the living room and its terracotta cushions', 'a bedroom with terracotta linen', 'the living room and its terracotta armchair'] },
+    },
+  },
+  comparer: {
+    titre: 'Still deciding?', disponible: 'Available', maintenant: 'now',
+    lignes: [
+      ['Floor', '1st floor, no elevator', '2nd floor, with elevator', 'ayi'],
+      ['Fidjrossè beach', '10-minute walk', '5-minute drive', 'wabi'],
+      ['During an outage', 'WiFi on an inverter, power banks in the bedrooms', 'Generator', 'ayi'],
+      ['Your car', 'Free parking in front of the building', 'A parking space for one car', 'ayi'],
+      ['At the building', 'In-person welcome when you arrive', 'In-person welcome, and a guard', 'ayi'],
+      ['The mood', 'White walls, pale wood, plenty of light', 'Earth-red and ochre walls, plaster moldings', ''],
+      ['Bedrooms', '1, 2 or 3, each with a bathroom', '1, 2 or 3, each with a bathroom and a desk', ''],
+    ],
   },
   formats: { titre: 'Book Wabi-Sabi with 1, 2 or 3 bedrooms', intro: "It's the same apartment, for one group at a time. The bedrooms you don't book stay closed." },
   quartier: {
@@ -153,9 +187,10 @@ const en: typeof fr = {
   },
   visite: {
     titre: 'Take a tour of both', aria: 'Room',
+    salon: 'living room', // pour décrire les photos de salon ailleurs sur le site
     pieces: [
+      { nom: 'Table', wabi: ['wabi-repas', 'A round table in the light'], ayi: ['ayi-rouge', 'A large table, an earth-red wall'] },
       { nom: 'Living room', wabi: ['wabi-salon3', 'White walls, pale wood, a tall plant'], ayi: ['ayi-salon2', 'Ochre walls, terracotta cushions'] },
-      { nom: 'Table', wabi: ['wabi-repas', 'A round table in the light'], ayi: ['ayi-repas2', 'A large table, an earth-red wall'] },
       { nom: 'Kitchen', wabi: ['wabi-cuisine', 'Pale wood and a white worktop'], ayi: ['ayi-cuisine', 'Brown wood, black sink, washing machine'] },
       { nom: 'Bedrooms', wabi: ['wabi-ch1', 'A wood wall behind the bed'], ayi: ['ayi-ch3b', 'Pale bed, wooden headboard'] },
       { nom: 'Bathrooms', wabi: ['wabi-sdb', 'One per bedroom'], ayi: ['ayi-sdb2', 'One per bedroom, open shower'] },
@@ -221,7 +256,7 @@ export const M: Record<Locale, typeof fr> = { fr, en };
 /** Photos de chaque page d'appartement : bandeau du haut, puis pièce par pièce (même ordre que `pieces`). */
 export const photos: Record<Bien, { une: string[]; pieces: string[][] }> = {
   wabi: { une: ['salon3', 'terrasse2', 'salon4', 'cuisine', 'ch1'], pieces: [['salon3', 'salon1', 'salon4'], ['terrasse2', 'terrasse'], ['repas', 'cuisine', 'cuisine2'], ['ch1', 'ch1b', 'sdb2'], ['ch2b', 'ch2', 'ch2c'], ['ch3b', 'ch3c', 'sdb']] },
-  ayi: { une: ['salon2', 'repas', 'ch3b', 'ch2', 'salon3'], pieces: [['salon2', 'salon3', 'salon4', 'entree', 'salon'], ['repas', 'repas2', 'repas3', 'cuisine', 'cuisine2'], ['ch1', 'ch1b', 'ch1d', 'sdb1', 'sdb1b'], ['ch2', 'ch2d', 'ch2c', 'sdb2'], ['ch3b', 'ch3c', 'sdb3', 'sdb3b']] },
+  ayi: { une: ['salon2', 'repas', 'ch3b', 'ch2', 'salon3'], pieces: [['salon2', 'salon3', 'salon4', 'entree', 'salon'], ['repas', 'repas2', 'repas3', 'cuisine', 'cuisine2'], ['ch1', 'ch1b', 'ch1d', 'sdb1', 'sdb1b'], ['ch2', 'ch2c', 'sdb2'], ['ch3b', 'ch3c', 'sdb3', 'sdb3b']] },
 };
 
 export const metaTitreAccueil = (l: Locale) => t(l, 'home.metaTitle');

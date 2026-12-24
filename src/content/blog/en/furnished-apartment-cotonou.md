@@ -102,7 +102,7 @@ At [Wabi-Sabi](/en/wabi-sabi/), our first apartment, here is what you get:
 - **AC in every room** — living room and bedrooms
 - **Smart lock + safe** — and a team reachable at any time, day or night
 - **Fidjrossè Jacquot** — residential neighborhood, a 10-minute walk from the beach
-- **One apartment, 3 formats** — 1, 2, or 3 bedrooms, from €60 a night (about 39,400 FCFA) depending on dates
+- **One apartment, 3 formats** — 1, 2, or 3 bedrooms, from €60 a night (about 40,000 FCFA) depending on dates
 - **Kwabo Protocol** — complimentary airport pick-up, in-person welcome, coffee ready in the kitchen
 
 Our second apartment, [Ayi](/en/ayi/), opens in February 2027: 2nd floor with an elevator, a guard, a generator and a parking space.

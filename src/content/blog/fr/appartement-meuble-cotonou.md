@@ -102,7 +102,7 @@ Un appartement haut de gamme coûte plus cher, mais le rapport qualité/prix est
 - **Clim dans chaque pièce** — salon et chambres
 - **Serrure connectée + coffre-fort** — et une équipe joignable à tout moment, y compris la nuit
 - **Fidjrossè Jacquot** — quartier résidentiel, à 10 min à pied de la plage
-- **Un appartement, 3 formats** — 1, 2 ou 3 chambres, dès 60 € la nuit (environ 39 400 FCFA) selon les dates
+- **Un appartement, 3 formats** — 1, 2 ou 3 chambres, dès 60 € la nuit (environ 40 000 FCFA) selon les dates
 - **Protocole Kwabo** — transfert aéroport offert à l'arrivée, accueil en personne, café à disposition
 
 Notre deuxième appartement, [Ayi](/fr/ayi/), ouvre en février 2027 : 2e étage avec ascenseur, gardien, générateur et une place de parking.
