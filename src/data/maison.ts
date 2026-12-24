@@ -4,6 +4,10 @@ import { apartments } from './apartments';
 import { ratingLabel, airbnbRating, whatsappNumber } from './siteConfig';
 import { legalUrls } from './legal';
 
+const lienExterne = (href: string, nom: string) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${nom}</a>`;
+const gwenaelle = lienExterne('https://www.linkedin.com/in/gwena%C3%ABlle-p%C3%A9ria-29392284/', 'Gwenaëlle Péria');
+const kazStudio = lienExterne('https://www.instagram.com/kazstudio_g/', 'Kaz Studio');
+
 /**
  * Contenu des pages « deux appartements » : accueil, Wabi-Sabi, Ayi, L'univers.
  * Ayi ouvre en février 2027 : quand il sera réservable, reprendre ici tout ce qui dit « février ».
@@ -116,7 +120,7 @@ const fr = {
   univers: {
     titre: "L'univers de Maison Ayaba, appartements à Cotonou", description: "Ayaba veut dire reine. Découvrez l'univers de Maison Ayaba : Ayi, la terre en fon, Wabi-Sabi, une invitation à ralentir, et Kwabo, notre façon de vous accueillir à Cotonou.",
     h1: 'Ayaba veut dire <em>reine</em>.', intro: "Maison Ayaba, c'est une collection d'appartements à Cotonou où chaque voyageur est reçu avec les mêmes égards.",
-    phrase: "Chaque appartement a son univers. Ce qui ne change pas, c'est la façon de vous recevoir.", deco: "Décoration imaginée avec Gwen, architecte d'intérieur chez Kaz Studio.",
+    phrase: "Chaque appartement a son univers. Ce qui ne change pas, c'est la façon de vous recevoir.", deco: `Décoration imaginée avec ${gwenaelle}, architecte d'intérieur chez ${kazStudio}.`,
     altCeramique: 'Une céramique brute devant un mur de bois, à Wabi-Sabi', altMasque: 'Un masque sculpté sur un mur enduit à la main, à Ayi',
     wabi: { mot: 'Une invitation à ralentir', textes: ["Le wabi-sabi est une philosophie japonaise qui trouve la beauté dans les choses simples et imparfaites. L'appartement la suit à la lettre : peu d'objets, bien choisis, et beaucoup de lumière.", "On s'y pose et on souffle."], details: [['u-etagere', 'Le bois', 'Des lames claires qui réchauffent les murs blancs.'], ['u-vase', 'La matière brute', 'Des céramiques irrégulières, belles telles quelles.'], ['wabi-terrasse2', 'La lumière', 'Une terrasse au soleil pour prendre son temps.']] },
     ayi: { mot: 'La terre, en fon', textes: ["L'orange brûlé que l'on retrouve partout rappelle la terre de barre, cette terre rouge que l'on voit de Ouidah à Porto-Novo.", 'Ayi ressemble à Cotonou : vivant, chaleureux, un peu solaire.'], details: [['u-mur', 'Les murs', 'Enduits à la main, beige chaud ou rouge terre.'], ['u-coussins', 'Le velours', "Un grand canapé dans lequel on s'enfonce."], ['u-cadres', 'Les œuvres', "Des motifs africains, comme des clins d'œil à la ville."]] },
@@ -194,7 +198,7 @@ const en: typeof fr = {
   univers: {
     titre: 'The world of Maison Ayaba, apartments in Cotonou', description: 'Ayaba means queen. Discover the world of Maison Ayaba: Ayi, earth in Fon, Wabi-Sabi, an invitation to slow down, and Kwabo, the way we welcome you to Cotonou.',
     h1: 'Ayaba means <em>queen</em>.', intro: 'Maison Ayaba is a collection of apartments in Cotonou where every guest is received with the same care.',
-    phrase: 'Each apartment has its own world. What never changes is the way we welcome you.', deco: 'Interiors designed with Gwen, interior architect at Kaz Studio.',
+    phrase: 'Each apartment has its own world. What never changes is the way we welcome you.', deco: `Interiors designed with ${gwenaelle}, interior architect at ${kazStudio}.`,
     altCeramique: 'A raw ceramic in front of a wood wall, at Wabi-Sabi', altMasque: 'A carved mask on a hand-plastered wall, at Ayi',
     wabi: { mot: 'An invitation to slow down', textes: ['Wabi-sabi is a Japanese philosophy that finds beauty in simple, imperfect things. The apartment follows it to the letter: a few well-chosen objects, and plenty of light.', 'You settle in and breathe.'], details: [['u-etagere', 'Wood', 'Pale slats that warm the white walls.'], ['u-vase', 'Raw materials', 'Irregular ceramics, beautiful just as they are.'], ['wabi-terrasse2', 'Light', 'A sunny terrace for taking your time.']] },
     ayi: { mot: 'Earth, in Fon', textes: ['The burnt orange you see everywhere recalls terre de barre, the red earth found from Ouidah to Porto-Novo.', 'Ayi is like Cotonou: lively, warm, a little sunny.'], details: [['u-mur', 'The walls', 'Plastered by hand, in warm beige or earth red.'], ['u-coussins', 'The velvet', 'A big sofa to sink into.'], ['u-cadres', 'The artworks', 'African patterns, a nod to the city.']] },

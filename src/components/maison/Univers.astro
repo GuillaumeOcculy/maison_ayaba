@@ -1,5 +1,5 @@
 ---
-/** Le concept, à partir des textes de Guillaume et de Gwen (Kaz Studio). */
+/** Le concept, à partir des textes de Guillaume et de Gwenaëlle Péria (Kaz Studio). */
 import type { Locale } from '../../i18n/utils';
 import { M, urls, prix, waAyi } from '../../data/maison';
 import Photo from './Photo.astro';
@@ -15,7 +15,7 @@ const chapitres = [
 ---
 <div class="h un"><Tete locale={locale} alternate={alternate} /><div class="di"><h1 class="in" set:html={x.h1} /><p class="in" style="--i:1">{x.intro}</p></div>
 <a class="pan" href="#ayi"><Photo nom="u-masque" alt={x.altMasque} sizes="(max-width:1023px) 60vw, 40vw" tot /><span class="nom">Ayi</span></a><a class="pan" href="#wabi-sabi"><Photo nom="u-ceramique" alt={x.altCeramique} sizes="(max-width:1023px) 80vw, 60vw" tot /><span class="nom">Wabi-Sabi</span></a></div>
-<section class="ph1"><div class="w"><p>{x.phrase}</p><small>{x.deco}</small></div></section>
+<section class="ph1"><div class="w"><p>{x.phrase}</p><small set:html={x.deco} /></div></section>
 {chapitres.map((c) => <section class={c.cl} id={c.id}><div class="w"><div class="hg"><div class="z"><Photo nom={c.photo} alt={`${c.nom}, ${m.visite.pieces[0].nom.toLowerCase()}`} sizes="(max-width:1023px) 100vw, 55vw" /></div><div class="tx"><h2>{c.nom}</h2><p class="mot">{c.c.mot}</p>{c.c.textes.map((t) => <p>{t}</p>)}<div class="achat"><a class="b" href={c.href}>{c.bouton}</a><span class="prix" set:html={c.prix} /></div></div></div>
 <div class="det">{c.c.details.map(([p, t, d]) => <div><div class="z"><Photo nom={p} alt="" sizes="(max-width:767px) 100vw, 33vw" /></div><b>{t}</b><span>{d}</span></div>)}</div></div></section>)}
 <section class="kwa f-nuit" id="kwabo"><div class="w"><div class="gr" aria-hidden="true">Kwabo</div><div class="hg"><h2>{x.kwabo[0]}</h2><p>{x.kwabo[1]}</p></div></div>

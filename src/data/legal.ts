@@ -25,5 +25,5 @@ export const host = {
 
 export const siteMaker = {
   name: 'Appvise Consulting',
-  url: 'https://www.appvise-consulting.com/',
+  url: 'https://www.appvise-consulting.com/site-sur-mesure',
 };
