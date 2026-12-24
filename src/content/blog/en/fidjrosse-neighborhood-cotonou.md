@@ -52,7 +52,7 @@ Whether you want to eat local for 1,500 FCFA or sit down for a proper dinner, yo
 The Atlantic coastline is Fidjrosse's biggest natural asset. From [Wabi-Sabi](/en/wabi-sabi/), a **10-minute walk** gets you to a wide sandy beach that stretches for kilometers. It's not a resort beach — it's real, wild, and beautiful.
 
 **A few things to know:**
-- The ocean current is strong — swimming isn't recommended at most spots
+- The ocean currents are strong, so swimming isn't recommended
 - Sunsets are spectacular and worth the walk every evening
 - Beach bars and restaurants set up chairs and tables on the sand, especially on weekends
 - Early morning is the best time for a peaceful walk along the shore

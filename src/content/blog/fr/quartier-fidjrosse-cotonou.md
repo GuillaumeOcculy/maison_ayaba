@@ -30,7 +30,7 @@ L'un des grands atouts de Fidjrossè, c'est sa **proximité avec l'océan**. La 
 
 La plage de Fidjrossè est longue, large, et moins fréquentée que celles du centre. Le week-end, quelques bars de plage s'animent. En semaine, c'est souvent quasi désert. Idéal pour un jogging matinal ou un coucher de soleil tranquille.
 
-**Un conseil** : la baignade à Cotonou demande de la prudence (courants forts). Renseignez-vous sur place et privilégiez les zones surveillées.
+**Un conseil** : la baignade est déconseillée, les courants sont forts. On vient ici pour marcher, boire une noix de coco et regarder le soleil se coucher.
 
 ## 10 minutes de l'aéroport
 

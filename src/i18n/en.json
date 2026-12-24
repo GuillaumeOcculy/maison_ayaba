@@ -146,7 +146,7 @@
     "faq14Q": "Where to eat nearby?",
     "faq14A": "There is a local kitchen right across the street from Wabi-Sabi (from 100 FCFA). Within a 10-minute walk: Kalebasse, Jardin de Canelya, Paul Cuisine (vegan options). The apartment kitchen also lets you prepare your own meals.",
     "faq15Q": "Is the beach nearby?",
-    "faq15A": "Yes. Fidjrossè beach is a 10-minute walk from Wabi-Sabi and a 5-minute drive from Ayi. Local atmosphere with beach bars. Cautious swimming recommended due to currents.",
+    "faq15A": "Yes. Fidjrossè beach is a 10-minute walk from Wabi-Sabi and a 5-minute drive from Ayi. Local atmosphere with beach bars. Swimming is not recommended: the currents are strong.",
     "faq16Q": "Is there air conditioning?",
     "faq16A": "Yes, in both apartments: air conditioning in every room, living room and bedrooms. At Wabi-Sabi, it stops during a power cut, but the WiFi stays on thanks to the inverter.",
     "faq19Q": "Is the apartment cleaned during my stay?",
@@ -215,8 +215,8 @@
     "plage1Detail": "A 10-minute walk from Wabi-Sabi, a 5-minute drive from Ayi",
     "plage2Name": "Atmosphere",
     "plage2Detail": "Beach frequented by locals — beach bars, coconut vendors, relaxed vibe",
-    "plage3Name": "Swimming",
-    "plage3Detail": "Currents can be strong — swim cautiously. Prefer supervised areas",
+    "plage3Name": "Good to know",
+    "plage3Detail": "Swimming is not recommended, the currents are strong. People come to walk, drink fresh coconut and watch the sunset",
     "sectionPointsInteretTitle": "Points of interest",
     "sectionPointsInteretDesc": "Cotonou and its surroundings are full of places to discover — culture, history, nature.",
     "poi1Name": "Amazon Statue",
@@ -228,7 +228,7 @@
     "poi4Name": "Fondation Zinsou",
     "poi4Detail": "Contemporary African art — free entry",
     "inlineCta1": "These spots are just minutes from our apartments",
-    "inlineCta2": "You know how to get around and where to swim — all that's missing is your apartment",
+    "inlineCta2": "You know how to get around and where to watch the sunset — all that's missing is your apartment",
     "inlineCtaLink": "See formats and prices",
     "offerTitle": "Our two apartments",
     "finalCtaTitle": "Ready to book your apartment?",
@@ -239,7 +239,7 @@
     "faqTransportQ": "How to get around Cotonou from Fidjrossè?",
     "faqTransportA": "Several options: Zem (moto-taxi, 200-500 FCFA/ride), Gozem (ride-hailing app like Uber, 500-2000 FCFA), private driver through your host (15,000-25,000 FCFA/day). Cadjehoun Airport is 10 minutes away by car.",
     "faqPlageQ": "Is the beach close to Maison Ayaba?",
-    "faqPlageA": "Yes, Fidjrossè beach is a 10-minute walk from Wabi-Sabi and a 5-minute drive from Ayi. It's a beach frequented by locals with beach bars and a relaxed atmosphere. Cautious swimming recommended due to currents."
+    "faqPlageA": "Yes, Fidjrossè beach is a 10-minute walk from Wabi-Sabi and a 5-minute drive from Ayi. It's a beach frequented by locals with beach bars and a relaxed atmosphere. Swimming is not recommended: the currents are strong."
   },
   "host": {
     "pageTitle": "Your Host — Maison Ayaba",
