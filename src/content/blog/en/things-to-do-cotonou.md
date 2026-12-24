@@ -71,7 +71,7 @@ If you have the energy:
 - **Ganvie** — the "Venice of Africa," a village built entirely on stilts in Lake Nokoue. A pirogue ride through the village takes about 2 hours and is a unique experience.
 - **Porto-Novo** — Benin's official capital, 30 minutes east. The Ethnographic Museum and the Grand Mosque (a former Brazilian-style church) are worth the trip.
 
-Otherwise, this is a perfect afternoon for relaxing at the apartment — catch up on reading, swim at the beach, or explore more of the Fidjrosse neighborhood on foot.
+Otherwise, this is a perfect afternoon for relaxing at the apartment — catch up on reading, walk along the beach, or explore more of the Fidjrosse neighborhood on foot.
 
 ### Evening: Maquis Night
 
