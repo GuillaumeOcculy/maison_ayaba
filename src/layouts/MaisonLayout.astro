@@ -1,0 +1,58 @@
+---
+/** Pages « deux appartements » (accueil, Wabi-Sabi, Ayi, L'univers) : en-tête, pied et styles propres, mêmes statistiques que le reste du site. */
+import '../styles/maison.css';
+import Mesure from '../components/seo/Mesure.astro';
+import MetaTags from '../components/seo/MetaTags.astro';
+import Pied from '../components/maison/Pied.astro';
+import { t, type Locale } from '../i18n/utils';
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Adresse de la même page dans chaque langue. */
+  adresses: Record<Locale, string>;
+  classe?: string;
+  /** Barre du bas sur téléphone : [titre, détail, bouton] et sa destination. */
+  barre?: { textes: string[]; href: string };
+}
+const { locale, title, description, adresses, classe, barre } = Astro.props;
+const externe = barre?.href.startsWith('http');
+---
+<!DOCTYPE html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="facebook-domain-verification" content="17ke4enqixazno56mck6k13pgfygyt" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#BE4A2F" />
+    <link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <MetaTags title={title} description={description} locale={locale} currentPath={adresses[locale]} alternateUrls={adresses} />
+    <Mesure />
+    <slot name="head" />
+  </head>
+  <body class={classe}>
+    <a class="saut" href="#contenu">{t(locale, 'accessibility.skipToContent')}</a>
+    <main id="contenu"><slot /></main>
+    <Pied locale={locale} alternate={adresses[locale === 'fr' ? 'en' : 'fr']} />
+    {barre && <div class="barre"><span><strong>{barre.textes[0]}</strong>{barre.textes[1]}</span><a class="b" href={barre.href} {...(externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{barre.textes[2]}</a></div>}
+    <script>
+      import { bindAirbnbCtas, track } from '../scripts/analytics';
+      bindAirbnbCtas();
+      document.querySelectorAll<HTMLElement>('a[href*="wa.me"]').forEach((a) => a.addEventListener('click', () => track('GoWhatsApp', 'whatsapp_click', { page: window.location.pathname })));
+      // Barre du bas : cachée tant que le haut de page (ou le bloc de réservation) est visible.
+      const barre = document.querySelector('.barre'), haut = document.querySelector('.h, aside');
+      if (barre && haut && 'IntersectionObserver' in window) {
+        barre.classList.add('off');
+        new IntersectionObserver((e) => barre.classList.toggle('off', e[0].isIntersecting)).observe(haut);
+      }
+      document.querySelectorAll<HTMLDetailsElement>('.menu').forEach((d) => d.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) d.open = false; }));
+    </script>
+  </body>
+</html>

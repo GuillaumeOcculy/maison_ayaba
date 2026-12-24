@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { nom: string; alt?: string; sizes?: string; tot?: boolean; id?: string }
+const { nom, alt = '', sizes = '100vw', tot = false } = Astro.props;
+const toutes = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/maison/*.jpg', { eager: true });
+const img = toutes[`../../assets/images/maison/${nom}.jpg`]?.default;
+if (!img) throw new Error(`Photo introuvable : ${nom}`);
+const widths = [480, 828, 1200, 1800].filter((w) => w < img.width).concat(Math.min(img.width, 1800)).filter((w, i, a) => a.indexOf(w) === i);
+---
+<Image src={img} alt={alt} widths={widths} sizes={sizes} width={Math.min(img.width, 1200)} format="webp" quality={76} loading={tot ? 'eager' : 'lazy'} fetchpriority={tot ? 'high' : 'auto'} decoding={tot ? 'sync' : 'async'} />

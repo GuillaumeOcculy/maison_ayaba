@@ -14,8 +14,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        // Exclude FR canonical root duplicate and paid-traffic landing pages.
-        return path !== '/fr/' && !path.startsWith('/fr/reserver-cotonou') && !path.startsWith('/en/book-cotonou');
+        // Exclude FR canonical root duplicate , paid-traffic landing pages and design proposals.
+        return path !== '/fr/' && !path.startsWith('/propositions') && !path.startsWith('/fr/reserver-cotonou') && !path.startsWith('/en/book-cotonou');
       },
     }),
   ],
