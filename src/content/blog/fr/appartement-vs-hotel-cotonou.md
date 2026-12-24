@@ -61,7 +61,7 @@ Soyons honnêtes, l'hôtel a ses avantages :
 - **Piscine** — certains hôtels de standing en ont une
 - **Room service** — petit luxe appréciable
 
-Cela dit, à Maison Ayaba, nous compensons avec une **équipe joignable sur WhatsApp à tout moment**, un accueil en personne à l'arrivée, et un transfert aéroport offert. Vous avez l'autonomie d'un appartement avec l'accompagnement d'un hôte attentif.
+Cela dit, à Maison Ayaba, nous compensons avec une **équipe joignable sur WhatsApp à tout moment**, et à l'arrivée, un accueil en personne et un transfert aéroport offert. Vous avez l'autonomie d'un appartement avec l'accompagnement d'un hôte attentif.
 
 ## Pour qui l'appartement est-il le meilleur choix ?
 

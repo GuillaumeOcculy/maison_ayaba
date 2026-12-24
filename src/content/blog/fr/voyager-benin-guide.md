@@ -95,4 +95,4 @@ L'essentiel :
 - Chaussures confortables pour marcher + tongs
 - Photocopies de vos documents (passeport, visa, carnet de vaccination)
 
-Vous voilà prêt pour le Bénin. Si vous cherchez un appartement confortable et bien équipé à Cotonou pour poser vos valises, [découvrez Maison Ayaba →](/#logements). Transfert aéroport offert, accueil en personne, et une équipe disponible pour vous accompagner tout au long du séjour.
+Vous voilà prêt pour le Bénin. Si vous cherchez un appartement confortable et bien équipé à Cotonou pour poser vos valises, [découvrez Maison Ayaba →](/#logements). Transfert aéroport offert à l'arrivée, accueil en personne, et une équipe disponible pour vous accompagner tout au long du séjour.

@@ -56,7 +56,7 @@ const fr = {
   nav: { wabi: 'Wabi-Sabi', ayi: 'Ayi', quartier: 'Le quartier', univers: "L'univers", avis: 'Avis', faq: 'Questions', reserver: 'Réserver', menu: 'Menu', langue: 'EN', langueLong: 'English', aria: 'Menu principal' },
   voir: 'Voir Wabi-Sabi', decouvrir: 'Découvrir Ayi', prevenir: "Me prévenir de l'ouverture", airbnb: 'Réserver sur Airbnb', fevrier: 'à partir de <b>février</b>',
   home: {
-    description: "Deux appartements à Fidjrossè, Cotonou : Wabi-Sabi, dès 60 € la nuit, et Ayi, à partir de février 2027. 1, 2 ou 3 chambres, transfert aéroport offert. Réservation sur Airbnb.",
+    description: "Deux appartements à Fidjrossè, Cotonou : Wabi-Sabi, dès 60 € la nuit, et Ayi, à partir de février 2027. 1, 2 ou 3 chambres, transfert aéroport offert à l'arrivée. Réservation sur Airbnb.",
     h1: 'Votre adresse à <em>Cotonou</em>', wabi: 'La lumière, le bois clair, la terrasse', ayi: "L'ocre, le rouge terre, les moulures",
   },
   formats: { titre: 'Wabi-Sabi se réserve en 1, 2 ou 3 chambres', intro: "C'est le même appartement, pour un seul groupe à la fois. Les chambres que vous ne réservez pas restent fermées." },
@@ -105,14 +105,14 @@ const fr = {
     wabi: {
       titre: 'Wabi-Sabi — un appartement Maison Ayaba à Fidjrossè, Cotonou', description: 'Appartement clair avec grande terrasse à Fidjrossè, Cotonou, à 10 minutes à pied de la plage. 1, 2 ou 3 chambres, dès 60 € la nuit, WiFi actif pendant les coupures.',
       lieu: 'un appartement Maison Ayaba, à Fidjrossè', h2: 'Un appartement clair, avec terrasse, près de la plage', nb: 'Au 1er étage, sans ascenseur.',
-      faits: [['lits', '1, 2 ou 3 chambres, une salle de bain pour chacune'], ['terrasse', 'Grande terrasse'], ['wifi', 'WiFi sur onduleur, actif pendant les coupures'], ['clim', 'Climatisation dans chaque pièce'], ['linge', 'Lave-linge'], ['mer', 'Plage de Fidjrossè à 10 minutes à pied'], ['parking', "Stationnement gratuit devant l'immeuble"], ['cle', 'Accueil en personne et transfert aéroport offert']],
+      faits: [['lits', '1, 2 ou 3 chambres, une salle de bain pour chacune'], ['terrasse', 'Grande terrasse'], ['wifi', 'WiFi sur onduleur, actif pendant les coupures'], ['clim', 'Climatisation dans chaque pièce'], ['linge', 'Lave-linge'], ['mer', 'Plage de Fidjrossè à 10 minutes à pied'], ['parking', "Stationnement gratuit devant l'immeuble"], ['cle', "Accueil en personne et transfert aéroport offert à l'arrivée"]],
       pieces: ['Le salon', 'La terrasse', 'La table et la cuisine', 'Chambre 1', 'Chambre 2', 'Chambre 3'],
       autre: ['Ayi ouvre en février', '1 à 3 chambres, un ascenseur, un générateur et une place de parking.', 'Voir Ayi', "La salle à manger d'Ayi"],
     },
     ayi: {
       titre: 'Ayi — un appartement Maison Ayaba à Cotonou, dès février 2027', description: "Ayi, un appartement ocre et rouge terre à Cotonou, dans un immeuble gardé avec ascenseur, générateur et parking. 1, 2 ou 3 chambres, à partir de février 2027.",
       lieu: 'un appartement Maison Ayaba, à partir de février 2027', h2: 'Un appartement ocre et rouge terre, dans un immeuble gardé', nb: '',
-      faits: [['ascenseur', '2e étage avec ascenseur'], ['courant', 'Générateur en cas de coupure'], ['clim', 'Climatisation dans chaque pièce'], ['linge', 'Lave-linge'], ['parking', 'Place de parking pour une voiture'], ['gardien', "Gardien dans l'immeuble"], ['lits', '1, 2 ou 3 chambres, une salle de bain et un bureau pour chacune'], ['mer', 'Plage de Fidjrossè à 5 minutes en voiture'], ['cle', 'Accueil en personne et transfert aéroport offert']],
+      faits: [['ascenseur', '2e étage avec ascenseur'], ['courant', 'Générateur en cas de coupure'], ['clim', 'Climatisation dans chaque pièce'], ['linge', 'Lave-linge'], ['parking', 'Place de parking pour une voiture'], ['gardien', "Gardien dans l'immeuble"], ['lits', '1, 2 ou 3 chambres, une salle de bain et un bureau pour chacune'], ['mer', 'Plage de Fidjrossè à 5 minutes en voiture'], ['cle', "Accueil en personne et transfert aéroport offert à l'arrivée"]],
       pieces: ['Le salon', 'La table et la cuisine', 'Chambre 1 et sa salle de bain', 'Chambre 2 et sa salle de bain', 'Chambre 3 et sa salle de bain'],
       autre: ['Vous venez avant février ? Wabi-Sabi est ouvert', 'Une grande terrasse, 1 à 3 chambres, dès 60 € la nuit.', 'Voir Wabi-Sabi', 'La terrasse de Wabi-Sabi'],
     },
@@ -134,7 +134,7 @@ const en: typeof fr = {
   nav: { wabi: 'Wabi-Sabi', ayi: 'Ayi', quartier: 'The area', univers: 'Our world', avis: 'Reviews', faq: 'Questions', reserver: 'Book', menu: 'Menu', langue: 'FR', langueLong: 'Français', aria: 'Main menu' },
   voir: 'See Wabi-Sabi', decouvrir: 'Discover Ayi', prevenir: 'Tell me when it opens', airbnb: 'Book on Airbnb', fevrier: 'from <b>February</b>',
   home: {
-    description: 'Two apartments in Fidjrossè, Cotonou: Wabi-Sabi, from €60 a night, and Ayi, from February 2027. 1, 2 or 3 bedrooms, complimentary airport transfer. Book on Airbnb.',
+    description: 'Two apartments in Fidjrossè, Cotonou: Wabi-Sabi, from €60 a night, and Ayi, from February 2027. 1, 2 or 3 bedrooms, complimentary airport pick-up. Book on Airbnb.',
     h1: 'Your address in <em>Cotonou</em>', wabi: 'Light, pale wood, a terrace', ayi: 'Ochre, earth red, plaster moldings',
   },
   formats: { titre: 'Book Wabi-Sabi with 1, 2 or 3 bedrooms', intro: "It's the same apartment, for one group at a time. The bedrooms you don't book stay closed." },
@@ -183,14 +183,14 @@ const en: typeof fr = {
     wabi: {
       titre: 'Wabi-Sabi — a Maison Ayaba apartment in Fidjrossè, Cotonou', description: 'A bright apartment with a large terrace in Fidjrossè, Cotonou, a 10-minute walk from the beach. 1, 2 or 3 bedrooms, from €60 a night, WiFi that stays on during outages.',
       lieu: 'a Maison Ayaba apartment, in Fidjrossè', h2: 'A bright apartment with a terrace, near the beach', nb: 'On the 1st floor (one flight up), no elevator.',
-      faits: [['lits', '1, 2 or 3 bedrooms, each with its own bathroom'], ['terrasse', 'Large terrace'], ['wifi', 'WiFi on an inverter, stays on during outages'], ['clim', 'Air conditioning in every room'], ['linge', 'Washing machine'], ['mer', 'Fidjrossè beach, a 10-minute walk'], ['parking', 'Free parking in front of the building'], ['cle', 'In-person welcome and complimentary airport transfer']],
+      faits: [['lits', '1, 2 or 3 bedrooms, each with its own bathroom'], ['terrasse', 'Large terrace'], ['wifi', 'WiFi on an inverter, stays on during outages'], ['clim', 'Air conditioning in every room'], ['linge', 'Washing machine'], ['mer', 'Fidjrossè beach, a 10-minute walk'], ['parking', 'Free parking in front of the building'], ['cle', 'In-person welcome and complimentary airport pick-up']],
       pieces: ['The living room', 'The terrace', 'The table and kitchen', 'Bedroom 1', 'Bedroom 2', 'Bedroom 3'],
       autre: ['Ayi opens in February', '1 to 3 bedrooms, an elevator, a generator and a parking space.', 'See Ayi', 'The dining room at Ayi'],
     },
     ayi: {
       titre: 'Ayi — a Maison Ayaba apartment in Cotonou, from February 2027', description: 'Ayi, an ochre and earth-red apartment in Cotonou, in a guarded building with an elevator, a generator and parking. 1, 2 or 3 bedrooms, from February 2027.',
       lieu: 'a Maison Ayaba apartment, from February 2027', h2: 'An ochre and earth-red apartment, in a guarded building', nb: '',
-      faits: [['ascenseur', '2nd floor with elevator'], ['courant', 'Generator for power outages'], ['clim', 'Air conditioning in every room'], ['linge', 'Washing machine'], ['parking', 'Parking space for one car'], ['gardien', 'Guard in the building'], ['lits', '1, 2 or 3 bedrooms, each with a bathroom and a desk'], ['mer', 'Fidjrossè beach, a 5-minute drive'], ['cle', 'In-person welcome and complimentary airport transfer']],
+      faits: [['ascenseur', '2nd floor with elevator'], ['courant', 'Generator for power outages'], ['clim', 'Air conditioning in every room'], ['linge', 'Washing machine'], ['parking', 'Parking space for one car'], ['gardien', 'Guard in the building'], ['lits', '1, 2 or 3 bedrooms, each with a bathroom and a desk'], ['mer', 'Fidjrossè beach, a 5-minute drive'], ['cle', 'In-person welcome and complimentary airport pick-up']],
       pieces: ['The living room', 'The table and kitchen', 'Bedroom 1 and its bathroom', 'Bedroom 2 and its bathroom', 'Bedroom 3 and its bathroom'],
       autre: ['Coming before February? Wabi-Sabi is open', 'A large terrace, 1 to 3 bedrooms, from €60 a night.', 'See Wabi-Sabi', 'The Wabi-Sabi terrace'],
     },

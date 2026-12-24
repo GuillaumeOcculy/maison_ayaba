@@ -1,0 +1,8 @@
+---
+/** Une photo qui s'ouvre en grand au clic. À utiliser avec <Visionneuse /> une fois dans la page. */
+import type { Locale } from '../../i18n/utils';
+import Photo from './Photo.astro';
+interface Props { locale: Locale; nom: string; alt: string; legende: string; sizes?: string; tot?: boolean }
+const { locale, nom, alt, legende, sizes, tot } = Astro.props;
+---
+<button type="button" class="z" data-photo={nom} data-legende={legende} aria-label={`${locale === 'fr' ? 'Agrandir la photo' : 'Enlarge photo'} : ${legende}`}><Photo nom={nom} alt={alt} sizes={sizes} tot={tot} /></button>

@@ -2,13 +2,16 @@
 /** `annonce` : page des publicités, sans lien qui fait quitter la page. */
 import type { Locale } from '../../../i18n/utils';
 import { M, urls } from '../../../data/maison';
+import Agrandir from '../Agrandir.astro';
+import Visionneuse from '../Visionneuse.astro';
 import Photo from '../Photo.astro';
 interface Props { locale: Locale; annonce?: boolean }
 const { locale, annonce = false } = Astro.props;
 const m = M[locale], u = urls[locale];
 ---
 <section class="s f-blanc vis" id="photos"><div class="w"><div class="lig"><h2>{m.visite.titre}</h2><div style="min-width:0;max-width:100%"><div class="pcs" role="tablist" aria-label={m.visite.aria}>{m.visite.pieces.map((p, i) => <button role="tab" type="button" id={`piece-${i}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`vue-${i}`} tabindex={i === 0 ? 0 : -1}>{p.nom}</button>)}</div></div></div>
-{m.visite.pieces.map((p, i) => <div class="faces" role="tabpanel" id={`vue-${i}`} aria-labelledby={`piece-${i}`} hidden={i > 0}>{([['Wabi-Sabi', p.wabi, u.wabi], ['Ayi', p.ayi, u.ayi]] as const).map(([nom, [photo, texte], href]) => <article>{annonce ? <div class="z"><Photo nom={photo} alt={`${nom}, ${p.nom.toLowerCase()}`} sizes="50vw" /></div> : <a class="z" href={href}><Photo nom={photo} alt={`${nom}, ${p.nom.toLowerCase()}`} sizes="50vw" /></a>}<span class="nom">{nom}</span><p>{texte}</p></article>)}</div>)}</div></section>
+{m.visite.pieces.map((p, i) => <div class="faces" role="tabpanel" id={`vue-${i}`} aria-labelledby={`piece-${i}`} hidden={i > 0}>{([['Wabi-Sabi', p.wabi, u.wabi], ['Ayi', p.ayi, u.ayi]] as const).map(([nom, [photo, texte], href]) => <article>{annonce ? <Agrandir locale={locale} nom={photo} legende={`${nom}, ${p.nom.toLowerCase()}`} alt={`${nom}, ${p.nom.toLowerCase()}`} sizes="50vw" /> : <a class="z" href={href}><Photo nom={photo} alt={`${nom}, ${p.nom.toLowerCase()}`} sizes="50vw" /></a>}<span class="nom">{nom}</span><p>{texte}</p></article>)}</div>)}</div></section>
+{annonce && <Visionneuse locale={locale} />}
 
 <script>
   const onglets = [...document.querySelectorAll<HTMLButtonElement>('.pcs [role=tab]')];

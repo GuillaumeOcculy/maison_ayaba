@@ -1,0 +1,80 @@
+---
+/**
+ * Photos en plein écran : flèches, clavier ou doigt pour passer de l'une à l'autre.
+ * Rassemble toutes les photos <Agrandir /> de la page, sans doublon (la dernière place dans la page compte :
+ * la mosaïque du haut suit donc l'ordre des pièces). Échap, la croix ou un clic à côté de la photo ferment.
+ */
+import type { Locale } from '../../i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = locale === 'fr'
+  ? { titre: 'Photos en grand', fermer: 'Fermer', avant: 'Photo précédente', apres: 'Photo suivante' }
+  : { titre: 'Enlarged photos', fermer: 'Close', avant: 'Previous photo', apres: 'Next photo' };
+---
+<dialog class="visio" aria-label={t.titre}>
+  <ul></ul>
+  <button type="button" class="vx" aria-label={t.fermer}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+  <button type="button" class="vf va" aria-label={t.avant}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg></button>
+  <button type="button" class="vf vs" aria-label={t.apres}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg></button>
+  <p aria-live="polite"><b></b><span></span></p>
+</dialog>
+
+<script>
+  const visio = document.querySelector<HTMLDialogElement>('.visio');
+  const boutons = [...document.querySelectorAll<HTMLButtonElement>('[data-photo]')];
+  if (visio && boutons.length) {
+    const photos = new Map<string, HTMLButtonElement>();
+    boutons.forEach((b) => { photos.delete(b.dataset.photo!); photos.set(b.dataset.photo!, b); });
+    const noms = [...photos.keys()], sources = [...photos.values()];
+    const piste = visio.querySelector('ul')!, legende = visio.querySelector('b')!, compte = visio.querySelector('span')!;
+    const avant = visio.querySelector<HTMLButtonElement>('.va')!, apres = visio.querySelector<HTMLButtonElement>('.vs')!;
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const vues = sources.map(() => piste.appendChild(document.createElement('li')));
+    let i = 0;
+    let glisse = false; // défilement lancé par une flèche : on ne lit pas la position en route
+
+    const charger = (k: number) => {
+      const vue = vues[k];
+      if (!vue || vue.firstChild) return;
+      const petite = sources[k].querySelector('img')!, grande = new Image();
+      grande.sizes = '100vw';
+      grande.srcset = petite.srcset;
+      grande.src = petite.src;
+      grande.alt = petite.alt || sources[k].dataset.legende!;
+      vue.append(grande);
+    };
+    const afficher = () => {
+      [i, i + 1, i - 1].forEach(charger);
+      legende.textContent = sources[i].dataset.legende!;
+      compte.textContent = `${i + 1} / ${noms.length}`;
+      avant.disabled = i === 0;
+      apres.disabled = i === noms.length - 1;
+    };
+    const aller = (k: number, doux = true) => {
+      i = Math.min(noms.length - 1, Math.max(0, k));
+      glisse = doux && !calme.matches;
+      afficher();
+      piste.scrollTo({ left: i * piste.clientWidth, behavior: glisse ? 'smooth' : 'instant' });
+    };
+    const ouvrir = (nom: string) => { visio.showModal(); aller(noms.indexOf(nom), false); };
+
+    boutons.forEach((b) => b.addEventListener('click', () => ouvrir(b.dataset.photo!)));
+    document.querySelectorAll('[data-toutes-photos]').forEach((b) => b.addEventListener('click', () => ouvrir(noms[0])));
+    avant.addEventListener('click', () => aller(i - 1));
+    apres.addEventListener('click', () => aller(i + 1));
+    visio.querySelector('.vx')!.addEventListener('click', () => visio.close());
+    visio.addEventListener('click', (e) => { if ((e.target as Element).matches('li, ul, dialog')) visio.close(); });
+    visio.addEventListener('keydown', (e) => {
+      const d = ({ ArrowRight: 1, ArrowLeft: -1 } as Record<string, number>)[e.key];
+      if (d) { e.preventDefault(); aller(i + d); }
+    });
+    // Au doigt ou au pavé tactile, la photo la plus visible devient la photo courante.
+    (['touchstart', 'wheel'] as const).forEach((n) => piste.addEventListener(n, () => { glisse = false; }, { passive: true }));
+    piste.addEventListener('scroll', () => {
+      const k = Math.round(piste.scrollLeft / piste.clientWidth);
+      if (glisse) { if (k === i) glisse = false; return; }
+      if (k !== i && vues[k]) { i = k; afficher(); }
+    }, { passive: true });
+    window.addEventListener('resize', () => { if (visio.open) aller(i, false); });
+  }
+</script>

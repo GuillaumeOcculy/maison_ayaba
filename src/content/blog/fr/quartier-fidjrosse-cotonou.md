@@ -36,7 +36,7 @@ La plage de Fidjrossè est longue, large, et moins fréquentée que celles du ce
 
 Fidjrossè est situé entre la plage et l'axe principal qui mène à l'aéroport international Cardinal Bernardin Gantin. Résultat : vous êtes à **10 minutes** de l'aéroport en voiture, ce qui est un vrai confort pour vos arrivées et départs.
 
-D'ailleurs, pour tous les voyageurs qui séjournent à [Maison Ayaba](/#logements), le **transfert aéroport est offert**. Vous êtes accueillis à la sortie de l'avion et déposés directement à l'appartement.
+D'ailleurs, pour tous les voyageurs qui séjournent à [Maison Ayaba](/#logements), le **transfert aéroport est offert à l'arrivée**. Vous êtes accueillis à la sortie de l'avion et déposés directement à l'appartement.
 
 ## Où manger à Fidjrossè
 
