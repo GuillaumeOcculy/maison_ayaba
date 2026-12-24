@@ -40,7 +40,7 @@ C'est probablement la différence la plus sous-estimée. Une chambre d'hôtel, c
 
 À Wabi-Sabi, vous avez un vrai salon pour vous détendre, une terrasse pour prendre votre café le matin, une cuisine pour préparer vos repas quand vous en avez envie. Si vous voyagez en famille, les enfants ont de l'espace pour jouer pendant que vous soufflez sur le canapé.
 
-Après une journée à explorer Dantokpa ou Ganvié, rentrer dans un **chez-soi** plutôt que dans une chambre impersonnelle, ça change la qualité du séjour.
+Après une journée à explorer la ville ou Ganvié, rentrer dans un **chez-soi** plutôt que dans une chambre impersonnelle, ça change la qualité du séjour.
 
 ## La cuisine : autonomie et découvertes
 

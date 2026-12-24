@@ -22,14 +22,14 @@ Fidjrosse sits in the southwestern part of Cotonou, between the city center and 
 
 - **10 minutes on foot** to the Atlantic beach from Wabi-Sabi, **5 minutes by car** from Ayi
 - **10 minutes** from Cadjehoun international airport
-- **15 minutes** from the city center (Dantokpa market, business district)
+- **15 minutes** from the city center (shops, business district)
 - Easy access to the main road toward **Ouidah** for day trips
 
 You're close enough to everything that matters, but far enough from the noise and chaos of downtown Cotonou.
 
 ## A Calm, Residential Atmosphere
 
-Unlike neighborhoods like Dantokpa or Jonquet where the energy is intense from morning to night, Fidjrosse has a relaxed, almost village-like feel. Tree-lined streets, low-rise buildings, and a pace of life that's noticeably slower than the city center.
+Unlike neighborhoods like Jonquet where the energy is intense from morning to night, Fidjrosse has a relaxed, almost village-like feel. Tree-lined streets, low-rise buildings, and a pace of life that's noticeably slower than the city center.
 
 This is where many **expats, diplomats, and Beninese professionals** choose to live. That tells you something about the quality of life here. You'll find families walking in the evening, kids playing in the streets, and a general sense of community that's hard to find closer to the center.
 

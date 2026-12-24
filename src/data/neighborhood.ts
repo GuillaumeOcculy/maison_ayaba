@@ -71,7 +71,9 @@ export const neighborhoodSections: NeighborhoodSection[] = [
     items: [
       { nameKey: 'neighborhood.poi1Name', detailKey: 'neighborhood.poi1Detail', url: 'https://maps.app.goo.gl/ELP1xqUQpeteBvjz9' },
       { nameKey: 'neighborhood.poi2Name', detailKey: 'neighborhood.poi2Detail', url: 'https://maps.app.goo.gl/QtbE9UPhMRrQZWgW6' },
-      { nameKey: 'neighborhood.poi3Name', detailKey: 'neighborhood.poi3Detail', url: 'https://maps.app.goo.gl/JEYwh4mYJFq9h16H9' },
+      // Ganvié remplace le marché Dantokpa (24/12/2026) : la presse béninoise a annoncé sa fermeture au 2 mai 2026.
+      // Pas de lien : l'ancien menait au marché.
+      { nameKey: 'neighborhood.poi3Name', detailKey: 'neighborhood.poi3Detail' },
       { nameKey: 'neighborhood.poi4Name', detailKey: 'neighborhood.poi4Detail', url: 'https://www.fondation-zinsou.org/' },
     ],
   },
