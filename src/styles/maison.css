@@ -145,6 +145,10 @@ figure{margin:0}.qmap{border-radius:14px;overflow:hidden;background:#3A2219}.qma
 .corps{display:grid;grid-template-columns:1fr 372px;gap:72px;padding:56px 0 96px}.corps h2{font-size:34px;max-width:22ch}.corps h3{font-size:27px;margin:52px 0 16px}.nb{margin-top:14px;color:var(--gris)}
 .pi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.pi .z{border-radius:10px;aspect-ratio:4/3;grid-column:span 3}.pi.n3 .z:first-child,.pi.n5 .z:first-child{grid-column:1/-1;aspect-ratio:16/9}
 aside .res{position:sticky;top:24px;border:1px solid var(--trait);border-radius:14px;padding:24px;box-shadow:0 20px 40px -28px #2c181080}aside .nom{font-size:26px;display:block}aside p{margin-top:10px;color:var(--gris)}aside .b{width:100%;margin-top:18px}aside .pt{font-size:14px}
+/* Formulaire d'Ayi (ListeAttente.astro) : hauteur réservée pour que la page ne saute pas, puis ajustée par Tally.
+   ATTENTION : ce cadre ne doit pas rester collé en haut de l'écran comme celui de Wabi-Sabi. Avec la photo, il est plus
+   haut qu'un écran d'ordinateur : le bouton d'envoi resterait hors de vue. */
+aside #prevenir{position:static;scroll-margin-top:16px}.attente{margin-top:18px}.attente iframe{display:block;width:100%;height:735px;border:0;border-radius:10px}.attente [hidden]{display:none}
 .fo{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border:1.5px solid var(--trait);border-radius:10px;padding:12px 16px;margin-top:12px;transition:border-color .2s}.fo:hover{border-color:var(--terra)}.fo small{display:block;color:var(--gris);font-size:14px}.fo .prix b{font-size:1.45em;color:var(--terra)}
 .autre{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.autre .z{border-radius:14px;aspect-ratio:16/10}
 .re{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-underline-offset:4px}

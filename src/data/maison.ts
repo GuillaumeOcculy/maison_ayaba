@@ -21,10 +21,14 @@ export const urls: Record<Locale, Record<'home' | 'wabi' | 'ayi' | 'univers' | '
   en: { home: '/en/', wabi: '/en/wabi-sabi/', ayi: '/en/ayi/', univers: '/en/our-world/', quartier: '/en/fidjrosse-cotonou/', hote: '/en/your-host/', blog: '/en/blog/', faq: '/en/faq/', legal: legalUrls.en },
 };
 
-export const waAyi: Record<Locale, string> = {
-  fr: wa("Bonjour, je souhaite être prévenu de l'ouverture de l'appartement Ayi à Cotonou, en février."),
-  en: wa('Hello, I would like to be told when the Ayi apartment in Cotonou opens, in February.'),
-};
+/** Formulaires Tally de la liste d'attente d'Ayi, un par langue (voir ListeAttente.astro). */
+export const formulaireAyi: Record<Locale, string> = { fr: 'PR0roe', en: 'Eq06pr' };
+/**
+ * Tous les boutons « Me prévenir » mènent au formulaire de la page d'Ayi.
+ * ATTENTION : pas de lien WhatsApp ici. Guillaume veut une liste de contacts, pas des messages
+ * sur son numéro ; WhatsApp reste réservé aux questions (waQuestion).
+ */
+export const prevenirAyi: Record<Locale, string> = { fr: `${urls.fr.ayi}#prevenir`, en: `${urls.en.ayi}#prevenir` };
 export const waQuestion: Record<Locale, string> = {
   fr: wa("Bonjour, j'ai une question sur vos appartements à Cotonou."),
   en: wa('Hello, I have a question about your apartments in Cotonou.'),
@@ -117,7 +121,7 @@ const fr = {
     titre: 'Vos questions', toutes: 'Toutes les questions',
     liste: [
       ['Quelle différence entre les deux appartements ?', 'Ayi est au 2e étage avec ascenseur, gardien, générateur et une place de parking. Wabi-Sabi est au 1er étage sans ascenseur, avec une grande terrasse, et plus près de la plage : 10 minutes à pied, ou 5 minutes en voiture depuis Ayi. Pour le reste, tout est pareil : climatisation dans chaque pièce, lave-linge, cuisine équipée et WiFi. Les deux se réservent en 1, 2 ou 3 chambres.'],
-      ['Quand Ayi sera-t-il disponible ?', "À partir de février 2027. Écrivez-nous sur WhatsApp et nous vous prévenons dès l'ouverture des réservations. Wabi-Sabi se réserve dès maintenant."],
+      ['Quand Ayi sera-t-il disponible ?', "À partir de février 2027. Laissez-nous votre numéro ou votre e-mail sur la page d'Ayi, et nous vous prévenons dès l'ouverture des réservations. Wabi-Sabi se réserve dès maintenant."],
       ["Vais-je partager l'appartement avec d'autres voyageurs ?", "Non. Quel que soit le format, l'appartement est rien que pour vous."],
       ['Comment réserver ?', 'Vous choisissez votre appartement ici, puis vous réservez et payez sur Airbnb.'],
     ],
@@ -127,7 +131,7 @@ const fr = {
   barre: { accueil: ['Deux appartements', barrePrix.fr, 'Choisir'], wabi: ['Wabi-Sabi', barrePrix.fr, 'Réserver'], ayi: ['Ayi', 'à partir de février', 'Me prévenir'] },
   appart: {
     un: 'un appartement Maison Ayaba', combien: 'Combien de chambres ?', paiement: 'Vous réservez et payez sur Airbnb. Frais Airbnb en plus, affichés avant le paiement.',
-    ouvre: 'À partir de février', ouvreTexte: "1, 2 ou 3 chambres, rien que pour vous. Laissez-nous un message, nous vous prévenons dès l'ouverture des réservations.", ouvreNote: 'La réservation se fera sur Airbnb, comme pour Wabi-Sabi.',
+    ouvre: 'À partir de février', ouvreTexte: "1, 2 ou 3 chambres, rien que pour vous. Laissez-nous votre nom, nous vous prévenons dès l'ouverture des réservations.", ouvreNote: 'La réservation se fera sur Airbnb, comme pour Wabi-Sabi.',
     wabi: {
       titre: 'Wabi-Sabi — un appartement Maison Ayaba à Fidjrossè, Cotonou', description: 'Appartement clair avec grande terrasse à Fidjrossè, Cotonou, à 10 minutes à pied de la plage. 1, 2 ou 3 chambres, dès 60 € la nuit, WiFi actif pendant les coupures.',
       lieu: 'un appartement Maison Ayaba, à Fidjrossè', h2: 'Un appartement clair, avec terrasse, près de la plage', nb: 'Au 1er étage, sans ascenseur.',
@@ -212,7 +216,7 @@ const en: typeof fr = {
     titre: 'Your questions', toutes: 'All questions',
     liste: [
       ["What's the difference between the two apartments?", 'Ayi is on the 2nd floor with an elevator, a guard, a generator and a parking space. Wabi-Sabi is on the 1st floor (one flight up) without an elevator, with a large terrace, and closer to the beach: a 10-minute walk, or a 5-minute drive from Ayi. Everything else is the same: air conditioning in every room, a washing machine, an equipped kitchen and WiFi. Both can be booked with 1, 2 or 3 bedrooms.'],
-      ['When will Ayi be available?', 'From February 2027. Message us on WhatsApp and we will tell you as soon as bookings open. Wabi-Sabi can be booked now.'],
+      ['When will Ayi be available?', 'From February 2027. Leave your number or email on the Ayi page and we will tell you as soon as bookings open. Wabi-Sabi can be booked now.'],
       ['Will I share the apartment with other guests?', 'No. Whichever format you book, the apartment is yours alone.'],
       ['How do I book?', 'You choose your apartment here, then book and pay on Airbnb.'],
     ],
@@ -222,7 +226,7 @@ const en: typeof fr = {
   barre: { accueil: ['Two apartments', barrePrix.en, 'Choose'], wabi: ['Wabi-Sabi', barrePrix.en, 'Book'], ayi: ['Ayi', 'from February', 'Tell me'] },
   appart: {
     un: 'a Maison Ayaba apartment', combien: 'How many bedrooms?', paiement: 'You book and pay on Airbnb. Airbnb fees are added and shown before you pay.',
-    ouvre: 'From February', ouvreTexte: '1, 2 or 3 bedrooms, yours alone. Leave us a message and we will tell you as soon as bookings open.', ouvreNote: 'You will book on Airbnb, as with Wabi-Sabi.',
+    ouvre: 'From February', ouvreTexte: '1, 2 or 3 bedrooms, yours alone. Leave us your name and we will tell you as soon as bookings open.', ouvreNote: 'You will book on Airbnb, as with Wabi-Sabi.',
     wabi: {
       titre: 'Wabi-Sabi — a Maison Ayaba apartment in Fidjrossè, Cotonou', description: 'A bright apartment with a large terrace in Fidjrossè, Cotonou, a 10-minute walk from the beach. 1, 2 or 3 bedrooms, from €60 a night, WiFi that stays on during outages.',
       lieu: 'a Maison Ayaba apartment, in Fidjrossè', h2: 'A bright apartment with a terrace, near the beach', nb: 'On the 1st floor (one flight up), no elevator.',

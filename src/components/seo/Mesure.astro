@@ -41,3 +41,8 @@ const ga4Id = import.meta.env.GA4_MEASUREMENT_ID;
 <script>
   import '../../scripts/posthog';
 </script>
+<!-- Retient le lien d'arrivée (Instagram, influenceuse...) pour la liste d'attente d'Ayi : voir provenance.ts -->
+<script>
+  import { noterProvenance } from '../../scripts/provenance';
+  noterProvenance();
+</script>

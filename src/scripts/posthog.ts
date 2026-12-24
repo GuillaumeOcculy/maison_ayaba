@@ -49,6 +49,9 @@ function suivreClic(event: MouseEvent): void {
   } else if (lien.hostname === 'wa.me') {
     const message = new URL(lien.href).searchParams.get('text') ?? '';
     capturer('clic_whatsapp', { sujet: /\bAyi\b/.test(message) ? 'Ayi' : 'question', bouton });
+  } else if (lien.hash === '#prevenir') {
+    // Va vers le formulaire d'Ayi. L'inscription elle-même est comptée à part (inscription_ayi).
+    capturer('clic_prevenir_ayi', { bouton });
   }
 }
 
