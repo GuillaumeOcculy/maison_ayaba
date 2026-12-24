@@ -2,19 +2,24 @@
 import type { Locale } from '../../i18n/utils';
 import { M, urls, prix, formats, configIds, photos, waAyi, type Bien } from '../../data/maison';
 import { apartments } from '../../data/apartments';
+import Agrandir from './Agrandir.astro';
+import Visionneuse from './Visionneuse.astro';
 import Icone from './Icone.astro';
 import Photo from './Photo.astro';
 import Tete from './Tete.astro';
 interface Props { locale: Locale; alternate: string; bien: Bien }
 const { locale, alternate, bien } = Astro.props;
 const m = M[locale], a = m.appart, b = a[bien], p = photos[bien], nom = bien === 'ayi' ? 'Ayi' : 'Wabi-Sabi', autre = bien === 'ayi' ? 'wabi' : 'ayi';
+const total = new Set([...p.une, ...p.pieces.flat()]).size;
+const piece = (x: string) => b.pieces[Math.max(0, p.pieces.findIndex((l) => l.includes(x)))];
 ---
 <Tete locale={locale} alternate={alternate} />
 <div class="w tt"><h1>{nom}</h1><p>{b.lieu}</p></div>
-<div class="w une">{p.une.map((x, i) => <div class="z"><Photo nom={`${bien}-${x}`} alt={i === 0 ? `${nom}, ${b.pieces[0].toLowerCase()}` : ''} sizes={i === 0 ? '(max-width:767px) 100vw, 50vw' : '(max-width:767px) 50vw, 25vw'} tot={i === 0} /></div>)}</div>
+<div class="w une">{p.une.map((x, i) => <Agrandir locale={locale} nom={`${bien}-${x}`} legende={piece(x)} alt={i === 0 ? `${nom}, ${b.pieces[0].toLowerCase()}` : ''} sizes={i === 0 ? '(max-width:767px) 100vw, 50vw' : '(max-width:767px) 50vw, 25vw'} tot={i === 0} />)}<button type="button" class="toutes" data-toutes-photos>{locale === 'fr' ? `Voir les ${total} photos` : `See all ${total} photos`}</button></div>
 <div class="w corps"><div><h2>{b.h2}</h2><ul class="faits">{b.faits.map(([i, t]) => <li><Icone nom={i} />{t}</li>)}</ul>{b.nb && <p class="nb">{b.nb}</p>}
-{p.pieces.map((l, k) => <Fragment><h3>{b.pieces[k]}</h3><div class={`pi n${l.length}`}>{l.map((x) => <div class="z"><Photo nom={`${bien}-${x}`} alt={`${nom}, ${b.pieces[k].toLowerCase()}`} sizes="(max-width:1023px) 100vw, 60vw" /></div>)}</div></Fragment>)}</div>
+{p.pieces.map((l, k) => <Fragment><h3>{b.pieces[k]}</h3><div class={`pi n${l.length}`}>{l.map((x) => <Agrandir locale={locale} nom={`${bien}-${x}`} legende={b.pieces[k]} alt={`${nom}, ${b.pieces[k].toLowerCase()}`} sizes="(max-width:1023px) 100vw, 60vw" />)}</div></Fragment>)}</div>
 <aside id="reserver"><div class="res">{bien === 'ayi'
   ? <Fragment><span class="nom">{a.ouvre}</span><p>{a.ouvreTexte}</p><a class="b" href={waAyi[locale]} target="_blank" rel="noopener noreferrer">{m.prevenir}</a><p class="pt">{a.ouvreNote}</p></Fragment>
   : <Fragment><span class="nom">{a.combien}</span>{formats[locale].map((f, i) => <a class="fo" href={apartments[i].airbnbUrl} target="_blank" rel="noopener noreferrer" data-airbnb-cta data-config-id={configIds[i]}><span><b>{f.nom}</b><small>{f.voyageurs}</small></span><span class="prix" set:html={prix(i, locale)} /></a>)}<p class="pt">{a.paiement}</p></Fragment>}</div></aside></div>
 <section class="s f-sable"><div class="w autre"><div class="z"><Photo nom={bien === 'ayi' ? 'wabi-terrasse' : 'ayi-repas'} alt={b.autre[3]} sizes="(max-width:1023px) 100vw, 50vw" /></div><div><h2>{b.autre[0]}</h2><p class="intro">{b.autre[1]}</p><div class="achat"><a class="b" href={urls[locale][autre]}>{b.autre[2]}</a></div></div></div></section>
+<Visionneuse locale={locale} />

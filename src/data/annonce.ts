@@ -30,7 +30,7 @@ const n = airbnbRating.count;
 export const annonce: Record<Locale, Textes> = {
   fr: {
     titre: 'Appartements à Cotonou, Fidjrossè — quartier calme, sans mauvaise surprise | Maison Ayaba',
-    description: `Deux appartements à Fidjrossè, quartier résidentiel calme de Cotonou. Superhôte Airbnb, ${ratingLabel('fr')} sur ${n} avis, photos fidèles, climatisation, transfert aéroport offert. Dès 60 € la nuit, paiement protégé par Airbnb.`,
+    description: `Deux appartements à Fidjrossè, quartier résidentiel calme de Cotonou. Superhôte Airbnb, ${ratingLabel('fr')} sur ${n} avis, photos fidèles, climatisation, transfert aéroport offert à l'arrivée. Dès 60 € la nuit, paiement protégé par Airbnb.`,
     bouton: 'Voir les prix',
     superhote: `Superhôte Airbnb, ${ratingLabel('fr')} sur ${n} avis`,
     combien: 'Combien serez-vous ?',
@@ -39,10 +39,10 @@ export const annonce: Record<Locale, Textes> = {
     mention: 'Prix par nuit selon les dates. Vous réservez sur Airbnb, paiement protégé.',
     ayi: "Notre deuxième appartement, avec ascenseur, générateur et parking.",
     faitsAria: 'Ce qui est compris à Wabi-Sabi',
-    faits: [['wifi', 'WiFi sur onduleur', 'actif pendant les coupures'], ['clim', 'Clim dans chaque pièce', 'salon et chambres'], ['avion', 'Transfert aéroport', 'offert et organisé'], ['mer', 'Plage à 10 minutes', 'à pied, depuis Wabi-Sabi']],
+    faits: [['wifi', 'WiFi sur onduleur', 'actif pendant les coupures'], ['clim', 'Clim dans chaque pièce', 'salon et chambres'], ['avion', 'Transfert aéroport', "offert à l'arrivée"], ['mer', 'Plage à 10 minutes', 'à pied, depuis Wabi-Sabi']],
     preuve: "Ils ont réservé sans nous connaître. Voilà ce qu'ils en disent.",
     frais: 'Frais Airbnb en plus, affichés avant le paiement.',
-    rassure: [['avion', 'Transfert aéroport offert et organisé'], ['cle', 'Accueil en personne à votre arrivée'], ['courant', "Électricité comprise jusqu'à 20 kWh par jour"], ['gardien', 'Réservation et paiement sécurisés sur Airbnb']],
+    rassure: [['avion', "Transfert aéroport offert à l'arrivée"], ['cle', 'Accueil en personne à votre arrivée'], ['courant', "Électricité comprise jusqu'à 20 kWh par jour"], ['gardien', 'Réservation et paiement sécurisés sur Airbnb']],
     complet: ['Vos dates sont déjà prises ?', 'Les trois formats partagent le même calendrier. Écrivez-nous : nous vous indiquons les dates libres les plus proches.', 'Écrire sur WhatsApp'],
     faqTitre: 'Avant de réserver',
     faq: [
@@ -70,7 +70,7 @@ export const annonce: Record<Locale, Textes> = {
       },
       trust: {
         h1: "Réserver à Cotonou depuis l'étranger, sans <em>mauvaise surprise</em>.",
-        texte: 'Des avis vérifiés, une équipe qui répond, un appartement conforme aux photos. Climatisation dans chaque pièce, votre salle de bain, transfert aéroport offert.',
+        texte: "Des avis vérifiés, une équipe qui répond, un appartement conforme aux photos. Climatisation dans chaque pièce, votre salle de bain, transfert aéroport offert à l'arrivée.",
         alt: 'Le salon lumineux de Wabi-Sabi, à Fidjrossè',
         souci: ["Réserver de loin, c'est faire confiance à des photos.", "Vous ne pouvez pas visiter avant de venir. Les photos sont-elles fidèles ? La clim fonctionne-t-elle vraiment ? Y aura-t-il des frais à l'arrivée ? Et s'il y a un souci, qui vous répond ?", 'Vous devez savoir exactement ce qui vous attend, avant de payer.'],
         avis: { auteur: 'Jose-Carlos', texte: "« L'appartement était propre, confortable et bien équipé, exactement comme sur les photos. »" },
@@ -78,7 +78,7 @@ export const annonce: Record<Locale, Textes> = {
       },
       airport: {
         h1: 'Vous atterrissez à Cotonou. Un chauffeur <em>vous attend</em>.',
-        texte: "Transfert aéroport offert et organisé avant votre arrivée, accueil en personne, une équipe qui répond sur WhatsApp. Vous posez vos valises et vous êtes chez vous.",
+        texte: "Transfert de l'aéroport à l'appartement offert et organisé, accueil en personne, une équipe qui répond sur WhatsApp. Vous posez vos valises et vous êtes chez vous.",
         alt: 'Le fauteuil suspendu sur la terrasse de Wabi-Sabi',
         souci: ["Le moment le plus stressant, c'est l'arrivée.", "L'avion atterrit dans une ville que vous ne connaissez pas. Trouver un taxi fiable, négocier le prix, expliquer l'adresse, trouver la bonne porte : ce n'est pas comme ça que vous voulez commencer votre séjour.", "Votre arrivée s'organise avant même que vous ne décolliez."],
         avis: { auteur: 'Estelle', texte: "« Merci au chauffeur qui est venu nous chercher à l'aéroport, et l'hôte était vraiment disponible, réactif et à l'écoute. »" },
@@ -96,7 +96,7 @@ export const annonce: Record<Locale, Textes> = {
   },
   en: {
     titre: 'Apartments in Cotonou, Fidjrossè — quiet neighborhood, no nasty surprises | Maison Ayaba',
-    description: `Two apartments in Fidjrossè, a quiet residential area of Cotonou. Airbnb Superhost, ${ratingLabel('en')} from ${n} reviews, true-to-life photos, air conditioning, complimentary airport transfer. From €60 a night, payment protected by Airbnb.`,
+    description: `Two apartments in Fidjrossè, a quiet residential area of Cotonou. Airbnb Superhost, ${ratingLabel('en')} from ${n} reviews, true-to-life photos, air conditioning, complimentary airport pick-up. From €60 a night, payment protected by Airbnb.`,
     bouton: 'See prices',
     superhote: `Airbnb Superhost, ${ratingLabel('en')} from ${n} reviews`,
     combien: 'How many of you?',
@@ -105,10 +105,10 @@ export const annonce: Record<Locale, Textes> = {
     mention: 'Price per night depending on dates. You book on Airbnb, with protected payment.',
     ayi: 'Our second apartment, with an elevator, a generator and parking.',
     faitsAria: 'Included at Wabi-Sabi',
-    faits: [['wifi', 'WiFi on a UPS', 'stays on during power cuts'], ['clim', 'A/C in every room', 'living room and bedrooms'], ['avion', 'Airport transfer', 'complimentary and arranged'], ['mer', 'Beach 10 minutes away', 'on foot, from Wabi-Sabi']],
+    faits: [['wifi', 'WiFi on a UPS', 'stays on during power cuts'], ['clim', 'A/C in every room', 'living room and bedrooms'], ['avion', 'Airport pick-up', 'complimentary and arranged'], ['mer', 'Beach 10 minutes away', 'on foot, from Wabi-Sabi']],
     preuve: "They booked without knowing us. Here's what they say.",
     frais: 'Airbnb fees extra, shown before you pay.',
-    rassure: [['avion', 'Complimentary airport transfer, arranged for you'], ['cle', 'Welcomed in person when you arrive'], ['courant', 'Electricity included up to 20 kWh a day'], ['gardien', 'Secure booking and payment on Airbnb']],
+    rassure: [['avion', 'Complimentary airport pick-up, arranged for you'], ['cle', 'Welcomed in person when you arrive'], ['courant', 'Electricity included up to 20 kWh a day'], ['gardien', 'Secure booking and payment on Airbnb']],
     complet: ['Your dates already taken?', 'All three formats share one calendar. Message us and we will point you to the nearest free dates.', 'Message us on WhatsApp'],
     faqTitre: 'Before you book',
     faq: [
@@ -136,7 +136,7 @@ export const annonce: Record<Locale, Textes> = {
       },
       trust: {
         h1: 'Book in Cotonou from abroad, with <em>no nasty surprises</em>.',
-        texte: 'Verified reviews, a team that answers, an apartment true to the photos. Air conditioning in every room, your own bathroom, complimentary airport transfer.',
+        texte: 'Verified reviews, a team that answers, an apartment true to the photos. Air conditioning in every room, your own bathroom, complimentary airport pick-up.',
         alt: 'The bright living room at Wabi-Sabi, in Fidjrossè',
         souci: ['Booking from afar means trusting photos.', "You can't visit before you come. Are the photos accurate? Does the air conditioning really work? Will there be fees on arrival? And if something goes wrong, who answers?", 'You should know exactly what awaits you before you pay.'],
         avis: { auteur: 'Jose-Carlos', texte: '“The apartment was clean, cozy, and well equipped, exactly as shown in the pictures.”' },
@@ -144,7 +144,7 @@ export const annonce: Record<Locale, Textes> = {
       },
       airport: {
         h1: 'You land in Cotonou. A driver is <em>waiting for you</em>.',
-        texte: "Complimentary airport transfer arranged before you arrive, an in-person welcome, a team that answers on WhatsApp. You drop your bags and you're home.",
+        texte: "Complimentary airport pick-up arranged before you arrive, an in-person welcome, a team that answers on WhatsApp. You drop your bags and you're home.",
         alt: 'The hanging chair on the terrace at Wabi-Sabi',
         souci: ['The most stressful moment is the arrival.', "Your plane lands in a city you don't know. Finding a reliable taxi, negotiating the fare, explaining the address, finding the right door: that's not how you want to start your stay.", 'Your arrival is arranged before you even take off.'],
         avis: { auteur: 'Estelle', texte: '“Thanks to the driver who picked us up at the airport, and the host was truly available, responsive and attentive.”' },

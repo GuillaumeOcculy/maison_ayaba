@@ -122,4 +122,4 @@ Here's what a smooth arrival looks like:
 
 That's the experience we aim for at [Maison Ayaba](/en/#logements): you step off the plane and into comfort, without the usual first-day stress of figuring things out in a new country.
 
-[See formats and prices — the airport transfer is complimentary →](/en/#logements)
+[See formats and prices — airport pick-up is complimentary →](/en/#logements)
