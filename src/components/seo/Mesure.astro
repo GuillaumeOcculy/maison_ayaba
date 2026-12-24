@@ -1,5 +1,5 @@
 ---
-/** Pixel Meta + GA4, partagés par toutes les pages publiques du site. */
+/** Pixel Meta, GA4 et PostHog, partagés par toutes les pages publiques du site. */
 interface Props { /** Page des publicités : compte aussi une vue de contenu. */ annonce?: boolean }
 const { annonce = false } = Astro.props;
 const ga4Id = import.meta.env.GA4_MEASUREMENT_ID;
@@ -38,3 +38,6 @@ const ga4Id = import.meta.env.GA4_MEASUREMENT_ID;
          Event params: config (1ch/2ch/3ch), page (pathname). -->
   </Fragment>
 )}
+<script>
+  import '../../scripts/posthog';
+</script>
