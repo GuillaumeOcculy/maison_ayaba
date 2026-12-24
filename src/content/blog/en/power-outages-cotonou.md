@@ -11,7 +11,7 @@ faqItems:
   - question: "What is an automatic inverter and why does it matter?"
     answer: "An inverter is a battery-backed system that kicks in instantly when the grid drops. Unlike a generator, there's no delay and no noise for the devices it powers. Not every inverter covers the whole home: always ask which devices stay on."
   - question: "Can I work remotely from Cotonou despite power outages?"
-    answer: "Yes, if your connection is backed up. At Maison Ayaba, a dedicated inverter keeps the WiFi on during outages, so you can keep working. The air conditioning and the lights stop for the duration of the outage."
+    answer: "Yes, if your connection is backed up. At Wabi-Sabi, one of our two apartments, a dedicated inverter keeps the WiFi on during outages, so you can keep working. The air conditioning and the lights stop for the duration of the outage."
 ---
 
 If there's one thing that catches first-time visitors to Cotonou off guard, it's the power situation. **Electricity in Benin is not as reliable as what you're used to in Europe or North America.** But once you understand how it works and how to prepare, it becomes a minor inconvenience rather than a trip-ruining problem.
@@ -47,10 +47,10 @@ Not all backup solutions are equal. Here's what you'll encounter in Cotonou:
 Unfortunately common in budget accommodations. When the power goes, everything goes. You wait it out.
 
 ### 2. Generator (groupe electrogene)
-Better than nothing, but far from ideal. Generators are **loud**, take **several minutes to start**, produce **fumes**, and often only power part of the building. Many hosts turn them off at night to avoid noise complaints.
+A generator can power **far more than the WiFi**. The downsides: it makes noise, and it can take **a few minutes to start** if nobody is looking after it. Ask who switches it on, and what it powers.
 
 ### 3. Automatic inverter (onduleur)
-This is the gold standard. An inverter is a battery-backed system that switches on **instantly** when the grid drops. No noise, no fumes, no delay. What it keeps running depends on its size: some cover a whole home, many cover the essentials, such as the WiFi.
+The most discreet option. An inverter is a battery-backed system that switches on **instantly** when the grid drops. No noise, no fumes, no delay. What it keeps running depends on its size: some cover a whole home, many cover the essentials, such as the WiFi.
 
 **This is the single most important thing to ask about when booking accommodation in Cotonou.** Ask the host exactly what stays on during a power cut. If they can't answer, think carefully before booking.
 
@@ -58,7 +58,7 @@ This is the gold standard. An inverter is a battery-backed system that switches 
 
 When evaluating any accommodation in Cotonou, ask these specific questions:
 
-1. **Do you have an automatic inverter?** (Not a generator — an inverter)
+1. **What backup do you have?** (An inverter, a generator, or nothing at all)
 2. **Does it cover the entire apartment?** (Some only cover common areas)
 3. **Does the AC run on the inverter?** (Many inverters aren't powerful enough for AC units)
 4. **Does the WiFi stay on during outages?**
@@ -67,7 +67,7 @@ These aren't luxury questions — they're essential comfort questions in a tropi
 
 ## How We Handle It at Maison Ayaba
 
-When I set up [Maison Ayaba](/en/#logements), staying connected during outages was a priority. Here's what we have:
+When I set up [Maison Ayaba](/en/#logements), staying connected during outages was a priority. Here's what we have at [Wabi-Sabi](/en/wabi-sabi/), our first apartment:
 
 - **A dedicated inverter for the WiFi** — your connection stays on during outages
 - **A repeater that covers every room** — the signal reaches the farthest bedroom
@@ -75,6 +75,8 @@ When I set up [Maison Ayaba](/en/#logements), staying connected during outages w
 - **What stops** — the air conditioning and the lights, for the duration of the outage
 
 I'd rather tell you things as they are: an outage here doesn't cut you off from the world, but you will notice it.
+
+[Ayi](/en/ayi/), our second apartment, opens in February 2027 and has a generator.
 
 Power outages are part of life in Cotonou, but they don't have to be part of your vacation experience. The right accommodation makes all the difference.
 

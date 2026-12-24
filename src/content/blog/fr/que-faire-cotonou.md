@@ -80,4 +80,4 @@ Pour suivre cet itinéraire confortablement, deux options :
 - **Chauffeur privé** à la journée (25 000 FCFA, environ 38 €) — je peux vous mettre en contact avec un chauffeur de confiance. Idéal pour Ganvié et les journées chargées.
 - **Gozem** (VTC) — parfait pour les trajets individuels en ville
 
-Si vous cherchez un pied-à-terre confortable entre deux journées d'exploration, [Maison Ayaba](/#logements) est idéalement situé à Fidjrossè — à 10 minutes de la plage et 20 minutes de tout.
+Si vous cherchez un pied-à-terre confortable entre deux journées d'exploration, [Maison Ayaba](/#logements) vous accueille dans deux appartements à Fidjrossè : la plage est à 10 minutes à pied de Wabi-Sabi et à 5 minutes en voiture d'Ayi.

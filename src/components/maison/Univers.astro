@@ -8,12 +8,13 @@ interface Props { locale: Locale; alternate: string }
 const { locale, alternate } = Astro.props;
 const m = M[locale], x = m.univers, u = urls[locale];
 const chapitres = [
-  { id: 'wabi-sabi', nom: 'Wabi-Sabi', c: x.wabi, cl: 'cha f-sable', photo: 'wabi-salon3', href: u.wabi, bouton: m.voir, prix: prix(0, locale, true) },
-  { id: 'ayi', nom: 'Ayi', c: x.ayi, cl: 'cha inv f-terra', photo: 'ayi-salon4', href: u.ayi, bouton: m.decouvrir, prix: m.fevrier },
+  // Ayi en premier : c'est là que les influenceuses filment et dorment (choix de Guillaume, 24/12/2026).
+  { id: 'ayi', nom: 'Ayi', c: x.ayi, cl: 'cha f-terra', photo: 'ayi-salon4', href: u.ayi, bouton: m.decouvrir, prix: m.fevrier },
+  { id: 'wabi-sabi', nom: 'Wabi-Sabi', c: x.wabi, cl: 'cha inv f-sable', photo: 'wabi-salon3', href: u.wabi, bouton: m.voir, prix: prix(0, locale, true) },
 ];
 ---
 <div class="h un"><Tete locale={locale} alternate={alternate} /><div class="di"><h1 class="in" set:html={x.h1} /><p class="in" style="--i:1">{x.intro}</p></div>
-<a class="pan" href="#wabi-sabi"><Photo nom="u-ceramique" alt={x.altCeramique} sizes="(max-width:1023px) 80vw, 60vw" tot /><span class="nom">Wabi-Sabi</span></a><a class="pan" href="#ayi"><Photo nom="u-masque" alt={x.altMasque} sizes="(max-width:1023px) 60vw, 40vw" tot /><span class="nom">Ayi</span></a></div>
+<a class="pan" href="#ayi"><Photo nom="u-masque" alt={x.altMasque} sizes="(max-width:1023px) 60vw, 40vw" tot /><span class="nom">Ayi</span></a><a class="pan" href="#wabi-sabi"><Photo nom="u-ceramique" alt={x.altCeramique} sizes="(max-width:1023px) 80vw, 60vw" tot /><span class="nom">Wabi-Sabi</span></a></div>
 <section class="ph1"><div class="w"><p>{x.phrase}</p><small>{x.deco}</small></div></section>
 {chapitres.map((c) => <section class={c.cl} id={c.id}><div class="w"><div class="hg"><div class="z"><Photo nom={c.photo} alt={`${c.nom}, ${m.visite.pieces[0].nom.toLowerCase()}`} sizes="(max-width:1023px) 100vw, 55vw" /></div><div class="tx"><h2>{c.nom}</h2><p class="mot">{c.c.mot}</p>{c.c.textes.map((t) => <p>{t}</p>)}<div class="achat"><a class="b" href={c.href}>{c.bouton}</a><span class="prix" set:html={c.prix} /></div></div></div>
 <div class="det">{c.c.details.map(([p, t, d]) => <div><div class="z"><Photo nom={p} alt="" sizes="(max-width:767px) 100vw, 33vw" /></div><b>{t}</b><span>{d}</span></div>)}</div></div></section>)}

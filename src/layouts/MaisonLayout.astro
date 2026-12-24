@@ -41,7 +41,7 @@ const externe = barre?.href.startsWith('http');
     <a class="saut" href="#contenu">{t(locale, 'accessibility.skipToContent')}</a>
     <main id="contenu"><slot /></main>
     <Pied locale={locale} alternate={adresses[locale === 'fr' ? 'en' : 'fr']} />
-    {barre && <div class="barre"><span><strong>{barre.textes[0]}</strong>{barre.textes[1]}</span><a class="b" href={barre.href} {...(externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{barre.textes[2]}</a></div>}
+    {barre && <div class="barre off"><span><strong>{barre.textes[0]}</strong>{barre.textes[1]}</span><a class="b" href={barre.href} {...(externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{barre.textes[2]}</a></div>}
     <script>
       import { bindAirbnbCtas, track } from '../scripts/analytics';
       bindAirbnbCtas();

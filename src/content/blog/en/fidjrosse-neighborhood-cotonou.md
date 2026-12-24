@@ -9,7 +9,7 @@ faqItems:
   - question: "Is Fidjrosse a safe area in Cotonou?"
     answer: "Yes, Fidjrosse is one of the safest neighborhoods in Cotonou. It's a residential area popular with expats and families, well-lit, and calm even at night."
   - question: "How far is Fidjrosse from the beach?"
-    answer: "Fidjrosse is about a 10-minute walk from the Atlantic coast. You can reach the beach on foot without needing transport."
+    answer: "Fidjrosse runs along the Atlantic coast. The beach is a 10-minute walk from Wabi-Sabi and a 5-minute drive from Ayi, our two apartments."
   - question: "How far is Fidjrosse from Cotonou airport?"
     answer: "Cotonou's Cadjehoun airport is about 10 minutes from Fidjrosse by car or Gozem, depending on traffic. It's one of the closest residential neighborhoods to the airport."
 ---
@@ -20,7 +20,7 @@ When people ask me where to stay in Cotonou, my answer is always the same: **Fid
 
 Fidjrosse sits in the southwestern part of Cotonou, between the city center and the ocean. This position gives you the best of both worlds:
 
-- **10 minutes on foot** to the Atlantic beach
+- **10 minutes on foot** to the Atlantic beach from Wabi-Sabi, **5 minutes by car** from Ayi
 - **10 minutes** from Cadjehoun international airport
 - **15 minutes** from the city center (Dantokpa market, business district)
 - Easy access to the main road toward **Ouidah** for day trips
@@ -49,7 +49,7 @@ Whether you want to eat local for 1,500 FCFA or sit down for a proper dinner, yo
 
 ## The Beach
 
-The Atlantic coastline is Fidjrosse's biggest natural asset. A **10-minute walk** gets you to a wide sandy beach that stretches for kilometers. It's not a resort beach — it's real, wild, and beautiful.
+The Atlantic coastline is Fidjrosse's biggest natural asset. From [Wabi-Sabi](/en/wabi-sabi/), a **10-minute walk** gets you to a wide sandy beach that stretches for kilometers. It's not a resort beach — it's real, wild, and beautiful.
 
 **A few things to know:**
 - The ocean current is strong — swimming isn't recommended at most spots
@@ -75,7 +75,7 @@ The neighborhood is well-connected without being on a major traffic artery, whic
 When I was looking for the right location for [Maison Ayaba](/en/#logements), I spent weeks exploring every neighborhood in Cotonou. Fidjrosse won because it ticked every box:
 
 - Safe and residential, perfect for travelers who want to feel at home
-- Walking distance to the beach
+- Close to the beach
 - Quick access to the airport for late arrivals and early departures
 - Great food options at all price points
 - A genuine neighborhood feel, not a tourist bubble
@@ -84,4 +84,4 @@ The specific area — **Fidjrosse Jacquot** — is particularly well-situated, o
 
 If you're visiting Cotonou for the first time, or even the fifth, Fidjrosse is the neighborhood that will make you feel like you belong.
 
-[Discover the apartment in Fidjrosse →](/en/#logements)
+[Discover our two apartments in Fidjrosse →](/en/#logements)

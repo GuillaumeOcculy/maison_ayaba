@@ -1,0 +1,10 @@
+---
+import type { Locale } from '../../../i18n/utils';
+import { M } from '../../../data/maison';
+import Photo from '../Photo.astro';
+interface Props { locale: Locale; fond?: string }
+const { locale, fond = 'f-creme' } = Astro.props;
+const m = M[locale];
+---
+<section class={`s ${fond}`} id="accueil"><div class="w kw"><div class="z"><Photo nom="wabi-terrasse2" alt={m.kwabo.alt} sizes="(max-width:1023px) 100vw, 45vw" /></div><div><h2>{m.kwabo.titre}</h2><p class="intro">{m.kwabo.intro}</p>
+<ol>{m.kwabo.etapes.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol></div></div></section>

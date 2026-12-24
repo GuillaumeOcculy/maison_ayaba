@@ -1,18 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
 import QuartierMap from '../../components/landing/QuartierMap.astro';
 import NeighborhoodSection from '../../components/sections/NeighborhoodSection.astro';
 import TransportSection from '../../components/sections/TransportSection.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
 import SchemaOrg from '../../components/seo/SchemaOrg.astro';
 import { neighborhoodSections, transportModes } from '../../data/neighborhood';
+import DeuxAppartements from '../../components/maison/DeuxAppartements.astro';
+import { M } from '../../data/maison';
 import { t } from '../../i18n/utils';
-import salon1 from '../../assets/images/apartments/salon1.png';
-import salon2 from '../../assets/images/apartments/salon2.png';
-import salon3 from '../../assets/images/apartments/salon3.png';
 
 const locale = 'en' as const;
+const q = M[locale].quartier;
 
 const bgClasses: Record<string, string> = {
   restaurants: 'bg-ayaba-cream',
@@ -69,9 +68,18 @@ const resolvedTransportModes = transportModes.map((mode) => ({
   </section>
 
   {/* Animated map: airport → apartment → beach */}
-  <section class="bg-ayaba-dark py-12 lg:py-16">
-    <div class="max-w-[760px] mx-auto px-6">
-      <QuartierMap locale={locale} />
+  <section class="bg-ayaba-dark text-ayaba-cream py-14 lg:py-20">
+    <div class="max-w-[1240px] mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <QuartierMap locale={locale} deux />
+      <div>
+        <h2 class="font-heading text-[28px] lg:text-[40px] font-bold leading-tight mb-6">{q.titre}</h2>
+        <dl>
+          {q.lignes.map(([lieu, duree]) => (
+            <div class="flex justify-between gap-5 py-3 border-b border-ayaba-cream/20"><dt>{lieu}</dt><dd class="font-semibold text-right">{duree}</dd></div>
+          ))}
+        </dl>
+        <p class="text-sm text-ayaba-cream/75 mt-4">{q.note}</p>
+      </div>
     </div>
   </section>
 
@@ -142,37 +150,7 @@ const resolvedTransportModes = transportModes.map((mode) => ({
   </div>
 
   {/* Offer summary */}
-  <section class="bg-ayaba-cream py-16 lg:py-20">
-    <div class="max-w-[800px] mx-auto px-6 lg:px-16 text-center">
-      <h2 class="font-heading text-ayaba-dark text-[26px] lg:text-[32px] font-bold mb-3">
-        {t(locale, 'neighborhood.offerTitle')}
-      </h2>
-      <p class="text-ayaba-muted text-base max-w-2xl mx-auto mb-8">
-        {t(locale, 'neighborhood.offerSubtitle')}
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-white rounded-xl overflow-hidden shadow-sm">
-          <Image src={salon1} alt="1-bedroom apartment living room" width={400} height={260} class="w-full h-36 object-cover" loading="lazy" />
-          <p class="text-ayaba-dark font-semibold text-sm p-4">{t(locale, 'neighborhood.offer1ch')}</p>
-        </div>
-        <div class="bg-white rounded-xl overflow-hidden shadow-sm">
-          <Image src={salon2} alt="2-bedroom apartment living room" width={400} height={260} class="w-full h-36 object-cover" loading="lazy" />
-          <p class="text-ayaba-dark font-semibold text-sm p-4">{t(locale, 'neighborhood.offer2ch')}</p>
-        </div>
-        <div class="bg-white rounded-xl overflow-hidden shadow-sm">
-          <Image src={salon3} alt="3-bedroom apartment living room" width={400} height={260} class="w-full h-36 object-cover" loading="lazy" />
-          <p class="text-ayaba-dark font-semibold text-sm p-4">{t(locale, 'neighborhood.offer3ch')}</p>
-        </div>
-      </div>
-      <p class="text-ayaba-terra font-bold text-lg mb-6">{t(locale, 'neighborhood.offerFrom')}</p>
-      <a
-        href="/en/#logements"
-        class="inline-flex items-center justify-center bg-ayaba-terra text-white font-semibold text-base px-8 py-3 rounded-full hover:bg-ayaba-terra/90 transition-colors min-h-[44px] focus:outline-2 focus:outline-offset-2 focus:outline-ayaba-terra"
-      >
-        {t(locale, 'neighborhood.offerCta')}
-      </a>
-    </div>
-  </section>
+  <DeuxAppartements locale={locale} titre={t(locale, 'neighborhood.offerTitle')} />
 
   {/* Final CTA */}
   <FinalCta

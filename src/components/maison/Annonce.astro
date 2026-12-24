@@ -1,0 +1,54 @@
+---
+/** Page des publicités : « Le rideau » avec la promesse de la pub, sans menu ni lien qui fait quitter la page. */
+import type { Locale } from '../../i18n/utils';
+import { M, configIds, prix, waAyi, waQuestion } from '../../data/maison';
+import { annonce, photoVersion, type Version } from '../../data/annonce';
+import { apartments } from '../../data/apartments';
+import { reviews } from '../../data/reviews';
+import Icone from './Icone.astro';
+import Photo from './Photo.astro';
+import Formats from './sections/Formats.astro';
+import Quartier from './sections/Quartier.astro';
+import Visite from './sections/Visite.astro';
+import Kwabo from './sections/Kwabo.astro';
+import Avis from './sections/Avis.astro';
+interface Props { locale: Locale; version: Version }
+const { locale, version } = Astro.props;
+const m = M[locale], a = annonce[locale], v = a.versions[version];
+const origine = v.avis && reviews.find((r) => r.author === v.avis!.auteur)?.origin?.[locale];
+const signature = v.avis && [v.avis.auteur, origine ?? (locale === 'fr' ? 'avis Airbnb' : 'Airbnb review')].join(', ');
+---
+<div class="h an">
+  <div class="pw"><Photo nom={photoVersion[version]} alt={v.alt} sizes="(max-width:1023px) 160vh, 66vw" tot />
+    <div class="dd"><p class="sh in">{a.superhote}</p><h1 class="in" style="--i:1" set:html={v.h1} /><p class="tx in" style="--i:2">{v.texte}</p>
+      <div class="ch in" style="--i:3"><p class="qui"><span class="nom">Wabi-Sabi</span>{a.combien}</p>
+        <div class="nbs">{apartments.map((x, i) => <a href={x.airbnbUrl} target="_blank" rel="noopener noreferrer" data-airbnb-cta data-config-id={configIds[i]}><b>{a.formats[i][0]}</b><span>{a.formats[i][1]}</span><small>{a.formats[i][2]}</small><span class="prix" set:html={prix(i, locale)} /><span class="sr">{a.nouvelOnglet}</span></a>)}</div>
+        <p class="me">{a.mention}</p></div></div></div>
+  <div class="pa"><Photo nom="ayi-salon2" alt={`Ayi, ${m.visite.pieces[0].nom.toLowerCase()}`} sizes="(max-width:1023px) 100vw, 50vw" tot />
+    <div class="dd"><span class="nom">Ayi</span><p>{a.ayi}</p><span class="li"><a class="b bl" href={waAyi[locale]} target="_blank" rel="noopener noreferrer">{m.barre.ayi[2]}</a><span class="prix" set:html={m.fevrier} /></span></div></div>
+</div>
+
+<section class="atouts f-nuit" aria-label={a.faitsAria}><ul class="w">{a.faits.map(([i, t, d]) => <li><Icone nom={i} /><span><b>{t}</b>{d}</span></li>)}</ul></section>
+
+<section class="s"><div class="w souci"><h2>{v.souci[0]}</h2><div><p>{v.souci[1]}</p><p class="ct">{v.souci[2]}</p>
+  {v.avis && <blockquote><p>{v.avis.texte}</p><footer>{signature}</footer></blockquote>}
+  {v.liste && <Fragment><h3>{v.liste.titre}</h3><ul class="faits">{v.liste.points.map(([i, t]) => <li><Icone nom={i} />{t}</li>)}</ul></Fragment>}</div></div></section>
+
+<Visite locale={locale} annonce />
+
+{version === 'securite' && <Quartier locale={locale} annonce />}
+
+<Avis locale={locale} annonce titre={a.preuve} />
+
+<Formats locale={locale}>
+  <p class="note">{a.frais}</p>
+  <div class="plusf"><ul>{a.rassure.map(([i, t]) => <li><Icone nom={i} />{t}</li>)}</ul><div><h3>{a.complet[0]}</h3><p>{a.complet[1]}</p><a class="lien" href={waQuestion[locale]} target="_blank" rel="noopener noreferrer">{a.complet[2]}</a></div></div>
+</Formats>
+
+<Kwabo locale={locale} fond="f-blanc" />
+
+{version !== 'securite' && <Quartier locale={locale} annonce />}
+
+<section class="s" id="faq"><div class="w faq"><h2>{a.faqTitre}</h2><div>{a.faq.map(([q, r], i) => <details class="q" open={i === 0}><summary>{q}</summary><p>{r}</p></details>)}</div></div></section>
+
+<section class="fin"><Photo nom="wabi-terrasse" alt={m.fin.alt} /><div class="w"><h2 set:html={v.fin} /><p>{a.finTexte}</p><div class="bs"><a class="b" href="#logements">{a.finBouton}</a><a class="b c" href={waQuestion[locale]} target="_blank" rel="noopener noreferrer">{m.fin.whatsapp}</a></div></div></section>
