@@ -1,6 +1,6 @@
 import type { Locale } from '../i18n/utils';
 import { t } from '../i18n/utils';
-import { apartments } from './apartments';
+import { apartments, enFcfa } from './apartments';
 import { ratingLabel, airbnbRating, whatsappNumber } from './siteConfig';
 import { legalUrls } from './legal';
 
@@ -31,9 +31,17 @@ export const waQuestion: Record<Locale, string> = {
 };
 
 const eur = (n: number, l: Locale) => (l === 'fr' ? `${n} €` : `€${n}`);
-/** « dès 60 € la nuit » : le prix vient de apartments.ts. */
+/** « ≈ 39 400 FCFA » sous le prix en euros : beaucoup de visiteurs comptent en FCFA (Bénin, Gabon...). */
+const cfa = (i: number, l: Locale) => `<small class="cfa">≈ ${enFcfa(apartments[i].pricePerNight.min, l)}</small>`;
+/** « dès 60 € la nuit », et l'équivalent en FCFA dessous : le prix vient de apartments.ts. */
 export const prix = (i: number, l: Locale, nuit = false) =>
-  l === 'fr' ? `dès <b>${eur(apartments[i].pricePerNight.min, l)}</b>${nuit ? ' la nuit' : ''}` : `from <b>${eur(apartments[i].pricePerNight.min, l)}</b>${nuit ? ' a night' : ''}`;
+  l === 'fr' ? `dès <b>${eur(apartments[i].pricePerNight.min, l)}</b>${nuit ? ' la nuit' : ''}${cfa(i, l)}` : `from <b>${eur(apartments[i].pricePerNight.min, l)}</b>${nuit ? ' a night' : ''}${cfa(i, l)}`;
+
+/** Prix de la barre fixe du bas (mobile), sur une seule ligne. Sert aussi à la page des publicités (annonce.ts). */
+export const barrePrix: Record<Locale, string> = {
+  fr: `dès ${eur(apartments[0].pricePerNight.min, 'fr')} la nuit (≈ ${enFcfa(apartments[0].pricePerNight.min, 'fr')})`,
+  en: `from ${eur(apartments[0].pricePerNight.min, 'en')} a night (≈ ${enFcfa(apartments[0].pricePerNight.min, 'en')})`,
+};
 
 export const formats: Record<Locale, { nom: string; voyageurs: string; taille: string; parPersonne: string }[]> = {
   fr: [
@@ -98,7 +106,7 @@ const fr = {
   },
   fin: { titre: 'À bientôt à <em>Cotonou</em>.', texte: 'Wabi-Sabi se réserve dès maintenant. Ayi ouvre en février.', choisir: 'Choisir mon appartement', whatsapp: 'Écrire sur WhatsApp', alt: 'La terrasse de Wabi-Sabi au soleil' },
   pied: { slogan: 'Royauté africaine, confort contemporain. Deux appartements à Cotonou, au Bénin.', hote: 'Votre hôte', quartier: 'Le quartier', legal: 'Mentions légales', faq: 'Questions fréquentes' },
-  barre: { accueil: ['Deux appartements', 'dès 60 € la nuit', 'Choisir'], wabi: ['Wabi-Sabi', 'dès 60 € la nuit', 'Réserver'], ayi: ['Ayi', 'à partir de février', 'Me prévenir'] },
+  barre: { accueil: ['Deux appartements', barrePrix.fr, 'Choisir'], wabi: ['Wabi-Sabi', barrePrix.fr, 'Réserver'], ayi: ['Ayi', 'à partir de février', 'Me prévenir'] },
   appart: {
     un: 'un appartement Maison Ayaba', combien: 'Combien de chambres ?', paiement: 'Vous réservez et payez sur Airbnb. Frais Airbnb en plus, affichés avant le paiement.',
     ouvre: 'À partir de février', ouvreTexte: "1, 2 ou 3 chambres, rien que pour vous. Laissez-nous un message, nous vous prévenons dès l'ouverture des réservations.", ouvreNote: 'La réservation se fera sur Airbnb, comme pour Wabi-Sabi.',
@@ -114,7 +122,7 @@ const fr = {
       lieu: 'un appartement Maison Ayaba, à partir de février 2027', h2: 'Un appartement ocre et rouge terre, dans un immeuble gardé', nb: '',
       faits: [['ascenseur', '2e étage avec ascenseur'], ['courant', 'Générateur en cas de coupure'], ['clim', 'Climatisation dans chaque pièce'], ['linge', 'Lave-linge'], ['parking', 'Place de parking pour une voiture'], ['gardien', "Gardien dans l'immeuble"], ['lits', '1, 2 ou 3 chambres, une salle de bain et un bureau pour chacune'], ['mer', 'Plage de Fidjrossè à 5 minutes en voiture'], ['cle', "Accueil en personne et transfert aéroport offert à l'arrivée"]],
       pieces: ['Le salon', 'La table et la cuisine', 'Chambre 1 et sa salle de bain', 'Chambre 2 et sa salle de bain', 'Chambre 3 et sa salle de bain'],
-      autre: ['Vous venez avant février ? Wabi-Sabi est ouvert', 'Une grande terrasse, 1 à 3 chambres, dès 60 € la nuit.', 'Voir Wabi-Sabi', 'La terrasse de Wabi-Sabi'],
+      autre: ['Vous venez avant février ? Wabi-Sabi est ouvert', 'Une grande terrasse, 1 à 3 chambres.', 'Voir Wabi-Sabi', 'La terrasse de Wabi-Sabi'],
     },
   },
   univers: {
@@ -176,7 +184,7 @@ const en: typeof fr = {
   },
   fin: { titre: 'See you soon in <em>Cotonou</em>.', texte: 'Wabi-Sabi can be booked now. Ayi opens in February.', choisir: 'Choose my apartment', whatsapp: 'Message us on WhatsApp', alt: 'The Wabi-Sabi terrace in the sun' },
   pied: { slogan: 'African royalty, contemporary comfort. Two apartments in Cotonou, Benin.', hote: 'Your host', quartier: 'The area', legal: 'Legal notice', faq: 'FAQ' },
-  barre: { accueil: ['Two apartments', 'from €60 a night', 'Choose'], wabi: ['Wabi-Sabi', 'from €60 a night', 'Book'], ayi: ['Ayi', 'from February', 'Tell me'] },
+  barre: { accueil: ['Two apartments', barrePrix.en, 'Choose'], wabi: ['Wabi-Sabi', barrePrix.en, 'Book'], ayi: ['Ayi', 'from February', 'Tell me'] },
   appart: {
     un: 'a Maison Ayaba apartment', combien: 'How many bedrooms?', paiement: 'You book and pay on Airbnb. Airbnb fees are added and shown before you pay.',
     ouvre: 'From February', ouvreTexte: '1, 2 or 3 bedrooms, yours alone. Leave us a message and we will tell you as soon as bookings open.', ouvreNote: 'You will book on Airbnb, as with Wabi-Sabi.',
@@ -192,7 +200,7 @@ const en: typeof fr = {
       lieu: 'a Maison Ayaba apartment, from February 2027', h2: 'An ochre and earth-red apartment, in a guarded building', nb: '',
       faits: [['ascenseur', '2nd floor with elevator'], ['courant', 'Generator for power outages'], ['clim', 'Air conditioning in every room'], ['linge', 'Washing machine'], ['parking', 'Parking space for one car'], ['gardien', 'Guard in the building'], ['lits', '1, 2 or 3 bedrooms, each with a bathroom and a desk'], ['mer', 'Fidjrossè beach, a 5-minute drive'], ['cle', 'In-person welcome and complimentary airport pick-up']],
       pieces: ['The living room', 'The table and kitchen', 'Bedroom 1 and its bathroom', 'Bedroom 2 and its bathroom', 'Bedroom 3 and its bathroom'],
-      autre: ['Coming before February? Wabi-Sabi is open', 'A large terrace, 1 to 3 bedrooms, from €60 a night.', 'See Wabi-Sabi', 'The Wabi-Sabi terrace'],
+      autre: ['Coming before February? Wabi-Sabi is open', 'A large terrace, 1 to 3 bedrooms.', 'See Wabi-Sabi', 'The Wabi-Sabi terrace'],
     },
   },
   univers: {

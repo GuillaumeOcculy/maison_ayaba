@@ -88,9 +88,22 @@ export function getSharedAmenities(locale: Locale): string[] {
   return sharedAmenityKeys.map((key) => t(locale, key));
 }
 
+/**
+ * Taux officiel et fixe : 1 € = 655,957 FCFA. Il ne bouge pas de jour en jour, donc pas besoin
+ * d'aller chercher un taux de change. Il est le même au Bénin (XOF) et au Gabon (XAF).
+ */
 const EUR_TO_FCFA = 655.957;
 
-export function eurToFcfa(eur: number): string {
-  const fcfa = Math.round(eur * EUR_TO_FCFA / 1000) * 1000;
-  return fcfa.toLocaleString('fr-FR');
+/**
+ * « 39 400 FCFA » pour 60 € : arrondi à la centaine, à afficher comme un ordre de grandeur (« ≈ »),
+ * parce que le paiement se fait sur Airbnb, dans la devise choisie là-bas.
+ *
+ * ATTENTION : quelques phrases écrites à la main donnent aussi le prix (fr.json, en.json, blog).
+ * Si un prix change plus haut dans ce fichier, chercher « 39 400 » et « 39,400 » dans src/.
+ */
+export function enFcfa(eur: number, locale: Locale): string {
+  const montant = Math.round((eur * EUR_TO_FCFA) / 100) * 100;
+  // Espaces insécables : le montant ne doit jamais être coupé en fin de ligne.
+  const milliers = String(montant).replace(/\B(?=(\d{3})+$)/g, locale === 'fr' ? '\u00a0' : ',');
+  return `${milliers}\u00a0FCFA`;
 }

@@ -67,6 +67,7 @@
   },
   "social": {
     "instagram": "Suivez-nous sur Instagram",
+    "tiktok": "Suivez-nous sur TikTok",
     "whatsapp": "Contactez-nous sur WhatsApp",
     "whatsappMessage": "Bonjour, je regarde Wabi-Sabi du … au …, nous serons … voyageurs. Est-ce disponible ?"
   },
@@ -153,7 +154,7 @@
     "faq20Q": "Y a-t-il la télévision ?",
     "faq20A": "Oui, une télévision avec de nombreuses chaînes internationales, incluse dans le tarif.",
     "finalCtaTitle": "Prêt à réserver ?",
-    "finalCtaSubtitle": "Wabi-Sabi se réserve dès maintenant, dès 60 € la nuit. Ayi ouvre en février 2027.",
+    "finalCtaSubtitle": "Wabi-Sabi se réserve dès maintenant, dès 60 € la nuit (environ 39 400 FCFA). Ayi ouvre en février 2027.",
     "finalCtaCta": "Réserver"
   },
   "neighborhood": {
@@ -231,7 +232,7 @@
     "inlineCtaLink": "Voir les formats et les prix",
     "offerTitle": "Nos deux appartements",
     "finalCtaTitle": "Prêt à réserver votre appartement ?",
-    "finalCtaSubtitle": "Wabi-Sabi se réserve dès maintenant, dès 60 € la nuit. Ayi ouvre en février 2027.",
+    "finalCtaSubtitle": "Wabi-Sabi se réserve dès maintenant, dès 60 € la nuit (environ 39 400 FCFA). Ayi ouvre en février 2027.",
     "finalCtaCta": "Réserver mon appartement",
     "faqRestaurantsQ": "Quels restaurants se trouvent près de Maison Ayaba à Fidjrossè ?",
     "faqRestaurantsA": "Plusieurs options à proximité : une cuisine locale juste en face de Wabi-Sabi (plats béninois dès 100 FCFA, servi immédiatement), et à 10 min à pied : Kalebasse, Jardin de Canelya, Paul Cuisine (options vegan), Le Lieu Unique et Felicita Café Coco (5 000–10 000 FCFA, espèces ou MoMo).",
@@ -270,7 +271,7 @@
     "inlineCta": "Envie de voir où tout cela prend vie ?",
     "inlineCtaLink": "Découvrir les deux appartements",
     "finalCtaTitle": "Prêt à réserver votre appartement ?",
-    "finalCtaSubtitle": "Wabi-Sabi se réserve dès maintenant, dès 60 € la nuit. Ayi ouvre en février 2027.",
+    "finalCtaSubtitle": "Wabi-Sabi se réserve dès maintenant, dès 60 € la nuit (environ 39 400 FCFA). Ayi ouvre en février 2027.",
     "finalCtaCta": "Réserver mon appartement"
   },
   "blog": {
@@ -284,12 +285,12 @@
     "readNext": "À lire aussi",
     "articleCta": "Découvrir les appartements",
     "finalCtaTitle": "Prêt à réserver votre appartement ?",
-    "finalCtaSubtitle": "Wabi-Sabi se réserve dès maintenant, dès 60 € la nuit. Ayi ouvre en février 2027.",
+    "finalCtaSubtitle": "Wabi-Sabi se réserve dès maintenant, dès 60 € la nuit (environ 39 400 FCFA). Ayi ouvre en février 2027.",
     "finalCtaCta": "Réserver mon appartement",
     "inlineCta": "Ces guides vous aident à préparer votre séjour — il ne manque plus que votre appartement",
     "inlineCtaLink": "Voir les formats et les prix",
     "articleCtaTitle": "Nos deux appartements à Cotonou",
-    "articleCtaSubtitle": "Wabi-Sabi, dès 60 € la nuit : terrasse, WiFi sur onduleur, plage à 10 minutes à pied. Ayi, à partir de février 2027 : ascenseur, gardien et générateur. Transfert aéroport offert à l'arrivée.",
+    "articleCtaSubtitle": "Wabi-Sabi, dès 60 € la nuit (environ 39 400 FCFA) : terrasse, WiFi sur onduleur, plage à 10 minutes à pied. Ayi, à partir de février 2027 : ascenseur, gardien et générateur. Transfert aéroport offert à l'arrivée.",
     "articleCtaLink": "Voir les formats et les prix"
   },
   "booking": {
