@@ -18,15 +18,19 @@
 .tete .w{display:flex;align-items:center;gap:28px;min-height:76px}
 .tete .logo{font:700 21px/1 Playfair,serif;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
 .tete nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}
-.tete nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;background:linear-gradient(currentColor,currentColor) left calc(50% + 12px)/0 1.5px no-repeat;transition:background-size .25s var(--ease)}
-.tete nav a:hover{background-size:100% 1.5px}
+.tete nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;transition:opacity .16s}
+/* Même règle qu'en bas de page : pas de trait au survol, le lien s'estompe un peu. Le bouton « Réserver » garde son propre effet. */
+.tete nav a:not(.b):hover{opacity:.7}
 .tete .menu{display:none}
 .sur{position:absolute;inset:0 0 auto;color:#fff}
 .pied{background:var(--nuit);color:#FBF5EA;padding:64px 0 48px}
 .pied .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
-.pied .logo{font:700 28px/1.1 Playfair,serif}
-.pied a{display:flex;min-height:36px;align-items:center;text-decoration:none;color:#E6D8C8}
-.pied a:hover{text-decoration:underline}
+.pied a{display:flex;min-height:36px;align-items:center;text-decoration:none;color:#E6D8C8;transition:color .16s}
+/* Le nom ramène à l'accueil, comme en haut de page. Après « .pied a » pour garder sa couleur et sa taille ;
+   largeur limitée au texte, sinon toute la ligne serait cliquable. */
+.pied a.logo{font:700 28px/1.1 Playfair,serif;color:inherit;width:fit-content;min-height:44px;margin:-7px 0}
+/* Pas de soulignement au survol (choix de Guillaume) : le lien s'éclaircit seulement. */
+.pied a:hover{text-decoration:none;color:#fff}
 .pied small{grid-column:1/-1;color:#B9A797;font-size:13px;border-top:1px solid #57402F;padding-top:20px}
 .pied p{color:#D6C6B6;max-width:38ch;margin-top:10px}
 @media(max-width:1023px){.w{width:min(1240px,100% - 56px)}
