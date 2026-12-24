@@ -1,0 +1,11 @@
+---
+/** `annonce` : page des publicités, sans lien qui fait quitter la page. */
+import type { Locale } from '../../../i18n/utils';
+import { M, urls } from '../../../data/maison';
+import QuartierMap from '../../landing/QuartierMap.astro';
+interface Props { locale: Locale; annonce?: boolean }
+const { locale, annonce = false } = Astro.props;
+const m = M[locale], u = urls[locale];
+---
+<section class="s f-nuit" id="quartier"><div class="w qu"><QuartierMap locale={locale} deux /><div><h2>{m.quartier.titre}</h2><p class="intro">{m.quartier.intro}</p>
+<dl>{m.quartier.lignes.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p class="note">{m.quartier.note}</p>{!annonce && <a class="lien" href={u.quartier}>{m.quartier.plus}</a>}</div></div></section>

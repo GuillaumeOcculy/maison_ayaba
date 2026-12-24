@@ -7,14 +7,14 @@ tags: ["fidjrossè", "cotonou", "quartier", "hébergement"]
 alternateSlug: "fidjrosse-neighborhood-cotonou"
 faqItems:
   - question: "Pourquoi Fidjrossè est-il considéré comme le meilleur quartier de Cotonou ?"
-    answer: "Fidjrossè combine un cadre résidentiel calme, la proximité de la plage (10 minutes à pied), de bons restaurants, et un accès rapide à l'aéroport (10 minutes en voiture). C'est le quartier préféré des expatriés et des familles à Cotonou."
+    answer: "Fidjrossè combine un cadre résidentiel calme, la proximité de la plage, de bons restaurants, et un accès rapide à l'aéroport (10 minutes en voiture). C'est le quartier préféré des expatriés et des familles à Cotonou."
   - question: "Fidjrossè est-il un quartier sûr à Cotonou ?"
     answer: "Oui, Fidjrossè est l'un des quartiers les plus sûrs de Cotonou. C'est un quartier résidentiel calme, bien éclairé, avec une forte communauté d'expatriés et de familles béninoises aisées."
   - question: "Quels restaurants trouve-t-on à Fidjrossè ?"
     answer: "Fidjrossè offre un bon choix de restaurants : Kalebasse pour les spécialités locales, Paul Cuisine pour une cuisine béninoise raffinée, Le Jardin de Canelya pour un cadre verdoyant. On trouve aussi des maquis (restaurants de rue) pour manger local à petit prix."
 ---
 
-Quand on ne connaît pas Cotonou, choisir son quartier peut sembler anodin. Pourtant, c'est l'une des décisions qui influence le plus votre expérience. Après avoir exploré la ville sous toutes ses coutures, j'ai installé [Maison Ayaba](/#logements) à Fidjrossè — et ce n'est pas un hasard.
+Quand on ne connaît pas Cotonou, choisir son quartier peut sembler anodin. Pourtant, c'est l'une des décisions qui influence le plus votre expérience. Après avoir exploré la ville sous toutes ses coutures, j'ai installé les deux appartements de [Maison Ayaba](/#logements) à Fidjrossè — et ce n'est pas un hasard.
 
 ## Un quartier résidentiel, vivant mais pas chaotique
 
@@ -26,7 +26,7 @@ C'est d'ailleurs le quartier que choisissent la plupart des **expatriés** insta
 
 ## À 10 minutes de la plage à pied
 
-L'un des grands atouts de Fidjrossè, c'est sa **proximité avec l'océan**. La plage est accessible en 10 minutes à pied depuis Maison Ayaba. Pas besoin de taxi, pas besoin de planifier — vous enfilez vos tongs et vous y êtes.
+L'un des grands atouts de Fidjrossè, c'est sa **proximité avec l'océan**. La plage est accessible en 10 minutes à pied depuis [Wabi-Sabi](/fr/wabi-sabi/) : vous enfilez vos tongs et vous y êtes. Depuis [Ayi](/fr/ayi/), notre deuxième appartement, comptez 5 minutes en voiture.
 
 La plage de Fidjrossè est longue, large, et moins fréquentée que celles du centre. Le week-end, quelques bars de plage s'animent. En semaine, c'est souvent quasi désert. Idéal pour un jogging matinal ou un coucher de soleil tranquille.
 

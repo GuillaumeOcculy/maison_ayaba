@@ -1,12 +1,14 @@
 ---
 /** Accueil « Le rideau » : les deux appartements côte à côte, choisi par Guillaume le 24/12/2026. */
 import type { Locale } from '../../i18n/utils';
-import { M, urls, prix, formats, formatPhotos, configIds, waQuestion } from '../../data/maison';
-import { apartments } from '../../data/apartments';
-import { airbnbProfileUrl } from '../../data/siteConfig';
-import QuartierMap from '../landing/QuartierMap.astro';
+import { M, urls, prix, waQuestion } from '../../data/maison';
 import Photo from './Photo.astro';
 import Tete from './Tete.astro';
+import Formats from './sections/Formats.astro';
+import Quartier from './sections/Quartier.astro';
+import Visite from './sections/Visite.astro';
+import Kwabo from './sections/Kwabo.astro';
+import Avis from './sections/Avis.astro';
 interface Props { locale: Locale; alternate: string }
 const { locale, alternate } = Astro.props;
 const m = M[locale], u = urls[locale];
@@ -15,41 +17,17 @@ const m = M[locale], u = urls[locale];
 <a href={u.wabi}><Photo nom="wabi-salon3" alt={`Wabi-Sabi, ${m.visite.pieces[0].nom.toLowerCase()}`} sizes="(max-width:767px) 100vw, 62vw" tot /><div class="in2"><span class="nom">Wabi-Sabi</span><p>{m.home.wabi}</p><span class="li"><span class="b">{m.voir}</span><span class="prix" set:html={prix(0, locale, true)} /></span></div></a>
 <a href={u.ayi}><Photo nom="ayi-salon2" alt={`Ayi, ${m.visite.pieces[0].nom.toLowerCase()}`} sizes="(max-width:767px) 100vw, 62vw" tot /><div class="in2"><span class="nom">Ayi</span><p>{m.home.ayi}</p><span class="li"><span class="b bl">{m.decouvrir}</span><span class="prix" set:html={m.fevrier} /></span></div></a></div></div>
 
-<section class="s" id="logements"><div class="w"><h2>{m.formats.titre}</h2><p class="intro">{m.formats.intro}</p>
-<ul class="formats">{formats[locale].map((f, i) => <li><div class="z"><Photo nom={formatPhotos[i]} alt={`Wabi-Sabi, ${f.nom}`} sizes="(max-width:767px) 100vw, 150px" /></div><h3>{f.nom}</h3><div class="d">{f.voyageurs}<br />{f.taille}</div><span class="prix"><Fragment set:html={prix(i, locale)} /><br /><small>{f.parPersonne}</small></span><a class="b" href={apartments[i].airbnbUrl} target="_blank" rel="noopener noreferrer" data-airbnb-cta data-config-id={configIds[i]} aria-label={`${m.airbnb}, Wabi-Sabi ${f.nom}`}>{m.airbnb}</a></li>)}</ul></div></section>
+<Formats locale={locale} />
 
-<section class="s f-nuit" id="quartier"><div class="w qu"><QuartierMap locale={locale} deux /><div><h2>{m.quartier.titre}</h2><p class="intro">{m.quartier.intro}</p>
-<dl>{m.quartier.lignes.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p class="note">{m.quartier.note}</p><a class="lien" href={u.quartier}>{m.quartier.plus}</a></div></div></section>
+<Quartier locale={locale} />
 
-<section class="s f-blanc vis" id="photos"><div class="w"><div class="lig"><h2>{m.visite.titre}</h2><div style="min-width:0;max-width:100%"><div class="pcs" role="tablist" aria-label={m.visite.aria}>{m.visite.pieces.map((p, i) => <button role="tab" type="button" id={`piece-${i}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`vue-${i}`} tabindex={i === 0 ? 0 : -1}>{p.nom}</button>)}</div></div></div>
-{m.visite.pieces.map((p, i) => <div class="faces" role="tabpanel" id={`vue-${i}`} aria-labelledby={`piece-${i}`} hidden={i > 0}>{([['Wabi-Sabi', p.wabi, u.wabi], ['Ayi', p.ayi, u.ayi]] as const).map(([nom, [photo, texte], href]) => <article><a class="z" href={href}><Photo nom={photo} alt={`${nom}, ${p.nom.toLowerCase()}`} sizes="50vw" /></a><span class="nom">{nom}</span><p>{texte}</p></article>)}</div>)}</div></section>
+<Visite locale={locale} />
 
-<section class="s f-creme" id="accueil"><div class="w kw"><div class="z"><Photo nom="wabi-terrasse2" alt={m.kwabo.alt} sizes="(max-width:1023px) 100vw, 45vw" /></div><div><h2>{m.kwabo.titre}</h2><p class="intro">{m.kwabo.intro}</p>
-<ol>{m.kwabo.etapes.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol></div></div></section>
+<Kwabo locale={locale} />
 
-<section class="s f-sable" id="avis"><div class="w"><h2>{m.avis.titre}</h2><p class="intro">{m.avis.intro}</p>
-<div class="avis">{m.avis.liste.map(([a, b], i) => <blockquote class:list={{ g: i === 0 }}><p>{a}</p><footer>{b}</footer></blockquote>)}</div><p class="plus"><a class="lien" href={airbnbProfileUrl} target="_blank" rel="noopener noreferrer">{m.avis.profil}</a></p></div></section>
+<Avis locale={locale} />
 
 <section class="s f-blanc" id="faq"><div class="w faq"><h2>{m.faq.titre}</h2><div>{m.faq.liste.map(([q, r], i) => <details class="q" open={i === 0}><summary>{q}</summary><p>{r}</p></details>)}<p class="plus"><a class="lien" href={u.faq}>{m.faq.toutes}</a></p></div></div></section>
 
 <section class="fin"><Photo nom="wabi-terrasse" alt={m.fin.alt} /><div class="w"><h2 set:html={m.fin.titre} /><p>{m.fin.texte}</p><div class="bs"><a class="b" href="#choisir">{m.fin.choisir}</a><a class="b c" href={waQuestion[locale]} target="_blank" rel="noopener noreferrer">{m.fin.whatsapp}</a></div></div></section>
 
-<script>
-  const onglets = [...document.querySelectorAll<HTMLButtonElement>('.pcs [role=tab]')];
-  const montrer = (k: number) => onglets.forEach((b, i) => {
-    b.setAttribute('aria-selected', String(i === k));
-    b.tabIndex = i === k ? 0 : -1;
-    const vue = document.getElementById(`vue-${i}`);
-    if (vue) { vue.hidden = i !== k; vue.classList.toggle('fondu', i === k); }
-  });
-  onglets.forEach((b, i) => {
-    b.addEventListener('click', () => montrer(i));
-    b.addEventListener('keydown', (e) => {
-      const d = ({ ArrowRight: 1, ArrowLeft: -1 } as Record<string, number>)[e.key];
-      if (!d) return;
-      const n = (i + d + onglets.length) % onglets.length;
-      montrer(n);
-      onglets[n].focus();
-    });
-  });
-</script>

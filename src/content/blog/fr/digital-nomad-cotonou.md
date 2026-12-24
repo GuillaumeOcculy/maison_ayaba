@@ -7,7 +7,7 @@ tags: ["digital nomad", "cotonou", "travail à distance", "wifi", "coworking"]
 alternateSlug: "digital-nomad-cotonou"
 faqItems:
   - question: "Le WiFi est-il fiable à Cotonou pour travailler à distance ?"
-    answer: "La qualité du WiFi varie beaucoup selon les logements. À Maison Ayaba, nous proposons une connexion WiFi haut débit et une connexion Ethernet filaire pour garantir une connexion stable pour les visioconférences et le travail quotidien."
+    answer: "La qualité du WiFi varie beaucoup selon les logements. À Wabi-Sabi, l'un de nos appartements, nous proposons une connexion WiFi haut débit et une connexion Ethernet filaire pour garantir une connexion stable pour les visioconférences et le travail quotidien."
   - question: "Quel est le coût de la vie à Cotonou pour un digital nomad ?"
     answer: "Cotonou est très abordable : comptez 800 à 1 200€/mois tout compris (logement, nourriture, transport, loisirs). Un repas local coûte 2 à 5€, un trajet VTC 1 à 3€, et un appartement meublé de qualité comme Maison Ayaba propose des tarifs long séjour avantageux."
   - question: "Quel est le fuseau horaire de Cotonou par rapport à la France ?"
@@ -20,7 +20,7 @@ Cotonou n'est pas (encore) sur la carte des destinations digital nomad classique
 
 Soyons directs : la connexion internet au Bénin n'est pas celle de Séoul ou de Lisbonne. La qualité varie **énormément** d'un endroit à l'autre. Dans beaucoup de logements, le WiFi est lent, instable, ou les deux.
 
-C'est précisément pour ça que j'ai investi dans une infrastructure sérieuse à [Maison Ayaba](/#logements) :
+C'est précisément pour ça que j'ai investi dans une infrastructure sérieuse à [Wabi-Sabi](/fr/wabi-sabi/), notre premier appartement :
 
 - **WiFi haut débit** — connexion fibre, suffisante pour les visioconférences
 - **Connexion Ethernet filaire** — pour une stabilité maximale quand ça compte (calls importants, uploads lourds)
@@ -56,14 +56,14 @@ Pour les séjours longs, Maison Ayaba propose des **tarifs préférentiels** —
 
 ## L'espace de travail au quotidien
 
-Travailler depuis un appartement comme Maison Ayaba, c'est avoir :
+Travailler depuis un appartement comme Wabi-Sabi, c'est avoir :
 
 - **Un vrai espace** — 122 à 167 m², vous n'êtes pas coincé dans une chambre
 - **La climatisation** partout — indispensable pour rester concentré quand il fait 33°C
 - **Le calme** de Fidjrossè — un quartier résidentiel, pas le bruit du centre-ville
 - **Une cuisine équipée** — préparez vos repas au lieu de sortir déjeuner tous les jours
 
-C'est le confort d'un bureau à domicile, avec la plage à 10 minutes pour la pause de fin de journée.
+C'est le confort d'un bureau à domicile, avec la plage à 10 minutes à pied pour la pause de fin de journée.
 
 ## Coworking et cafés à Cotonou
 
@@ -79,7 +79,7 @@ L'écosystème n'est pas encore aussi développé qu'à Dakar ou Nairobi, mais i
 
 C'est là que Cotonou brille. Quand vous fermez l'ordinateur :
 
-- **La plage** est à 10 minutes à pied
+- **La plage** est à 10 minutes à pied de Wabi-Sabi
 - **La nourriture** est incroyable et pas chère — poisson grillé, fruits tropicaux, jus frais
 - **Les gens** sont chaleureux et curieux — vous ne resterez pas anonyme longtemps
 - **Le week-end**, vous pouvez visiter Ganvié, explorer Ouidah, ou tout simplement profiter de l'ambiance des maquis

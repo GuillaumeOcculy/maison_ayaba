@@ -26,7 +26,7 @@ Cotonou, the country's economic capital, is a vibrant and cosmopolitan city. Lik
 
 Not all neighborhoods are equal, and your choice of accommodation plays a key role in your experience.
 
-**Fidjrossè** is one of the best choices for travelers. This residential neighborhood, popular with expats and families, offers a calm and secure environment. Close to the beach (10-minute walk), well-served by transport, with restaurants and shops nearby — it's the ideal balance between tranquility and accessibility. [Discover the Fidjrossè neighborhood →](/en/fidjrosse-cotonou/)
+**Fidjrossè** is one of the best choices for travelers. This residential neighborhood, popular with expats and families, offers a calm and secure environment. Close to the beach, well-served by transport, with restaurants and shops nearby — it's the ideal balance between tranquility and accessibility. [Discover the Fidjrossè neighborhood →](/en/fidjrosse-cotonou/)
 
 Other neighborhoods like **Haie Vive**, **Les Cocotiers**, and **Cadjehoun** are also known for being safe and pleasant.
 
@@ -63,11 +63,13 @@ Cotonou has a nightlife, especially on weekends. Restaurants, bars, and maquis (
 
 ## Your Accommodation Matters
 
-Safety starts with your choice of accommodation. At [Maison Ayaba](/en/#logements), everything is designed for your peace of mind:
+Safety starts with your choice of accommodation. At [Wabi-Sabi](/en/wabi-sabi/), our first apartment, everything is designed for your peace of mind:
 
 - **Smart lock** — code access, no key to lose
 - **Residential neighborhood** — Fidjrossè Jacquot, calm and well-lit
 - **Inverter dedicated to the WiFi** — even during power outages, you stay reachable (the lights and AC stop for the duration of the outage)
 - **An available team** — reachable at any time, day or night, to guide or help you
+
+[Ayi](/en/ayi/), our second apartment, opens in February 2027 in a building with a guard and a generator.
 
 Traveling to Cotonou means discovering a warm, vibrant, and fundamentally welcoming city. With the right precautions and the right accommodation, your stay will be a memorable experience — for all the right reasons.

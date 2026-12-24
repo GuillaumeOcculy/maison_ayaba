@@ -11,7 +11,7 @@ faqItems:
   - question: "What price should I expect for a quality furnished apartment in Cotonou?"
     answer: "The rate for a premium furnished apartment in Cotonou depends on size (1 to 3 bedrooms), amenities and season. It's more expensive than a basic hotel but the comfort and space are incomparable."
   - question: "Is Fidjrossè a good neighborhood to stay in Cotonou?"
-    answer: "Yes, Fidjrossè is one of the best neighborhoods for travelers. Residential, calm, close to the beach (10 min walk), with restaurants and shops nearby. Very popular with expats."
+    answer: "Yes, Fidjrossè is one of the best neighborhoods for travelers. Residential, calm, close to the beach, with restaurants and shops nearby. Very popular with expats."
 ---
 
 Booking a furnished apartment in Cotonou is often the best option for a comfortable stay — more space than a hotel, a kitchen for your meals, and real independence. But not all apartments are created equal, and certain details make the difference between a great stay and a series of unpleasant surprises.
@@ -93,16 +93,18 @@ Furnished apartment prices in Cotonou vary considerably:
 
 A premium apartment costs more, but the value is unbeatable when compared to the comfort of an international hotel (€200-300/night) with far less space.
 
-## Maison Ayaba — Every Box Checked
+## Maison Ayaba — What You Get With Us
 
-At [Maison Ayaba](/en/#logements), every point on this checklist is covered:
+At [Wabi-Sabi](/en/wabi-sabi/), our first apartment, here is what you get:
 
 - **Inverter dedicated to the WiFi** — your connection holds through outages (the AC and lights stop for the duration of the outage)
 - **High-speed WiFi + Ethernet** — work and streaming without interruption
 - **AC in every room** — living room and bedrooms
 - **Smart lock + safe** — and a team reachable at any time, day or night
-- **Fidjrossè Jacquot** — residential neighborhood, 10 min from the beach
+- **Fidjrossè Jacquot** — residential neighborhood, a 10-minute walk from the beach
 - **One apartment, 3 formats** — 1, 2, or 3 bedrooms, from €60 a night depending on dates
 - **Kwabo Protocol** — complimentary airport transfer, in-person welcome, coffee ready in the kitchen
+
+Our second apartment, [Ayi](/en/ayi/), opens in February 2027: 2nd floor with an elevator, a guard, a generator and a parking space.
 
 Over €20,000 invested in infrastructure to guarantee a stay without surprises. That's the difference between an improvised Airbnb and a structured hospitality brand.

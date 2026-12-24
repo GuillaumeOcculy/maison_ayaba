@@ -26,7 +26,7 @@ Cotonou, capitale économique du pays, est une ville vivante et cosmopolite. Com
 
 Tous les quartiers ne se valent pas, et le choix de votre hébergement joue un rôle clé dans votre expérience.
 
-**Fidjrossè** est l'un des meilleurs choix pour les voyageurs. Ce quartier résidentiel, prisé par les expatriés et les familles, offre un cadre calme et sécurisé. Proche de la plage (10 minutes à pied), bien desservi par les transports, avec restaurants et commerces à proximité — c'est le compromis idéal entre tranquillité et accessibilité. [Découvrez le quartier Fidjrossè en détail →](/fr/fidjrosse-cotonou/)
+**Fidjrossè** est l'un des meilleurs choix pour les voyageurs. Ce quartier résidentiel, prisé par les expatriés et les familles, offre un cadre calme et sécurisé. Proche de la plage, bien desservi par les transports, avec restaurants et commerces à proximité — c'est le compromis idéal entre tranquillité et accessibilité. [Découvrez le quartier Fidjrossè en détail →](/fr/fidjrosse-cotonou/)
 
 D'autres quartiers comme **Haie Vive**, **Les Cocotiers** ou **Cadjehoun** sont également réputés sûrs et agréables.
 
@@ -63,11 +63,13 @@ Cotonou a une vie nocturne, surtout le week-end. Les restaurants, bars et maquis
 
 ## Et votre hébergement ?
 
-La sécurité commence par le choix de votre logement. À [Maison Ayaba](/#logements), tout est pensé pour votre tranquillité :
+La sécurité commence par le choix de votre logement. À [Wabi-Sabi](/fr/wabi-sabi/), notre premier appartement, tout est pensé pour votre tranquillité :
 
 - **Serrure connectée** — accès par code, pas de clé à perdre
 - **Quartier résidentiel** — Fidjrossè Jacquot, calme et bien éclairé
 - **Onduleur dédié au WiFi** — même en cas de coupure d'électricité, vous restez joignable (la lumière et la clim s'arrêtent le temps de la coupure)
 - **Une équipe disponible** — joignable à tout moment, y compris la nuit, pour vous orienter ou vous aider
+
+[Ayi](/fr/ayi/), notre deuxième appartement, ouvre en février 2027 dans un immeuble avec gardien et générateur.
 
 Voyager à Cotonou, c'est découvrir une ville chaleureuse, vivante et fondamentalement accueillante. Avec les bonnes précautions et le bon hébergement, votre séjour sera une expérience mémorable — pour les bonnes raisons.

@@ -11,7 +11,7 @@ faqItems:
   - question: "Quel prix pour un appartement meublé de qualité à Cotonou ?"
     answer: "Le tarif d'un appartement meublé haut de gamme à Cotonou dépend de la taille (1 à 3 chambres), des prestations et de la saison. C'est plus cher qu'un hôtel basique, mais le confort et l'espace sont incomparables."
   - question: "Fidjrossè est-il un bon quartier pour loger à Cotonou ?"
-    answer: "Oui, Fidjrossè est l'un des meilleurs quartiers pour les voyageurs. Résidentiel, calme, proche de la plage (10 min à pied), avec restaurants et commerces à proximité. Très prisé par les expatriés."
+    answer: "Oui, Fidjrossè est l'un des meilleurs quartiers pour les voyageurs. Résidentiel, calme, proche de la plage, avec restaurants et commerces à proximité. Très prisé par les expatriés."
 ---
 
 Réserver un appartement meublé à Cotonou, c'est souvent la meilleure option pour un séjour confortable — plus d'espace qu'un hôtel, une cuisine pour vos repas, et une vraie autonomie. Mais tous les appartements ne se valent pas, et certains détails font la différence entre un séjour agréable et une série de mauvaises surprises.
@@ -93,16 +93,18 @@ Les prix des appartements meublés à Cotonou varient considérablement :
 
 Un appartement haut de gamme coûte plus cher, mais le rapport qualité/prix est imbattable quand on compare au confort d'un hôtel international (200-300€/nuit) pour un espace bien plus réduit.
 
-## Maison Ayaba — tous les critères cochés
+## Maison Ayaba — ce que vous trouvez chez nous
 
-À [Maison Ayaba](/#logements), chaque point de cette checklist est couvert :
+À [Wabi-Sabi](/fr/wabi-sabi/), notre premier appartement, voici ce que vous trouvez :
 
 - **Onduleur dédié au WiFi** — votre connexion tient pendant les coupures (la clim et la lumière s'arrêtent le temps de la coupure)
 - **WiFi haut débit + Ethernet** — travail et streaming sans interruption
 - **Clim dans chaque pièce** — salon et chambres
 - **Serrure connectée + coffre-fort** — et une équipe joignable à tout moment, y compris la nuit
-- **Fidjrossè Jacquot** — quartier résidentiel, 10 min de la plage
+- **Fidjrossè Jacquot** — quartier résidentiel, à 10 min à pied de la plage
 - **Un appartement, 3 formats** — 1, 2 ou 3 chambres, dès 60 € la nuit selon les dates
 - **Protocole Kwabo** — transfert aéroport offert, accueil en personne, café à disposition
+
+Notre deuxième appartement, [Ayi](/fr/ayi/), ouvre en février 2027 : 2e étage avec ascenseur, gardien, générateur et une place de parking.
 
 Plus de 20 000€ investis en infrastructure pour garantir un séjour sans mauvaise surprise. C'est la différence entre un Airbnb improvisé et une marque hôtelière structurée.

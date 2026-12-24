@@ -5,9 +5,11 @@ import { whatsappNumber } from '../../data/siteConfig';
 
 interface Props {
   locale: Locale;
+  /** Réserve la hauteur de la barre sous le pied de page (le nouveau pied la prévoit déjà). */
+  espace?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, espace = false } = Astro.props;
 
 const minPrice = Math.min(...apartments.map(a => a.pricePerNight.min));
 const fromPriceText = t(locale, 'cta.fromPrice', { price: minPrice });
@@ -17,7 +19,7 @@ const bookLabel = t(locale, 'cta.seePrices');
 const bookUrl = locale === 'fr' ? '/#logements' : '/en/#logements';
 const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t(locale, 'social.whatsappMessage'))}`;
 ---
-<div class="h-[76px] bg-ayaba-dark md:hidden" aria-hidden="true"></div>
+{espace && <div class="h-[76px] bg-ayaba-dark md:hidden" aria-hidden="true"></div>}
 <aside aria-label={locale === 'fr' ? 'Réservation rapide' : 'Quick booking'} class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.1)] px-4 py-3 md:hidden">
   <div class="flex items-center justify-between">
     <div class="flex items-baseline gap-1">

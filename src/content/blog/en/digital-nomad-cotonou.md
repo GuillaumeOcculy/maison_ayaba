@@ -7,7 +7,7 @@ tags: ["digital nomad", "remote work", "cotonou", "benin", "wifi"]
 alternateSlug: "digital-nomad-cotonou"
 faqItems:
   - question: "Is the internet fast enough in Cotonou to work remotely?"
-    answer: "It depends on where you stay. Standard internet in Cotonou can be unreliable. At Maison Ayaba, we provide high-speed WiFi plus Ethernet backup, both powered by an automatic inverter, so you stay connected even during power outages."
+    answer: "It depends on where you stay. Standard internet in Cotonou can be unreliable. At Wabi-Sabi, one of our apartments, we provide high-speed WiFi plus Ethernet backup, both powered by an automatic inverter, so you stay connected even during power outages."
   - question: "What is the cost of living in Cotonou for a digital nomad?"
     answer: "Cotonou is very affordable. Budget roughly 800 to 1,200 euros per month for comfortable living including accommodation, food, transport, and outings. That's significantly less than most European cities."
   - question: "Are there coworking spaces in Cotonou?"
@@ -31,7 +31,7 @@ Let's address the elephant in the room first. **Can you get reliable internet in
 - An **automatic inverter** that keeps the router running during power cuts
 - A host who actually monitors and maintains the connection
 
-At [Maison Ayaba](/en/#logements), I invested specifically in infrastructure for remote workers: high-speed WiFi, Ethernet ports, and an inverter dedicated to the WiFi, relayed to every room. When the grid goes down — and it will — your connection stays up.
+At [Wabi-Sabi](/en/wabi-sabi/), our first apartment, I invested specifically in infrastructure for remote workers: high-speed WiFi, Ethernet ports, and an inverter dedicated to the WiFi, relayed to every room. When the grid goes down — and it will — your connection stays up.
 
 ## Power: The Non-Negotiable
 
@@ -105,4 +105,4 @@ You won't find a polished nomad scene here — no Instagram-friendly coworking s
 
 The right accommodation solves most of the practical challenges. At [Maison Ayaba](/en/#logements), I've built exactly the setup that I need as a remote worker myself — and my guests who work remotely consistently tell me it works for them too.
 
-[See the apartment and workspace setup →](/en/#logements)
+[See Wabi-Sabi and its workspace →](/en/wabi-sabi/)
