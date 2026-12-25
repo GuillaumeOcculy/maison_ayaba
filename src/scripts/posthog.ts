@@ -61,7 +61,11 @@ if (cle && siteEnLigne) {
       api_host: '/ingest',
       ui_host: 'https://eu.posthog.com',
       defaults: '2026-08-30',
-      enable_heatmaps: true,
+      capture_heatmaps: true, // nouveau nom de « enable_heatmaps », que PostHog abandonne
+      // Clics qui ne déclenchent rien : montre ce que les visiteurs prennent à tort pour un bouton.
+      capture_dead_clicks: true,
+      // Erreurs du site chez les visiteurs, qu'on ne verrait jamais sinon.
+      capture_exceptions: true,
       session_recording: { maskAllInputs: true },
     });
     document.addEventListener('click', suivreClic, { capture: true });
