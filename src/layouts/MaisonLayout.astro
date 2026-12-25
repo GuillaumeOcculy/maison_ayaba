@@ -46,11 +46,17 @@ const externe = barre?.href.startsWith('http');
       import { bindAirbnbCtas, track } from '../scripts/analytics';
       bindAirbnbCtas();
       document.querySelectorAll<HTMLElement>('a[href*="wa.me"]').forEach((a) => a.addEventListener('click', () => track('GoWhatsApp', 'whatsapp_click', { page: window.location.pathname })));
-      // Barre du bas : cachée tant que le haut de page (ou le bloc de réservation) est visible.
-      const barre = document.querySelector('.barre'), haut = document.querySelector('.h, aside');
-      if (barre && haut && 'IntersectionObserver' in window) {
+      // Barre du bas : cachée tant que le haut de page, le bloc de réservation ou les prix sont visibles,
+      // car ils ont leurs propres boutons : la barre ferait doublon et couvrirait les prix sur téléphone.
+      // Même règle que sur la page des publicités (LandingLayout.astro).
+      const barre = document.querySelector('.barre'), visibles = new Set<Element>();
+      const zones = [document.querySelector('.h, aside'), document.getElementById('logements')].filter((z): z is HTMLElement => Boolean(z));
+      if (barre && zones.length && 'IntersectionObserver' in window) {
         barre.classList.add('off');
-        new IntersectionObserver((e) => barre.classList.toggle('off', e[0].isIntersecting)).observe(haut);
+        // ATTENTION : le navigateur ne signale que les zones qui viennent de changer, pas toutes.
+        // On garde donc la liste des zones visibles, et la barre ne revient que lorsqu'elle est vide.
+        const o = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target))); barre.classList.toggle('off', visibles.size > 0); });
+        zones.forEach((z) => o.observe(z));
       }
       document.querySelectorAll<HTMLDetailsElement>('.menu').forEach((d) => d.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) d.open = false; }));
     </script>
