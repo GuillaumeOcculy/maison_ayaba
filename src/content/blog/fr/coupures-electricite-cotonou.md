@@ -14,7 +14,7 @@ faqItems:
     answer: "Wabi-Sabi est équipé d'un onduleur dédié au WiFi : votre connexion reste active pendant les coupures. En revanche, la climatisation et l'éclairage s'arrêtent le temps de la coupure. Des batteries externes sont à disposition dans chaque chambre pour recharger vos téléphones. Ayi, notre deuxième appartement, a un générateur."
 ---
 
-Si vous préparez un séjour à Cotonou, vous avez probablement lu quelque part que l'électricité n'est pas toujours fiable au Bénin. C'est vrai — et c'est un sujet qu'il vaut mieux comprendre avant d'arriver plutôt que de le découvrir en pleine nuit, dans le noir, avec la clim qui s'arrête.
+Il est 2h du matin, la clim s'arrête, le WiFi aussi, et vous cherchez l'interrupteur dans un appartement que vous ne connaissez pas. Une coupure de courant à Cotonou, ça se passe comme ça quand personne ne vous a prévenu. Voici ce qui vous attend vraiment, et les quatre questions qui évitent la surprise.
 
 ## La réalité des coupures à Cotonou
 
@@ -58,4 +58,4 @@ Si vous comparez des hébergements à Cotonou, posez systématiquement ces quest
 
 Les coupures d'électricité à Cotonou ne sont pas un drame — c'est une réalité locale qu'on peut gérer intelligemment. La différence entre un séjour confortable et une mauvaise expérience tient souvent à ce genre de détail technique.
 
-Si vous cherchez un appartement à Cotonou où une coupure ne vous coupe pas du monde, [découvrez Maison Ayaba →](/#logements). WiFi sur onduleur à Wabi-Sabi, générateur à Ayi, et un hôte qui vous dit à l'avance ce qui tient pendant une coupure et ce qui s'arrête.
+Au fait, à Wabi-Sabi, le WiFi reste actif pendant les coupures, et vous savez déjà ce qui s'arrête. [Voir les chambres et les prix →](/#logements)

@@ -14,7 +14,7 @@ faqItems:
     answer: "Coworking spaces are emerging in Cotonou, including Semecity and a few smaller hubs. However, most remote workers prefer working from their accommodation if the WiFi and power supply are reliable."
 ---
 
-Cotonou isn't on the typical digital nomad circuit — and that might be exactly why you should consider it. No overcrowded coworking cafes, no inflated "nomad premium" on everything, and a cost of living that lets you live well while saving money. Here's what it's actually like to work remotely from Benin's economic capital.
+The same time as Paris in winter, the ocean at the end of the day, lunch for €2. On paper, Cotonou is perfect for remote work. In practice, it all comes down to one question: does your connection hold when the power cuts out? Here's what to check, and the budget to plan for.
 
 ## The Internet Question
 
@@ -103,6 +103,6 @@ You won't find a polished nomad scene here — no Instagram-friendly coworking s
 - You're uncomfortable with heat and humidity
 - You require ultra-fast internet (100+ Mbps) for heavy uploads
 
-The right accommodation solves most of the practical challenges. At [Maison Ayaba](/en/#logements), I've built exactly the setup that I need as a remote worker myself — and my guests who work remotely consistently tell me it works for them too.
+The right accommodation solves most of the practical challenges. At Wabi-Sabi, you have a desk in the bedroom, an Ethernet connection and WiFi that stays on during outages. For a longer stay, ask us for a quote on WhatsApp.
 
 [See Wabi-Sabi and its workspace →](/en/wabi-sabi/)

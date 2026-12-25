@@ -7,30 +7,32 @@ tags: ["accommodation", "cotonou", "apartment", "checklist"]
 alternateSlug: "appartement-meuble-cotonou"
 faqItems:
   - question: "How do I verify an apartment in Cotonou has an inverter?"
-    answer: "Ask the host explicitly if the apartment has an automatic inverter (not just a generator), and exactly what it powers. Power outages are frequent in Cotonou — an inverter keeps at least the WiFi on."
+    answer: "Ask the host which backup they have, an inverter or a generator, and above all exactly what it powers: the WiFi, the lights, the air conditioning? Power outages are frequent in Cotonou, and not every system covers the whole apartment."
   - question: "What price should I expect for a quality furnished apartment in Cotonou?"
     answer: "The rate for a premium furnished apartment in Cotonou depends on size (1 to 3 bedrooms), amenities and season. It's more expensive than a basic hotel but the comfort and space are incomparable."
   - question: "Is Fidjrossè a good neighborhood to stay in Cotonou?"
     answer: "Yes, Fidjrossè is one of the best neighborhoods for travelers. Residential, calm, close to the beach, with restaurants and shops nearby. Very popular with expats."
 ---
 
-Booking a furnished apartment in Cotonou is often the best option for a comfortable stay — more space than a hotel, a kitchen for your meals, and real independence. But not all apartments are created equal, and certain details make the difference between a great stay and a series of unpleasant surprises.
+In the photos, every furnished apartment in Cotonou looks good. What the photos don't tell you is what happens when the power cuts out at 2am, whether the AC works in your bedroom, and who picks up when you have a problem.
 
-Here's the checklist of what to verify before you book.
+Here are six things to check before you pay, with the exact questions to ask the host. They apply to any apartment, ours included.
 
-## 1. The Inverter — The #1 Criterion
+## 1. Backup Power, the #1 Criterion
 
 This is **the** most important and most often overlooked point. In Cotonou, power outages (called "délestages") are frequent. They can last from a few minutes to several hours.
 
 **What to ask:**
-- Does the apartment have an **automatic inverter**?
-- Not a generator (noisy, polluting, slow to start) — an **inverter** that kicks in **instantly**
+- Is there an **inverter**, a **generator**, or nothing at all?
+- **What stays on** during an outage: the WiFi, the lights, the AC?
+- Does it start **on its own**, even at night?
 
 **Why it matters:**
-- Without an inverter, a power cut = no AC, no WiFi, no lights
-- With an automatic inverter, you don't even notice the outage — everything keeps running
+- Without backup, a power cut = no AC, no WiFi, no lights
+- An inverter kicks in instantly and silently, but many only power the essentials, such as the WiFi
+- A generator can power far more, but it makes noise and sometimes takes a few minutes to start
 
-This is the investment that separates amateur accommodation from professional hospitality. If the host can't confirm an automatic inverter, consider other options.
+Be wary of a simple "yes, we have an inverter." If the host can't tell you what stops and what keeps running, consider other options.
 
 ## 2. WiFi — Not Just "Yes, There's WiFi"
 
@@ -50,7 +52,7 @@ The heat in Cotonou is constant: 28-35°C year-round, with high humidity. AC isn
 **Check:**
 - Is there **AC in every bedroom**? (Not just the living room)
 - Are the units **recent and well-maintained**?
-- Does AC work **during power outages**? (Again: inverter)
+- Does AC work **during power outages**? (Often not, even with an inverter: ask)
 
 An apartment with AC only in the living room and a fan in the bedrooms isn't enough for a comfortable stay.
 
@@ -107,4 +109,4 @@ At [Wabi-Sabi](/en/wabi-sabi/), our first apartment, here is what you get:
 
 Our second apartment, [Ayi](/en/ayi/), opens in February 2027: 2nd floor with an elevator, a guard, a generator and a parking space.
 
-Over €20,000 invested in infrastructure to guarantee a stay without surprises. That's the difference between an improvised Airbnb and a structured hospitality brand.
+Ask us these six questions too. The answers are in our [FAQ](/en/faq/), and our guests' reviews are on our [Airbnb profile](https://www.airbnb.com/users/profile/1608165028400821748). If they work for you, [see bedrooms and prices →](/en/#logements)

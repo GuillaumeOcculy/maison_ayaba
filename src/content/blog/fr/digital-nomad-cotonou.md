@@ -14,7 +14,7 @@ faqItems:
     answer: "Cotonou est en GMT+1 toute l'année. En hiver, c'est exactement la même heure qu'en France. En été, il y a 1 heure de décalage seulement. Idéal pour travailler avec des équipes européennes."
 ---
 
-Cotonou n'est pas (encore) sur la carte des destinations digital nomad classiques. Et c'est peut-être justement ce qui en fait une option intéressante : coût de la vie bas, fuseau horaire aligné sur l'Europe, et une énergie unique. Voici ce que j'ai appris en travaillant à distance depuis Cotonou.
+La même heure que Paris en hiver, l'océan à la fin de la journée, un déjeuner à 2 €. Sur le papier, Cotonou est parfaite pour travailler à distance. En pratique, tout se joue sur une question : votre connexion tient-elle quand le courant saute ? Voici ce qu'il faut vérifier, et le budget à prévoir.
 
 ## Le WiFi : la question numéro 1
 
@@ -23,7 +23,7 @@ Soyons directs : la connexion internet au Bénin n'est pas celle de Séoul ou de
 C'est précisément pour ça que j'ai investi dans une infrastructure sérieuse à [Wabi-Sabi](/fr/wabi-sabi/), notre premier appartement :
 
 - **WiFi haut débit** — connexion fibre, suffisante pour les visioconférences
-- **Connexion Ethernet filaire** — pour une stabilité maximale quand ça compte (calls importants, uploads lourds)
+- **Connexion Ethernet filaire** — pour une stabilité maximale quand ça compte (réunions importantes, envois de gros fichiers)
 - **Onduleur automatique** — le WiFi reste actif même pendant les coupures de courant
 
 Si vous êtes freelance ou en télétravail, la connexion internet est le critère numéro 1. Ne réservez jamais un logement à Cotonou sans poser la question explicitement.
@@ -71,7 +71,7 @@ L'offre de coworking se développe à Cotonou. Quelques options :
 
 - **Wopah Lab** — espace de coworking moderne, bonne connexion
 - **Sèmè City** — campus innovation avec espaces partagés
-- **Les cafés avec WiFi** — quelques adresses commencent à proposer un WiFi correct, mais ne comptez pas dessus pour un call Zoom
+- **Les cafés avec WiFi** — quelques adresses commencent à proposer un WiFi correct, mais ne comptez pas dessus pour une réunion en visio
 
 L'écosystème n'est pas encore aussi développé qu'à Dakar ou Nairobi, mais il progresse vite. Pour le moment, travailler depuis son logement reste l'option la plus fiable.
 
@@ -90,4 +90,4 @@ C'est une expérience de vie, pas juste un bureau délocalisé. Le dépaysement 
 
 Le e-visa béninois est valable **30 jours** et peut être prolongé. Pour un séjour de 1 à 3 mois, c'est gérable. Pour plus de détails sur les formalités, consultez notre [guide pratique pour voyager au Bénin](/fr/blog/voyager-benin-guide/).
 
-Si vous envisagez Cotonou comme base de travail, [contactez-moi pour discuter d'un séjour long →](/#logements). Tarifs adaptés, connexion fiable, et un cadre de vie que vous n'oublierez pas.
+Au fait, à Wabi-Sabi, vous avez un bureau dans la chambre, une prise Ethernet et un WiFi qui reste actif pendant les coupures. Pour un séjour long, demandez-nous un devis sur WhatsApp. [Voir Wabi-Sabi →](/fr/wabi-sabi/)

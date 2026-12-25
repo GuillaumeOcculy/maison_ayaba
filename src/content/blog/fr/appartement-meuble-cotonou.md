@@ -7,30 +7,32 @@ tags: ["hébergement", "cotonou", "appartement", "checklist"]
 alternateSlug: "furnished-apartment-cotonou"
 faqItems:
   - question: "Comment vérifier qu'un appartement à Cotonou a un onduleur ?"
-    answer: "Demandez explicitement à l'hôte si l'appartement dispose d'un onduleur automatique (pas un simple groupe électrogène), et ce qu'il alimente exactement. Les coupures d'électricité sont fréquentes à Cotonou — un onduleur maintient au minimum le WiFi."
+    answer: "Demandez à l'hôte quel système de secours il a, un onduleur ou un générateur, et surtout ce qu'il alimente exactement : le WiFi, la lumière, la climatisation ? Les coupures d'électricité sont fréquentes à Cotonou, et tous les systèmes ne couvrent pas tout le logement."
   - question: "Quel prix pour un appartement meublé de qualité à Cotonou ?"
     answer: "Le tarif d'un appartement meublé haut de gamme à Cotonou dépend de la taille (1 à 3 chambres), des prestations et de la saison. C'est plus cher qu'un hôtel basique, mais le confort et l'espace sont incomparables."
   - question: "Fidjrossè est-il un bon quartier pour loger à Cotonou ?"
     answer: "Oui, Fidjrossè est l'un des meilleurs quartiers pour les voyageurs. Résidentiel, calme, proche de la plage, avec restaurants et commerces à proximité. Très prisé par les expatriés."
 ---
 
-Réserver un appartement meublé à Cotonou, c'est souvent la meilleure option pour un séjour confortable — plus d'espace qu'un hôtel, une cuisine pour vos repas, et une vraie autonomie. Mais tous les appartements ne se valent pas, et certains détails font la différence entre un séjour agréable et une série de mauvaises surprises.
+Sur les photos, tous les appartements meublés de Cotonou ont l'air bien. Ce que les photos ne disent pas, c'est ce qui se passe quand le courant saute à 2h du matin, si la clim marche dans votre chambre, et qui décroche quand vous avez un problème.
 
-Voici la checklist des points à vérifier avant de réserver.
+Six points à vérifier avant de payer, avec les questions exactes à poser à l'hôte. Elles valent pour n'importe quel logement, le nôtre compris.
 
-## 1. L'onduleur — le critère n°1
+## 1. Le secours électrique, le critère n°1
 
 C'est **le** point le plus important et le plus souvent ignoré. À Cotonou, les coupures d'électricité (appelées « délestages ») sont fréquentes. Elles peuvent durer de quelques minutes à plusieurs heures.
 
 **Ce qu'il faut demander :**
-- L'appartement a-t-il un **onduleur automatique** ?
-- Pas un groupe électrogène (bruyant, polluant, qui met du temps à démarrer) — un **onduleur** qui prend le relais **instantanément**
+- Y a-t-il un **onduleur**, un **générateur**, ou rien du tout ?
+- **Qu'est-ce qui reste allumé** pendant une coupure : le WiFi, la lumière, la clim ?
+- Le système démarre-t-il **tout seul**, même la nuit ?
 
 **Pourquoi c'est crucial :**
-- Sans onduleur, une coupure = pas de clim, pas de WiFi, pas de lumière
-- Avec un onduleur automatique, vous ne remarquez même pas la coupure — tout continue de fonctionner
+- Sans secours, une coupure = pas de clim, pas de WiFi, pas de lumière
+- Un onduleur prend le relais instantanément et sans bruit, mais beaucoup n'alimentent que l'essentiel, comme le WiFi
+- Un générateur peut alimenter bien plus, mais il fait du bruit et met parfois quelques minutes à démarrer
 
-C'est l'investissement qui sépare un hébergement amateur d'un hébergement professionnel. Si l'hôte ne peut pas vous confirmer la présence d'un onduleur automatique, considérez une autre option.
+Méfiez-vous d'un simple « oui, on a un onduleur ». Si l'hôte ne peut pas vous dire ce qui s'arrête et ce qui continue, considérez une autre option.
 
 ## 2. Le WiFi — pas juste « oui, il y a le WiFi »
 
@@ -50,7 +52,7 @@ La chaleur à Cotonou est constante : 28-35°C toute l'année, avec une humidit�
 **Vérifiez :**
 - Y a-t-il la **clim dans chaque chambre** ? (Pas juste dans le salon)
 - Les unités sont-elles **récentes et bien entretenues** ?
-- La clim fonctionne-t-elle **pendant les coupures** ? (Encore une fois : onduleur)
+- La clim fonctionne-t-elle **pendant les coupures** ? (Souvent non, même avec un onduleur : demandez)
 
 Un appartement avec la clim uniquement dans le salon et un ventilateur dans les chambres, ce n'est pas suffisant pour un séjour confortable.
 
@@ -107,4 +109,4 @@ Un appartement haut de gamme coûte plus cher, mais le rapport qualité/prix est
 
 Notre deuxième appartement, [Ayi](/fr/ayi/), ouvre en février 2027 : 2e étage avec ascenseur, gardien, générateur et une place de parking.
 
-Plus de 20 000€ investis en infrastructure pour garantir un séjour sans mauvaise surprise. C'est la différence entre un Airbnb improvisé et une marque hôtelière structurée.
+Ces six questions, posez-les-nous aussi. Les réponses sont dans notre [FAQ](/fr/faq/), et les avis de nos voyageurs sur notre [profil Airbnb](https://www.airbnb.fr/users/profile/1608165028400821748). Si elles vous conviennent, [voyez les chambres et les prix →](/#logements)

@@ -14,7 +14,7 @@ faqItems:
     answer: "La saison sèche, de novembre à mars, est la période idéale : chaleur supportable, peu de pluie, et c'est la haute saison culturelle. Avril-juin et octobre sont aussi agréables. Évitez juillet-septembre (grande saison des pluies)."
 ---
 
-Préparer un voyage au Bénin depuis la France n'est pas compliqué, mais il y a quelques étapes à ne pas négliger. Voici le guide pratique que j'aurais aimé avoir avant mon premier voyage — mis à jour avec tout ce que j'ai appris depuis.
+Un vaccin oublié peut vous bloquer à l'aéroport de Cotonou, un visa demandé trop tard peut vous bloquer à celui de Paris. Le reste est simple. Voici, dans l'ordre, tout ce qu'il faut prévoir pour partir au Bénin depuis la France : le guide que j'aurais aimé avoir avant mon premier voyage.
 
 ## Les vols : Paris — Cotonou
 
@@ -95,4 +95,4 @@ L'essentiel :
 - Chaussures confortables pour marcher + tongs
 - Photocopies de vos documents (passeport, visa, carnet de vaccination)
 
-Vous voilà prêt pour le Bénin. Si vous cherchez un appartement confortable et bien équipé à Cotonou pour poser vos valises, [découvrez Maison Ayaba →](/#logements). Transfert aéroport offert à l'arrivée, accueil en personne, et une équipe disponible pour vous accompagner tout au long du séjour.
+Le vol, le visa, le vaccin, la valise : il ne reste que l'adresse. À Maison Ayaba, le transfert aéroport est offert à l'arrivée et quelqu'un vous accueille en personne. [Voir les chambres et les prix →](/#logements)

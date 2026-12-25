@@ -14,7 +14,7 @@ faqItems:
     answer: "Comme dans toute grande ville, évitez de vous promener seul la nuit dans des zones peu éclairées. Privilégiez Gozem (VTC) pour vos déplacements nocturnes."
 ---
 
-C'est souvent la première question qu'on se pose avant un voyage au Bénin : **est-ce que Cotonou est sûr ?** La réponse courte : oui. Mais comme pour toute destination, quelques repères pratiques vous permettront de profiter sereinement de votre séjour.
+Vous avez trouvé un vol, et il vous reste une question : **est-ce que Cotonou est sûr ?** La réponse courte : oui, dans l'ensemble, avec les précautions de toute grande ville. La réponse utile est plus bas : où loger, comment vous déplacer le soir, et ce qu'il vaut mieux éviter.
 
 ## Le Bénin, un pays stable en Afrique de l'Ouest
 
@@ -72,4 +72,6 @@ La sécurité commence par le choix de votre logement. À [Wabi-Sabi](/fr/wabi-s
 
 [Ayi](/fr/ayi/), notre deuxième appartement, ouvre en février 2027 dans un immeuble avec gardien et générateur.
 
-Voyager à Cotonou, c'est découvrir une ville chaleureuse, vivante et fondamentalement accueillante. Avec les bonnes précautions et le bon hébergement, votre séjour sera une expérience mémorable — pour les bonnes raisons.
+Voyager à Cotonou, c'est découvrir une ville chaleureuse, vivante et fondamentalement accueillante. Avec les bonnes précautions et le bon hébergement, vous en garderez de bons souvenirs.
+
+Et pour votre arrivée, le moment où l'on connaît le moins la ville, nous vous offrons le transfert depuis l'aéroport et quelqu'un vous accueille en personne. [Voir les chambres et les prix →](/#logements)

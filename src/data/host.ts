@@ -49,11 +49,11 @@ export const kwaboAttentions: KwaboAttention[] = [
     descriptionKey: 'host.kwaboClimDesc',
   },
   {
-    titleKey: 'host.kwaboPanierTitle',
-    descriptionKey: 'host.kwaboPanierDesc',
-  },
-  {
     titleKey: 'host.kwaboMotTitle',
     descriptionKey: 'host.kwaboMotDesc',
+  },
+  {
+    titleKey: 'host.kwaboPanierTitle',
+    descriptionKey: 'host.kwaboPanierDesc',
   },
 ];

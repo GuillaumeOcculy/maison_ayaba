@@ -6,12 +6,12 @@
  * Comment ça marche :
  * - les deux appartements sont écrits dans la page, l'un sur l'autre ; `data-app` dit lequel on voit et donne la couleur ;
  * - on commence par Wabi-Sabi, ou par Ayi pour les visiteurs envoyés par les influenceuses ;
- * - la page change seule toutes les 5 secondes, et un trait fin s'allonge sous le nom de l'autre appartement pour l'annoncer ;
+ * - la page change seule : 3 secondes, puis encore 3 secondes (on voit vite qu'il y a deux appartements), ensuite toutes les 5 secondes, et un trait fin s'allonge sous le nom de l'autre appartement pour l'annoncer ;
  * - au premier clic dans ce bloc, le changement automatique s'arrête pour de bon : la personne a la main.
  *
  * - un clic sur une photo, grande ou petite, l'ouvre en plein écran ; on fait défiler les photos de cet appartement.
  *
- * POUR CONTINUER : photos dans `photos` ci-dessous, textes dans maison.ts (home.bascule), durée dans maison.css (--duree).
+ * POUR CONTINUER : photos dans `photos` ci-dessous, textes dans maison.ts (home.bascule), durées dans maison.css (--duree).
  */
 import type { Locale } from '../../i18n/utils';
 import { M, urls, prix, type Bien } from '../../data/maison';
@@ -113,12 +113,17 @@ const apparts = [
     });
 
     // Changement automatique. Il n'y a pas de minuterie ici : c'est l'animation CSS de l'indicateur qui compte
-    // les 5 secondes, et sa fin déclenche le changement. L'indicateur et le changement ne peuvent donc pas se décaler.
+    // les secondes, et sa fin déclenche le changement. L'indicateur et le changement ne peuvent donc pas se décaler.
     // Pas de changement automatique pour les personnes qui ont demandé moins d'animations sur leur appareil.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       choix.classList.add('auto');
+      let passages = 0;
       choix.addEventListener('animationend', (e) => {
-        if (e.animationName === 'bc-compte') montrer(bloc.dataset.app === 'wabi' ? 'ayi' : 'wabi');
+        if (e.animationName !== 'bc-compte') return;
+        // L'aller et le retour sont faits : les passages suivants durent 5 secondes.
+        // ATTENTION : à poser avant montrer(), qui lance le compte suivant.
+        if (++passages === 2) bloc.classList.add('vu');
+        montrer(bloc.dataset.app === 'wabi' ? 'ayi' : 'wabi');
       });
       const arreter = () => choix.classList.remove('auto');
       corps.addEventListener('click', arreter);

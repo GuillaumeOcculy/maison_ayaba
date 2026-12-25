@@ -91,7 +91,9 @@ details.q p{padding:0 40px 20px 0;color:var(--doux);max-width:64ch}
 
 /* ---- Accueil : « La bascule » (Bascule.astro) ---- */
 /* Wabi-Sabi sur fond crème, Ayi sur fond terracotta : changer data-app change toutes les couleurs du bloc. */
-.bc{--duree:5s;min-height:min(100svh,960px);display:flex;flex-direction:column;background:var(--fond);color:var(--encre);transition:background .5s,color .5s}
+/* Changement automatique : 3 s pour les deux premiers passages (aller vers l'autre appartement, puis retour), pour montrer vite qu'il y en a deux, puis 5 s (classe `vu`, posée par Bascule.astro). */
+.bc{--duree:3s}.bc.vu{--duree:5s}
+.bc{min-height:min(100svh,960px);display:flex;flex-direction:column;background:var(--fond);color:var(--encre);transition:background .5s,color .5s}
 .bc[data-app=ayi]{--fond:var(--terra);--encre:#fff;--doux:#FCE6DB;--ligne:#D77C62;--bouton:#fff;--bouton-t:var(--nuit)}
 .bc-corps{flex:1;display:grid;grid-template-columns:4.6fr 7.4fr;gap:44px;margin-left:max(48px,(100% - 1240px)/2);padding-bottom:28px}
 .bc-txt{display:flex;flex-direction:column;justify-content:center;min-width:0}

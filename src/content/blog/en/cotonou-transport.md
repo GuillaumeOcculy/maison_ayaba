@@ -11,10 +11,10 @@ faqItems:
   - question: "What is the best ride-hailing app in Cotonou?"
     answer: "Gozem is the most widely used app in Cotonou. It works like Uber with upfront pricing and in-app payment. Download it before you arrive."
   - question: "How do I get from Cotonou airport to Fidjrossè?"
-    answer: "Cadjehoun Airport is about 10 minutes from Fidjrossè by car. Expect to pay 3,000 to 5,000 FCFA via Gozem (€5 to €8). Your host can also arrange a transfer."
+    answer: "Cadjehoun Airport is about 10 minutes from Fidjrossè by car. Expect to pay 3,000 to 5,000 FCFA via Gozem (€5 to €8). If you stay at Maison Ayaba, airport pick-up is complimentary and arranged for you."
 ---
 
-Getting around Cotonou is an adventure in itself. No metro, no structured bus system — but a transport ecosystem that works perfectly once you understand the rules. Here's everything you need to know to move around with confidence.
+In Cotonou, a moto-taxi ride costs 200 to 1,000 FCFA, and the price is settled in one sentence, before you get on. No metro, no structured bus system, but a transport network that works very well once you know the rules. Here they are, prices included.
 
 ## The Zem — King of the Road in Cotonou
 
@@ -81,7 +81,7 @@ Cadjehoun International Airport is located **right in the city center** — a ra
 
 1. **Gozem** — Order from the app as soon as you clear customs. Expect **3,000 to 5,000 FCFA** (~€5 to €8) to Fidjrossè.
 
-2. **Host-arranged transfer** — Let your host know your arrival time. They can arrange a driver who'll be waiting with a sign. Comfortable and stress-free, especially for late-night arrivals.
+2. **Host-arranged transfer** — Ask whether your host offers one, and at what price. At [Maison Ayaba](/en/#logements), airport pick-up is complimentary: give us your flight time and a driver will be waiting.
 
 3. **Zem** — Possible but not recommended with luggage. Save this for getting around once you're settled in.
 
@@ -91,4 +91,4 @@ Cadjehoun International Airport is located **right in the city center** — a ra
 
 The advantage of staying in [Fidjrossè](/en/fidjrosse-cotonou/) is the central location: close to the beach, restaurants, shops, and 10 minutes from the airport. Most of your daily trips will be by zem for a few hundred FCFA.
 
-And for longer excursions, your host at [Maison Ayaba](/en/#logements) can arrange a private driver with a single WhatsApp message. Everything you need to explore Benin with peace of mind.
+And for Ouidah or Ganvié, one WhatsApp message is all it takes for us to put you in touch with a trusted driver. [See bedrooms and prices in Fidjrossè →](/en/#logements)

@@ -14,7 +14,7 @@ faqItems:
     answer: "Yes, if your connection is backed up. At Wabi-Sabi, one of our two apartments, a dedicated inverter keeps the WiFi on during outages, so you can keep working. The air conditioning and the lights stop for the duration of the outage."
 ---
 
-If there's one thing that catches first-time visitors to Cotonou off guard, it's the power situation. **Electricity in Benin is not as reliable as what you're used to in Europe or North America.** But once you understand how it works and how to prepare, it becomes a minor inconvenience rather than a trip-ruining problem.
+It's 2am, the AC stops, so does the WiFi, and you're feeling for the light switch in an apartment you don't know. That's what a power cut in Cotonou feels like when nobody warned you. **Electricity in Benin is not as reliable as what you're used to in Europe or North America.** Here's what to really expect, and the four questions that spare you the surprise.
 
 ## The Reality of Power Cuts in Cotonou
 
@@ -80,4 +80,4 @@ I'd rather tell you things as they are: an outage here doesn't cut you off from 
 
 Power outages are part of life in Cotonou, but they don't have to be part of your vacation experience. The right accommodation makes all the difference.
 
-[See formats and prices at Maison Ayaba →](/en/#logements)
+By the way, at Wabi-Sabi the WiFi stays on during outages, and you already know what stops. [See bedrooms and prices →](/en/#logements)

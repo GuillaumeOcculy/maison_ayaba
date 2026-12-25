@@ -14,7 +14,7 @@ faqItems:
     answer: "Quality varies widely. Look for professional hosts with automatic inverters, high-speed WiFi, AC in every room, and smart locks. Read recent reviews carefully. A well-managed apartment beats most hotels on comfort."
 ---
 
-When planning a trip to Cotonou, the accommodation question comes down to two options: **a hotel or a furnished apartment**. Having lived in Cotonou and welcomed dozens of guests, here's my honest comparison to help you decide.
+For the price of a 25 m² hotel room in Cotonou, you can have a living room, a kitchen, a terrace and several bedrooms. But an apartment isn't always the right choice. I rent out apartments in Cotonou with [Maison Ayaba](/en/#logements), so I have a stake in this: here are the numbers, and the cases where a hotel does better.
 
 ## Space: No Contest
 
@@ -67,7 +67,7 @@ The key word is **"well-equipped."** Not all apartments in Cotonou deliver on th
 
 Let's be honest — hotels do some things better:
 
-- **Daily housekeeping** — apartments typically offer cleaning once or twice per stay
+- **Daily housekeeping** — apartments are cleaned less often (every 3 to 4 days at Wabi-Sabi, at no extra cost)
 - **Reception desk** — someone physically present 24/7
 - **Restaurant on-site** — convenient if you don't want to cook or go out
 - **Pool and gym** — some international hotels in Cotonou have these facilities
@@ -102,6 +102,6 @@ That's a fundamentally different experience from hotel corridors and lobby music
 
 For most travelers to Cotonou — whether on vacation, business, visiting family, or working remotely — **a quality furnished apartment is the better choice.** More space, more flexibility, more authenticity, lower cost.
 
-The key is finding one that's professionally managed with proper infrastructure. That's exactly what we built at [Maison Ayaba](/en/#logements).
+Do the math for your group: €60 a night for two, €80 for four, €100 for six, as starting prices and before Airbnb fees.
 
-[Check availability and pricing →](/en/#logements)
+[See bedrooms and prices at Wabi-Sabi →](/en/#logements)
