@@ -14,11 +14,11 @@ faqItems:
     answer: "Plus d'espace (167m² vs 25m²), une cuisine équipée, un lave-linge, plus d'intimité, et un prix 2 à 3 fois inférieur. Vous vivez comme chez vous, tout en bénéficiant d'un service de conciergerie."
 ---
 
-Quand on prépare un voyage à Cotonou, la question de l'hébergement se pose vite : hôtel classique ou appartement meublé ? J'ai longtemps séjourné dans les deux avant de créer [Maison Ayaba](/#logements), et je peux vous partager un comparatif honnête.
+Pour le prix d'une chambre d'hôtel de 25 m² à Cotonou, vous pouvez avoir un salon, une cuisine, une terrasse et plusieurs chambres. Mais l'appartement n'est pas toujours le bon choix. Je loue des appartements à Cotonou avec [Maison Ayaba](/#logements), je suis donc partie prenante : voici les chiffres, et les cas où l'hôtel fait mieux.
 
 ## Le prix : l'écart est massif
 
-Commençons par l'éléphant dans la pièce. Voici ce que coûte une nuit à Cotonou :
+Voici ce que coûte une nuit à Cotonou, en ordre de grandeur :
 
 | | Hôtel de standing | Wabi-Sabi, Maison Ayaba |
 |---|---|---|
@@ -61,7 +61,7 @@ Soyons honnêtes, l'hôtel a ses avantages :
 - **Piscine** — certains hôtels de standing en ont une
 - **Room service** — petit luxe appréciable
 
-Cela dit, à Maison Ayaba, nous compensons avec une **équipe joignable sur WhatsApp à tout moment**, et à l'arrivée, un accueil en personne et un transfert aéroport offert. Vous avez l'autonomie d'un appartement avec l'accompagnement d'un hôte attentif.
+Cela dit, à Maison Ayaba, nous compensons avec une **équipe joignable sur WhatsApp à tout moment**, un accueil en personne et un transfert aéroport offert à l'arrivée. Vous avez l'autonomie d'un appartement avec l'accompagnement d'un hôte attentif.
 
 ## Pour qui l'appartement est-il le meilleur choix ?
 
@@ -75,4 +75,4 @@ L'appartement meublé est clairement supérieur pour :
 
 Si vous voyagez seul pour 2-3 nuits en déplacement professionnel, l'hôtel peut avoir du sens. Pour tout le reste, l'appartement est difficilement battable.
 
-Envie de voir concrètement à quoi ressemble l'alternative ? [Découvrez Maison Ayaba →](/#logements) ou [réservez directement →](/#logements).
+Faites le calcul pour votre groupe : 60 € la nuit à deux, 80 € à quatre, 100 € à six, en prix de départ et hors frais Airbnb. [Voir les chambres et les prix de Wabi-Sabi →](/#logements)

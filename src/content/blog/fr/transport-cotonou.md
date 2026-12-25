@@ -11,10 +11,10 @@ faqItems:
   - question: "Quelle est la meilleure app de VTC à Cotonou ?"
     answer: "Gozem est l'application la plus utilisée à Cotonou. Elle fonctionne comme Uber avec tarif affiché à l'avance et paiement via l'app. Téléchargez-la avant votre arrivée."
   - question: "Comment aller de l'aéroport de Cotonou à Fidjrossè ?"
-    answer: "L'aéroport Cadjehoun est à environ 10 minutes de Fidjrossè en voiture. Comptez 3 000 à 5 000 FCFA en Gozem (5 à 8€). Votre hôte peut aussi organiser un transfert."
+    answer: "L'aéroport Cadjehoun est à environ 10 minutes de Fidjrossè en voiture. Comptez 3 000 à 5 000 FCFA en Gozem (5 à 8€). Si vous logez à Maison Ayaba, le transfert est offert et organisé à l'arrivée."
 ---
 
-Se déplacer à Cotonou, c'est une aventure en soi. Pas de métro, pas de bus structuré — mais un système de transport qui fonctionne, une fois qu'on a compris les codes. Voici tout ce que vous devez savoir pour vous déplacer sereinement.
+À Cotonou, une course en moto-taxi coûte de 200 à 1 000 FCFA, et le prix se fixe en une phrase, avant de monter. Pas de métro, pas de bus structuré, mais un système qui fonctionne très bien une fois qu'on en connaît les codes. Les voici, avec les prix.
 
 ## Le Zem — roi de la route à Cotonou
 
@@ -81,7 +81,7 @@ L'aéroport international Cadjehoun est situé **en plein centre-ville** — un 
 
 1. **Gozem** — Commandez depuis l'app dès que vous avez passé la douane. Comptez **3 000 à 5 000 FCFA** (~5 à 8€) pour Fidjrossè.
 
-2. **Transfert organisé par votre hôte** — Prévenez votre hôte de votre heure d'arrivée. Il peut organiser un chauffeur qui vous attendra avec une pancarte. Confortable et sans stress, surtout si vous arrivez tard.
+2. **Transfert organisé par votre hôte** — Demandez s'il en propose un, et à quel prix. À [Maison Ayaba](/#logements), il est offert à l'arrivée : donnez-nous votre heure de vol, un chauffeur vous attend.
 
 3. **Zem** — Possible mais déconseillé avec des bagages. Réservez cette option pour vos déplacements une fois installé.
 
@@ -91,4 +91,4 @@ L'aéroport international Cadjehoun est situé **en plein centre-ville** — un 
 
 L'avantage de loger à [Fidjrossè](/fr/fidjrosse-cotonou/), c'est la position centrale : proche de la plage, des restaurants, des commerces, et à 10 minutes de l'aéroport. La plupart de vos déplacements quotidiens se feront en zem pour quelques centaines de FCFA.
 
-Et pour les excursions plus lointaines, votre hôte à [Maison Ayaba](/#logements) peut organiser un chauffeur privé en un message WhatsApp. De quoi explorer le Bénin en toute tranquillité.
+Et pour Ouidah ou Ganvié, un message WhatsApp suffit pour que nous vous indiquions un chauffeur de confiance. [Voir les chambres et les prix à Fidjrossè →](/#logements)

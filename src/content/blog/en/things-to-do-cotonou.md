@@ -16,7 +16,7 @@ faqItems:
 
 Cotonou doesn't have the tourist infrastructure of Marrakech or Cape Town, and that's precisely what makes it interesting. You won't find hop-on hop-off buses or guided tours on every corner — instead, you'll discover a living, breathing West African city at your own pace.
 
-Here's how I recommend spending 3 days in Cotonou, based on what my guests have enjoyed most.
+Here's how I recommend spending 3 days in Cotonou, with prices and the timings that keep you out of the worst heat.
 
 ## Day 1: Discover Cotonou
 
@@ -84,6 +84,6 @@ End your trip with a **maquis dinner** — a local open-air restaurant serving g
 - **Language:** French is the official language. A few words in Fon ("Kwabo" for welcome) will earn big smiles
 - **Pace yourself:** The heat is real. Hydrate constantly and take midday breaks
 
-Three days gives you a rich introduction to Cotonou and southern Benin. Many of my guests at [Maison Ayaba](/en/#logements) extend their stay once they realize how much there is to discover.
+Three days gives you a rich introduction to Cotonou and southern Benin.
 
-[Book your stay in Cotonou →](/en/#logements)
+By the way, if you stay at Wabi-Sabi in Fidjrosse, the beach and its sunset are a 10-minute walk from your door. [See bedrooms and prices →](/en/#logements)

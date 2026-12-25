@@ -14,7 +14,7 @@ faqItems:
     answer: "Pour une journée de visites, le chauffeur privé est le plus confortable (25 000 FCFA/jour, environ 38€). Pour des trajets ponctuels, utilisez Gozem (VTC local). Les zems (moto-taxis) sont économiques mais moins confortables pour les longues distances."
 ---
 
-Trois jours à Cotonou, c'est le format idéal pour un premier séjour. Assez pour sentir le pouls de la ville, goûter la cuisine, et faire l'excursion incontournable à Ganvié. Voici l'itinéraire que je recommande à tous les voyageurs qui séjournent à [Maison Ayaba](/#logements).
+Un village entier posé sur un lac, une fondation d'art contemporain à l'entrée gratuite, un coucher de soleil avec une noix de coco à la main : trois jours suffisent, à condition de les prendre dans le bon ordre. Voici l'itinéraire que je recommande, avec les prix et les horaires qui évitent la chaleur.
 
 ## Jour 1 : Immersion dans le Cotonou authentique
 
@@ -80,4 +80,4 @@ Pour suivre cet itinéraire confortablement, deux options :
 - **Chauffeur privé** à la journée (25 000 FCFA, environ 38 €) — je peux vous mettre en contact avec un chauffeur de confiance. Idéal pour Ganvié et les journées chargées.
 - **Gozem** (VTC) — parfait pour les trajets individuels en ville
 
-Si vous cherchez un pied-à-terre confortable entre deux journées d'exploration, [Maison Ayaba](/#logements) vous accueille dans deux appartements à Fidjrossè : la plage est à 10 minutes à pied de Wabi-Sabi et à 5 minutes en voiture d'Ayi.
+Au fait, l'itinéraire part de Fidjrossè, et ce n'est pas un hasard : à Wabi-Sabi, la plage du premier soir est à 10 minutes à pied. [Voir les chambres et les prix →](/#logements)

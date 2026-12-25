@@ -14,7 +14,7 @@ faqItems:
     answer: "Fidjrossè offre un bon choix de restaurants : Kalebasse pour les spécialités locales, Paul Cuisine pour une cuisine béninoise raffinée, Le Jardin de Canelya pour un cadre verdoyant. On trouve aussi des maquis (restaurants de rue) pour manger local à petit prix."
 ---
 
-Quand on ne connaît pas Cotonou, choisir son quartier peut sembler anodin. Pourtant, c'est l'une des décisions qui influence le plus votre expérience. Après avoir exploré la ville sous toutes ses coutures, j'ai installé les deux appartements de [Maison Ayaba](/#logements) à Fidjrossè — et ce n'est pas un hasard.
+À Cotonou, le quartier où vous dormez décide de presque tout : le bruit la nuit, le temps passé dans les bouchons, et si vous voyez l'océan ou pas. J'ai choisi Fidjrossè pour les deux appartements de [Maison Ayaba](/#logements). Voici pourquoi, et ce que vous y trouverez à pied.
 
 ## Un quartier résidentiel, vivant mais pas chaotique
 
@@ -65,4 +65,4 @@ Depuis Fidjrossè, vous accédez facilement à tout Cotonou :
 
 Le quartier est bien desservi par les **zems** (moto-taxis) et **Gozem** (VTC). Vous pouvez aussi faire appel à un chauffeur privé via votre hôte pour les journées d'excursion.
 
-Pour en savoir plus sur Fidjrossè et découvrir le quartier en détail, consultez notre [page dédiée au quartier Fidjrossè →](/fr/fidjrosse-cotonou/). Et si vous cherchez un appartement confortable et bien situé dans ce quartier, [découvrez Maison Ayaba →](/#logements).
+Adresses, prix et temps de trajet sont réunis sur notre [page dédiée au quartier Fidjrossè →](/fr/fidjrosse-cotonou/). Et pour y poser vos valises, à 10 minutes à pied de la plage, [voyez les chambres et les prix de Wabi-Sabi →](/#logements)

@@ -14,7 +14,7 @@ faqItems:
     answer: "Cotonou's Cadjehoun airport is about 10 minutes from Fidjrosse by car or Gozem, depending on traffic. It's one of the closest residential neighborhoods to the airport."
 ---
 
-When people ask me where to stay in Cotonou, my answer is always the same: **Fidjrosse**. Not because that's where Maison Ayaba is located — I chose to set up here precisely because it's the best neighborhood for visitors. Here's why.
+In Cotonou, the neighborhood you sleep in decides almost everything: the noise at night, the time you spend in traffic, and whether you see the ocean at all. I chose **Fidjrosse** for both Maison Ayaba apartments. Here's why, and what you'll find within walking distance.
 
 ## Location: The Sweet Spot
 
@@ -82,6 +82,4 @@ When I was looking for the right location for [Maison Ayaba](/en/#logements), I 
 
 The specific area — **Fidjrosse Jacquot** — is particularly well-situated, on a calm street with easy access to the main road.
 
-If you're visiting Cotonou for the first time, or even the fifth, Fidjrosse is the neighborhood that will make you feel like you belong.
-
-[Discover our two apartments in Fidjrosse →](/en/#logements)
+Addresses, prices and travel times are all on our [Fidjrossè neighborhood page →](/en/fidjrosse-cotonou/). And to drop your bags here, a 10-minute walk from the beach, [see bedrooms and prices at Wabi-Sabi →](/en/#logements)

@@ -14,7 +14,7 @@ faqItems:
     answer: "Generally yes, if you follow basic rules: eat at busy stalls (high turnover means fresh food), avoid raw salads and unpeeled fruit from street vendors, and drink bottled or filtered water. Most visitors eat street food without issues."
 ---
 
-One of the best surprises of Cotonou is the food. Beninese cuisine doesn't have the international fame of Senegalese or Ethiopian cooking, but it's rich, varied, and deeply satisfying. After years of eating my way through this city, here's my guide to getting the most out of the local food scene.
+In Cotonou, one of your best meals may cost 2,000 FCFA, on a plastic bench, in front of a fish straight off the charcoal. You just need to know what to order. Beninese cuisine doesn't have the international fame of Senegalese or Ethiopian cooking, so here are the dishes to try, what they cost, and how to enjoy street food without spending the next day in bed.
 
 ## The Essential Dishes
 
@@ -109,4 +109,4 @@ After years in Cotonou, these are the meals I keep coming back to:
 
 Food is one of the best reasons to visit Cotonou. It's honest, affordable, and full of flavors you won't find anywhere else.
 
-[Book your stay with a full kitchen →](/en/#logements)
+By the way, there's a local kitchen right across the street from Wabi-Sabi, so your first Beninese plate is a few steps from the door. [See bedrooms and prices →](/en/#logements)

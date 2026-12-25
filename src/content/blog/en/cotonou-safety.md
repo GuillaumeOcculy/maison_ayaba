@@ -14,7 +14,7 @@ faqItems:
     answer: "As in any large city, avoid walking alone at night in poorly lit areas. Use Gozem (ride-hailing app) for nighttime travel."
 ---
 
-It's often the first question people ask before traveling to Benin: **is Cotonou safe?** The short answer: yes. But like any destination, a few practical pointers will help you enjoy your stay with complete peace of mind.
+You've found a flight, and one question remains: **is Cotonou safe?** The short answer: generally yes, with the precautions you'd take in any large city. The useful answer is below: where to stay, how to get around at night, and what's best avoided.
 
 ## Benin — A Stable Country in West Africa
 
@@ -72,4 +72,6 @@ Safety starts with your choice of accommodation. At [Wabi-Sabi](/en/wabi-sabi/),
 
 [Ayi](/en/ayi/), our second apartment, opens in February 2027 in a building with a guard and a generator.
 
-Traveling to Cotonou means discovering a warm, vibrant, and fundamentally welcoming city. With the right precautions and the right accommodation, your stay will be a memorable experience — for all the right reasons.
+Traveling to Cotonou means discovering a warm, vibrant, and fundamentally welcoming city. With the right precautions and the right accommodation, you'll take home good memories.
+
+And for your arrival, the moment you know the city least, airport pick-up is on us and someone welcomes you in person. [See bedrooms and prices →](/en/#logements)

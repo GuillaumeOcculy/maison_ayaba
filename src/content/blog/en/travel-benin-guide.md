@@ -14,7 +14,7 @@ faqItems:
     answer: "The currency is the West African CFA franc (XOF), pegged to the euro at 1 euro = 655.957 FCFA. Euros are not widely accepted for daily purchases but are easy to exchange at banks and exchange offices."
 ---
 
-Planning your first trip to Benin? I've been through the process myself and have helped dozens of guests prepare their arrival. Here's everything you need to know, step by step, to make your trip smooth from departure to landing.
+A forgotten vaccine can stop you at Cotonou airport, and a late visa can stop you before you even board. The rest is simple. Here, in order, is everything to plan for a trip to Benin from Europe: the guide I wish I'd had before my first trip.
 
 ## Flights: Getting to Cotonou
 
@@ -122,4 +122,4 @@ Here's what a smooth arrival looks like:
 
 That's the experience we aim for at [Maison Ayaba](/en/#logements): you step off the plane and into comfort, without the usual first-day stress of figuring things out in a new country.
 
-[See formats and prices — airport pick-up is complimentary →](/en/#logements)
+[See bedrooms and prices, airport pick-up is complimentary →](/en/#logements)

@@ -14,7 +14,7 @@ faqItems:
     answer: "Trois bonnes adresses : Kalebasse pour les spécialités béninoises authentiques, Paul Cuisine pour une cuisine locale soignée dans un cadre convivial, et Le Jardin de Canelya pour un dîner au calme dans un cadre verdoyant."
 ---
 
-La cuisine béninoise est l'une des meilleures surprises qui attend les voyageurs à Cotonou. Généreuse, parfumée, et encore largement méconnue en Europe, elle mérite qu'on s'y intéresse vraiment. Voici mon guide pour ne rien rater.
+À Cotonou, l'un de vos meilleurs repas coûtera peut-être 2 000 FCFA, sur un banc en plastique, devant un poisson qui sort du charbon. Encore faut-il savoir quoi commander. Voici les plats à goûter, leur prix, et comment profiter de la cuisine de rue sans passer le lendemain au lit.
 
 ## Les plats incontournables
 
@@ -82,4 +82,6 @@ Et n'oubliez pas les **maquis du quartier** — ces petits restaurants de rue o�
 
 L'avantage d'un appartement avec cuisine, c'est de pouvoir **cuisiner vos trouvailles du marché**. Ramenez du poisson frais, des épices, des fruits — et préparez votre propre version d'un repas béninois. La cuisine de [Maison Ayaba](/#logements) est entièrement équipée pour ça.
 
-La cuisine béninoise est une porte d'entrée magnifique dans la culture du pays. Goûtez tout, posez des questions, et laissez-vous surprendre. Votre palais vous remerciera.
+Goûtez tout, posez des questions, et laissez-vous surprendre.
+
+Au fait, une cuisine locale se trouve juste en face de Wabi-Sabi : votre premier plat béninois est de l'autre côté de la rue. [Voir les chambres et les prix →](/#logements)
