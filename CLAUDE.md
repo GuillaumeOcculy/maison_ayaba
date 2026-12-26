@@ -9,13 +9,13 @@
 - Positionnement : « Royauté africaine, confort contemporain ».
 
 ## Design system
-> Source canonique : https://api.anthropic.com/v1/design/h/WujO63HPpCXnzJVhiOE-0g (Claude Design).
-> Tenter de récupérer au build ; sinon utiliser les tokens ci-dessous.
+> Source de vérité : `/Users/onizuka/Maison Ayaba/Identité/DESIGN-SYSTEM.md` (logos, polices, couleurs, règles), à lire avant tout visuel.
+> L'ancien projet Claude Design (Playfair, Inter, logo doré) n'est plus à jour : ne pas s'en servir.
 
 - Couleurs : terracotta `#BE4A2F` (primaire), or `#C99A3B` (accent), crème `#F7F1E6` (fond), espresso `#2C1810` (texte/foncé).
-- Typo : Playfair Display (serif, titres) + Inter (sans, corps).
-- Marque : crown + arch gateway (SVG vectoriel).
-- **Zéro emoji.** Icônes ligne terracotta ou numéros Playfair à la place.
+- Typo : Federo (titres et nom de la maison, une seule graisse, jamais d'italique) + Karla (textes). Choisies le 26/12/2026.
+- Logo : une maison et sa couronne, en terracotta et beige, sans doré (`src/components/common/Embleme.astro`). Maison terracotta sur fond clair, beige sur fond sombre (`--logo-forme`, `--logo-pointes`).
+- **Zéro emoji.** Icônes ligne terracotta ou numéros Federo à la place.
 
 ## Règles de copie
 - Jamais « appartement privé / privatif » (redondant pour une location entière).

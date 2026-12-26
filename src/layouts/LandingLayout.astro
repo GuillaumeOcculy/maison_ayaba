@@ -1,6 +1,7 @@
 ---
 /** Page des publicités : même habillage que le nouveau site, sans menu. */
 import '../styles/maison.css';
+import Embleme from '../components/common/Embleme.astro';
 import Mesure from '../components/seo/Mesure.astro';
 import { t, type Locale } from '../i18n/utils';
 import { legalUrls } from '../data/legal';
@@ -43,8 +44,8 @@ const footerLocation = annonce[locale].pied;
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#BE4A2F" />
-    <link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/federo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/karla.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -65,7 +66,7 @@ const footerLocation = annonce[locale].pied;
   <body class="p-annonce">
     <a class="saut" href="#contenu">{t(locale, 'accessibility.skipToContent')}</a>
     {/* Ni menu ni lien vers le reste du site : un seul bouton, vers les prix. */}
-    <header class="tete"><div class="w"><span class="logo">Maison Ayaba</span><a class="b" href={ctaHref}>{ctaText}</a></div></header>
+    <header class="tete"><div class="w"><span class="logo"><Embleme />Maison Ayaba</span><a class="b" href={ctaHref}>{ctaText}</a></div></header>
     <main id="contenu"><slot /></main>
     <footer class="pied"><div class="w"><div class="bas"><span>{footerRights} {footerLocation}.</span><a href={legalUrls[locale]}>{t(locale, 'footer.legalNotice')}</a></div></div></footer>
     <div class="barre off"><span><strong>{barre[0]}</strong>{barre[1]}</span><a class="b" href={ctaHref}>{barre[2]}</a></div>

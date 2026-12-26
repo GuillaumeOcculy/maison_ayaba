@@ -9,12 +9,12 @@
   --color-ayaba-muted: #6B5E57;
   --color-ayaba-success: #5A7247;
 
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Federo', Georgia, serif;
+  --font-body: 'Karla', system-ui, sans-serif;
 }
 
 
-/* Playfair dessine par défaut des chiffres « elzéviriens » (100 € se lit « ıoo »). On force des chiffres alignés. */
+/* Chiffres tous à la même hauteur dans les titres et les prix, même si la police de secours s'affiche. */
 .font-heading, h1, h2, h3 { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
 
 /* ───────────── Mouvement ─────────────

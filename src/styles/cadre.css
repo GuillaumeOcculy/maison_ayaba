@@ -1,9 +1,10 @@
 /* En-tête, pied de page, boutons et polices, communs à toutes les pages du site. */
-@font-face{font-family:Playfair;src:url(/fonts/playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:Playfair;src:url(/fonts/playfair-i.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
-@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(/fonts/playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-i.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+/* Federo (titres et nom de la maison) n'existe qu'en une seule graisse et sans italique.
+   ATTENTION : on la déclare quand même « de 400 à 900 » et « en italique ». Sinon le navigateur fabrique lui-même
+   un faux gras et un faux penché, qui abîment le dessin des lettres. */
+@font-face{font-family:Federo;src:url(/fonts/federo.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Federo;src:url(/fonts/federo.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Karla;src:url(/fonts/karla.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{--terra:#BE4A2F;--terra2:#A63D25;--or:#C99A3B;--creme:#F7F1E6;--sable:#EDE1CC;--nuit:#2C1810;--gris:#6B5E57;--olive:#46593A;--trait:#DDCFB9;
  --fond:var(--creme);--encre:var(--nuit);--doux:var(--gris);--ligne:var(--trait);--bouton:var(--terra);--bouton-t:#fff;--ease:cubic-bezier(.23,1,.32,1)}
 .w{width:min(1240px,100% - 96px);margin-inline:auto}
@@ -16,7 +17,10 @@
 .b.nu{--bouton:var(--nuit);--bouton-t:#fff}
 .tete{position:relative;z-index:5}
 .tete .w{display:flex;align-items:center;gap:28px;min-height:76px}
-.tete .logo{font:700 21px/1 Playfair,serif;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.tete .logo{font:700 21px/1 Federo,serif;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:10px}
+.logo svg{width:auto;height:1.75em;flex:none}
+/* Sur un fond sombre, le logo s'inverse : la terre rouge s'y perdrait. Les autres fonds sombres sont dans maison.css. */
+.sur,.pied,.un{--logo-forme:#F8EED6;--logo-pointes:#BE4A2F}
 .tete nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}
 .tete nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;transition:opacity .16s}
 /* Même règle qu'en bas de page : pas de trait au survol, le lien s'estompe un peu. Le bouton « Réserver » garde son propre effet. */
@@ -28,7 +32,7 @@
 .pied a{display:flex;min-height:36px;align-items:center;text-decoration:none;color:#E6D8C8;transition:color .16s}
 /* Le nom ramène à l'accueil, comme en haut de page. Après « .pied a » pour garder sa couleur et sa taille ;
    largeur limitée au texte, sinon toute la ligne serait cliquable. */
-.pied a.logo{font:700 28px/1.1 Playfair,serif;color:inherit;width:fit-content;min-height:44px;margin:-7px 0}
+.pied a.logo{font:700 28px/1.1 Federo,serif;color:inherit;width:fit-content;min-height:44px;margin:-7px 0;gap:12px}
 /* Pas de soulignement au survol (choix de Guillaume) : le lien s'éclaircit seulement. */
 .pied a:hover{text-decoration:none;color:#fff}
 .pied small{grid-column:1/-1;color:#B9A797;font-size:13px;border-top:1px solid #57402F;padding-top:20px}
@@ -69,6 +73,6 @@
 .pied .bas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;border-top:1px solid #57402F;padding-top:14px;font-size:13.5px;color:#B9A797;align-items:center}
 
 /* Pages d'information (quartier, hôte, questions, blog, mentions légales), écrites avec Tailwind : mêmes couleurs et mêmes polices que le reste. */
-html.info{--color-ayaba-cream:#F7F1E6;--color-ayaba-gold:#C99A3B;--font-heading:Playfair,Georgia,serif}
-.info .tete,.info .pied{font:16px/1.6 Inter,system-ui,sans-serif}
+html.info{--color-ayaba-cream:#F7F1E6;--color-ayaba-gold:#C99A3B;--font-heading:Federo,Georgia,serif}
+.info .tete,.info .pied{font:16px/1.6 Karla,system-ui,sans-serif}
 .info .tete{background:#fff;color:var(--nuit);border-bottom:1px solid var(--trait)}
