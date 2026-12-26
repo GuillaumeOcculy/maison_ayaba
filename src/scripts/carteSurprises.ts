@@ -96,7 +96,7 @@ const courses = (t: number) => {
 
 /** Ayi : pas de personnage, juste l'annonce. Les deux lignes viennent de la carte (français ou anglais). */
 const annonce = ([ligne1, ligne2]: string[]) => () =>
-  `<g text-anchor="middle" fill="${NUIT}"><text y="-64" font-family="Playfair Display, serif" font-weight="700" font-size="25">Ayi</text><path d="M-14 -53 H14" stroke="${OR}" stroke-width="1.600" stroke-linecap="round"/><text y="-32" font-family="Inter, sans-serif" font-size="15.500">${ligne1}</text><text y="-12" font-family="Inter, sans-serif" font-weight="700" font-size="16.500" fill="${TERRA}">${ligne2}</text></g>`;
+  `<g text-anchor="middle" fill="${NUIT}"><text y="-64" font-family="Federo, serif" font-weight="700" font-size="25">Ayi</text><path d="M-14 -53 H14" stroke="${OR}" stroke-width="1.600" stroke-linecap="round"/><text y="-32" font-family="Karla, sans-serif" font-size="15.500">${ligne1}</text><text y="-12" font-family="Karla, sans-serif" font-weight="700" font-size="16.500" fill="${TERRA}">${ligne2}</text></g>`;
 
 /** Durée de chaque scène, et l'instant montré quand les animations sont réduites. */
 const SCENES = { souleve: [souleve, 4.6, 1.2], pompes: [pompes, 4.75, 0], repas: [repas, 5, 0.6], comprime: [comprime, 5.3, 1.1], courses: [courses, 5, 3.6] } as const;

@@ -1,0 +1,26 @@
+---
+/**
+ * Le dessin du logo : une maison et sa couronne, en terre rouge et beige (choisi le 26/12/2026).
+ * Il est toujours posé à côté du nom « Maison Ayaba » ou d'un texte : les lecteurs d'écran l'ignorent donc.
+ * Deux versions, comme pour tout logo posé sur des fonds différents :
+ *   - fond clair (par défaut) : maison terracotta, pointes beiges ;
+ *   - fond marron, terracotta ou photo sombre : maison beige, pointes terracotta.
+ * Le passage à la version sombre se fait en CSS, avec --logo-forme et --logo-pointes (voir cadre.css et maison.css).
+ * POUR CONTINUER : tout nouveau fond sombre qui contient le logo doit redéfinir ces deux couleurs.
+ *
+ * La taille se règle avec la largeur et la hauteur passées en attributs, ou en CSS.
+ *
+ * ATTENTION : les icônes de public/assets/favicon et public/favicon.ico sont des images faites à partir de ce dessin.
+ * Si le dessin change ici, il faut les refaire aussi.
+ */
+const { ...attributs } = Astro.props;
+---
+<svg viewBox="0 0 1400 1480" aria-hidden="true" focusable="false" {...attributs}>
+  <g stroke="var(--logo-forme,#BE4A2F)" stroke-width="26" stroke-miterlimit="3.2">
+    {/* Les cinq pointes, cernées de la couleur de la maison pour rester visibles sur tous les fonds. */}
+    <path fill="var(--logo-pointes,#F8EED6)" d="M20 262L425 522L112 532ZM1380 262L975 522L1288 532ZM333 170L532 328L425 522L264 408ZM1067 170L868 328L975 522L1136 408ZM700 24L868 328L700 466L532 328Z" />
+    <path fill="var(--logo-forme,#BE4A2F)" d="M112 532L425 522L532 328L700 466L868 328L975 522L1288 532L1187 806H213Z" />
+  </g>
+  <path fill="none" stroke="var(--logo-pointes,#F8EED6)" stroke-width="30" d="M470 806L700 576L930 806M590 806L700 696L810 806" />
+  <path fill="var(--logo-forme,#BE4A2F)" d="M213 867H1187V1463H900V1200a200 200 0 0 0-400 0V1463H213Z" />
+</svg>
